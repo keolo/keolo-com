@@ -22,14 +22,14 @@ related:
 - **Description**:
   Update `src/styles/global.css` to replace the `--color-graphite-*` scale with the official Catppuccin Mocha `@theme` palette (`crust`, `mantle`, `base`, `surface0–2`, `overlay0–2`, `subtext0–1`, `text`, and all 14 accents), define the distinctive Google Fonts typography stack (`--font-display: 'Fraunces'`, `--font-sans: 'Atkinson Hyperlegible Next'`, `--font-mono: 'Spline Sans Mono'`) with `Fraunces` soft-serif headings (`font-variation-settings: 'SOFT' 40, 'WONK' 0`), set `color-scheme: dark` and `Base`/`Text` defaults on `html`, configure Mocha `--tw-prose-invert-*` typography variables, update `.mermaid-diagram` container styling to `Mantle`/`Surface 1`, and update `::highlight(keolo-hl-*)` rules to Mocha pastel backgrounds with `Crust` (`#11111b`) foreground text. Update `astro.config.mjs` to set `markdown.shikiConfig.theme = 'catppuccin-mocha'`, update `src/components/SEOHead.astro` to load the Google Fonts stylesheet (`Fraunces`, `Atkinson Hyperlegible Next`, `Spline Sans Mono`) with preconnect hints and emit `<meta name="theme-color" content="#1e1e2e" />`, and update `public/k-mark.svg` fill from `#000000` to `#cdd6f4`.
 ### Acceptance Criteria
-  - [ ] `src/styles/global.css` defines all 26 official Catppuccin Mocha `@theme` tokens, the `Fraunces` / `Atkinson Hyperlegible Next` / `Spline Sans Mono` font tokens, and removes `#09090b` / stark black defaults.
-  - [ ] `src/styles/global.css` styles `.prose`, `.mermaid-diagram`, and `::highlight(keolo-hl-*)` with WCAG AA/AAA Mocha contrast.
-  - [ ] `astro.config.mjs` uses `catppuccin-mocha` for Shiki syntax highlighting.
-  - [ ] `src/components/SEOHead.astro` loads Google Fonts (`Fraunces`, `Atkinson Hyperlegible Next`, `Spline Sans Mono`) and emits `<meta name="theme-color" content="#1e1e2e" />`.
-  - [ ] `public/k-mark.svg` uses `#cdd6f4` instead of `#000000`.
+  - [x] `src/styles/global.css` defines all 26 official Catppuccin Mocha `@theme` tokens, the `Fraunces` / `Atkinson Hyperlegible Next` / `Spline Sans Mono` font tokens, and removes `#09090b` / stark black defaults.
+  - [x] `src/styles/global.css` styles `.prose`, `.mermaid-diagram`, and `::highlight(keolo-hl-*)` with WCAG AA/AAA Mocha contrast.
+  - [x] `astro.config.mjs` uses `catppuccin-mocha` for Shiki syntax highlighting.
+  - [x] `src/components/SEOHead.astro` loads Google Fonts (`Fraunces`, `Atkinson Hyperlegible Next`, `Spline Sans Mono`) and emits `<meta name="theme-color" content="#1e1e2e" />`.
+  - [x] `public/k-mark.svg` uses `#cdd6f4` instead of `#000000`.
 
 ```yaml
-status: IN PROGRESS
+status: COMPLETED
 ```
 ## Task T2: Migrate Layouts, Pages & UI Components to Catppuccin Mocha
 - status: PENDING

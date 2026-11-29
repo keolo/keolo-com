@@ -13,7 +13,7 @@ export default defineConfig({
       remarkPlugins: [remarkMermaidV13],
     }),
     shikiConfig: {
-      theme: 'github-light',
+      theme: 'catppuccin-mocha',
       wrap: true,
     },
   },
