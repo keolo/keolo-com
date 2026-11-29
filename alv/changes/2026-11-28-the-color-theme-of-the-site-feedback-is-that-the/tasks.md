@@ -69,9 +69,12 @@ status: COMPLETED
 - **Description**:
   Update `src/lib/mermaid-v13.ts` to define and export `MOCHA_MERMAID_THEME` (`theme: 'base'` with Catppuccin Mocha `themeVariables`) and initialize Mermaid with it before `mermaid.render()`. Include the theme signature in the SVG cache hash so renders stay deterministic and cached cleanly.
 ### Acceptance Criteria
-  - [ ] `src/lib/mermaid-v13.ts` initializes Mermaid with Catppuccin Mocha `themeVariables` (`darkMode: true`, `primaryColor: '#313244'`, `primaryTextColor: '#cdd6f4'`, `primaryBorderColor: '#89b4fa'`, `lineColor: '#9399b2'`, `clusterBkg: '#1e1e2e'`).
-  - [ ] All Mermaid diagrams render at build time to inline `<svg>` with zero client-side scripts.
+  - [x] `src/lib/mermaid-v13.ts` initializes Mermaid with Catppuccin Mocha `themeVariables` (`darkMode: true`, `primaryColor: '#313244'`, `primaryTextColor: '#cdd6f4'`, `primaryBorderColor: '#89b4fa'`, `lineColor: '#9399b2'`, `clusterBkg: '#1e1e2e'`).
+  - [x] All Mermaid diagrams render at build time to inline `<svg>` with zero client-side scripts.
 
+```yaml
+status: COMPLETED
+```
 ## Task T5: Migrate Hardcoded Inline Mermaid Styles Across Content Files
 - status: PENDING
 - blocked_by: [T4]
