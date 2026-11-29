@@ -67,10 +67,13 @@ status: COMPLETED
 - **Description**:
   Replace `src/lib/__tests__/mermaid-v13.test.ts` with `src/lib/__tests__/pele-diagrams.test.ts` covering flowchart rendering, timeline rendering, Pele CSS variable presence, cache behavior, zero `<script>` tags, and fail-fast errors on empty/invalid/unsupported (`zenuml`) diagrams with file paths. Update `src/lib/__tests__/site-build.test.ts` to assert zero `<script>` references to `mermaid` or `pele`, valid inline `<svg>` figures on diagram pages, and no escaped raw HTML tag artifacts in rendered diagrams. Update `package.json` `description` and `README.md` to document Pele (`https://pele.run/`) instead of Mermaid v13 Alpha.
 ### Acceptance Criteria
-  - [ ] `src/lib/__tests__/mermaid-v13.test.ts` is removed and replaced by `src/lib/__tests__/pele-diagrams.test.ts`.
-  - [ ] `src/lib/__tests__/site-build.test.ts` verifies Pele-rendered inline SVGs and zero client-side diagram scripts across built pages.
-  - [ ] `package.json` and `README.md` accurately describe Pele build-time SVG rendering.
+  - [x] `src/lib/__tests__/mermaid-v13.test.ts` is removed and replaced by `src/lib/__tests__/pele-diagrams.test.ts`.
+  - [x] `src/lib/__tests__/site-build.test.ts` verifies Pele-rendered inline SVGs and zero client-side diagram scripts across built pages.
+  - [x] `package.json` and `README.md` accurately describe Pele build-time SVG rendering.
 
+```yaml
+status: COMPLETED
+```
 ## Task T5: Run Full Verification Gate (`make maintain`)
 - status: PENDING
 - blocked_by: [T1, T2, T3, T4]
