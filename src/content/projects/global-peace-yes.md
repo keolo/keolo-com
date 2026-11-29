@@ -41,12 +41,12 @@ graph TB
     B3[Zero Fraud]
     B4[Privacy First]
   end
-  style B1 fill:#ffcdd2
-  style B2 fill:#ffcdd2
-  style B3 fill:#ffcdd2
-  style B4 fill:#ffcdd2
-  style A1 fill:#c5e1a5
-  style A2 fill:#c5e1a5
+  style B1 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style B2 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style B3 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style B4 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style A1 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+  style A2 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
 ```
 
 ## Approach
@@ -69,10 +69,10 @@ graph LR
   L --> N[Live Counter]
   L --> O[Multi-lang UI]
   L --> P[Analytics]
-  style T fill:#bbdefb
-  style E fill:#ffcdd2
-  style I fill:#c5e1a5
-  style L fill:#fff9c4
+  style T fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+  style E fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style I fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+  style L fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
 ```
 
 I contributed as Fractional CTO:
@@ -98,12 +98,12 @@ graph LR
   G[GCP Cloud Run] --> H[Flexible Backend]
   I[PostHog] --> J[Product Analytics]
   K[OpenTofu] --> L[IaC]
-  style A fill:#bbdefb
-  style C fill:#fff9c4
-  style E fill:#d7ccc8
-  style G fill:#c5e1a5
-  style I fill:#e1f5fe
-  style K fill:#ffccbc
+  style A fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+  style C fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+  style E fill:#313244,stroke:#9399b2,stroke-width:2px,color:#cdd6f4
+  style G fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+  style I fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+  style K fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
 ```
 
 ## Ready to spark your movement?

@@ -80,9 +80,12 @@ status: COMPLETED
 - **Description**:
   Update all legacy light-mode inline `style <node> fill:#...` declarations across `src/content/posts/planned-vs-unplanned-work-in-agentic-development.md`, `src/content/posts/ai-harness-vs-guardrails.md`, `src/content/projects/riiu.md`, `src/content/projects/joyo.md`, `src/content/projects/global-peace-yes.md`, and `src/content/pages/about.md` to use Catppuccin Mocha dark-tinted semantic fills, Mocha pastel strokes, and explicit high-contrast text colors (`color:#cdd6f4` on dark fills, `color:#11111b` on solid bright fills).
 ### Acceptance Criteria
-  - [ ] Zero legacy light-mode node fills (`#ffffff`, `#f8fafc`, `#ffebee`, `#ffcdd2`, `#fff9c4`, `#bbdefb`, `#e1f5fe`, `#e8f5e9`, `#fff3e0`, `#f0fdf4`, `#fef2f2`) remain in Mermaid blocks across `src/content/`.
-  - [ ] All 21 Mermaid diagrams compile cleanly during `astro build` with readable Mocha-themed labels and borders.
+  - [x] Zero legacy light-mode node fills (`#ffffff`, `#f8fafc`, `#ffebee`, `#ffcdd2`, `#fff9c4`, `#bbdefb`, `#e1f5fe`, `#e8f5e9`, `#fff3e0`, `#f0fdf4`, `#fef2f2`) remain in Mermaid blocks across `src/content/`.
+  - [x] All 21 Mermaid diagrams compile cleanly during `astro build` with readable Mocha-themed labels and borders.
 
+```yaml
+status: COMPLETED
+```
 ## Task T6: Refresh Illustrated Cover Images in Catppuccin Mocha Palette
 - status: PENDING
 - blocked_by: []

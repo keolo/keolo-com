@@ -7,9 +7,7 @@ cover:
   image: 'images/covers/profile.jpg'
 ---
 
-## Leadership style
-
-As a Managing Partner & Fractional CTO at <a href="https://aliveness.ventures" target="_blank" rel="noopener noreferrer">Aliveness Ventures</a>, I collaborate with founders and CEOs to turn vision into compliant, revenue-ready product quickly. My style blends psychological safety with radical candor: the team feels safe to question and experiment, yet we challenge assumptions early so we can iterate fast.
+## Leadership style As fill:#313244,stroke:#9399b2,stroke-width:2px,color:#cdd6f4
 
 Every decision starts with the user and hard data, favoring simple, well-documented architectures that scale gracefully and remain easy to maintain while meeting the highest security and privacy bars. I automate the rote, instrument quality, and run transparent, continuous release cadences that keep momentum high and surprises low.
 
@@ -33,15 +31,15 @@ graph TD
     D --> D1[Expert Guidance<br/>Periodic Input<br/>Strategic Planning]
     E --> E1[Build Dream Team<br/>Leverage Network<br/>Culture Fit]
 
-    style A fill:#b3e5fc,stroke:#03a9f4,stroke-width:3px
-    style B fill:#c5e1a5,stroke:#4caf50,stroke-width:2px
-    style C fill:#fff9c4,stroke:#ff9800,stroke-width:2px
-    style D fill:#d1c4e9,stroke:#673ab7,stroke-width:2px
-    style E fill:#ffccbc,stroke:#ff5722,stroke-width:2px
-    style B1 fill:#e8f5e9,stroke:#4caf50,stroke-width:1px
-    style C1 fill:#fffde7,stroke:#ff9800,stroke-width:1px
-    style D1 fill:#ede7f6,stroke:#673ab7,stroke-width:1px
-    style E1 fill:#fbe9e7,stroke:#ff5722,stroke-width:1px
+    style A fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+    style B fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style C fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style D fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style E fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style B1 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style C1 fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style D1 fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style E1 fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
 ```
 
 ## What leaders say
@@ -307,24 +305,24 @@ graph TD
     RM2 --> RM3[Compliance<br/>HIPAA, SOC 2, GDPR]
     RM3 --> RM4[Exit Success<br/>Acquisitions & Funding]
 
-    style KC fill:#2196f3,stroke:#1976d2,stroke-width:3px,color:#fff
-    style TE fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#fff
-    style MI fill:#ff9800,stroke:#f57c00,stroke-width:2px,color:#fff
-    style RM fill:#9c27b0,stroke:#7b1fa2,stroke-width:2px,color:#fff
+    style KC fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+    style TE fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style MI fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style RM fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
 
-    style TE1 fill:#e8f5e9,stroke:#4caf50
-    style TE2 fill:#e8f5e9,stroke:#4caf50
-    style TE3 fill:#e8f5e9,stroke:#4caf50
-    style TE4 fill:#e8f5e9,stroke:#4caf50
+    style TE1 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style TE2 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style TE3 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style TE4 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
 
-    style MI1 fill:#fff3e0,stroke:#ff9800
-    style MI2 fill:#fff3e0,stroke:#ff9800
-    style MI3 fill:#fff3e0,stroke:#ff9800
+    style MI1 fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style MI2 fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style MI3 fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
 
-    style RM1 fill:#f3e5f5,stroke:#9c27b0
-    style RM2 fill:#f3e5f5,stroke:#9c27b0
-    style RM3 fill:#f3e5f5,stroke:#9c27b0
-    style RM4 fill:#f3e5f5,stroke:#9c27b0
+    style RM1 fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style RM2 fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style RM3 fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style RM4 fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
 ```
 
 ## Let's build something great
