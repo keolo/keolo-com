@@ -55,6 +55,12 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+  }
+
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
