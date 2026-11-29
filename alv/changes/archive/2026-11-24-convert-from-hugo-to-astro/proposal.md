@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-11-24-convert-from-hugo-to-astro"
 title: "Convert keolo.com from Hugo to Astro"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-11-24"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-11-28"
 ---
 
 # Proposal: Convert keolo.com from Hugo to Astro

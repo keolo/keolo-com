@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1e1e2e" />
+    <title>Keolo — Catppuccin Mocha Design System (Review)</title>
+    <style>
+      :root {
+        /* Catppuccin Mocha — Surfaces & Backgrounds */
+        --mocha-crust: #11111b;
+        --mocha-mantle: #181825;
+        --mocha-base: #1e1e2e;
+        --mocha-surface0: #313244;
+        --mocha-surface1: #45475a;
+        --mocha-surface2: #585b70;
+
+        /* Catppuccin Mocha — Overlays & Text */
+        --mocha-overlay0: #6c7086;
+        --mocha-overlay1: #7f849c;
+        --mocha-overlay2: #9399b2;
+        --mocha-subtext0: #a6adc8;
+        --mocha-subtext1: #bac2de;
+        --mocha-text: #cdd6f4;
+
+        /* Catppuccin Mocha — Accents */
+        --mocha-rosewater: #f5e0dc;
+        --mocha-flamingo: #f2cdcd;
+        --mocha-pink: #f5c2e7;
+        --mocha-mauve: #cba6f7;
+        --mocha-red: #f38ba8;
+        --mocha-maroon: #eba0ac;
+        --mocha-peach: #fab387;
+        --mocha-yellow: #f9e2af;
+        --mocha-green: #a6e3a1;
+        --mocha-teal: #94e2d5;
+        --mocha-sky: #89dceb;
+        --mocha-sapphire: #74c7ec;
+        --mocha-blue: #89b4fa;
+        --mocha-lavender: #b4befe;
+
+        --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        background-color: var(--mocha-base);
+        color: var(--mocha-text);
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--mocha-blue);
+        text-underline-offset: 4px;
+      }
+
+      a:hover {
+        color: var(--mocha-lavender);
+      }
+
+      code, pre {
+        font-family: var(--font-mono);
+      }
+
+      /* Sticky Preview Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(24, 24, 37, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--mocha-surface0);
+      }
+
+      .container {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .header-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--mocha-text);
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        color: var(--mocha-subtext0);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.45rem 0.8rem;
+        border-radius: 0.5rem;
+        transition: background-color 0.15s, color 0.15s;
+      }
+
+      .nav-link:hover {
+        background: var(--mocha-surface0);
+        color: var(--mocha-text);
+      }
+
+      .nav-link.active {
+        background: var(--mocha-surface0);
+        color: var(--mocha-lavender);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: var(--mocha-lavender);
+        color: var(--mocha-crust);
+        border: 1px solid transparent;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.55rem 1rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s, transform 0.15s;
+      }
+
+      .btn-primary:hover {
+        background: var(--mocha-blue);
+        color: var(--mocha-crust);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: var(--mocha-surface0);
+        color: var(--mocha-text);
+        border: 1px solid var(--mocha-surface1);
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.55rem 1rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
+      }
+
+      .btn-secondary:hover {
+        background: var(--mocha-surface1);
+        border-color: var(--mocha-surface2);
+      }
+
+      .btn-primary:focus-visible,
+      .btn-secondary:focus-visible,
+      .swatch-card:focus-visible {
+        outline: 2px solid var(--mocha-lavender);
+        outline-offset: 2px;
+      }
+
+      /* Hero Banner */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--mocha-mantle);
+        border-bottom: 1px solid var(--mocha-surface0);
+        padding: 4.5rem 0 4rem;
+      }
+
+      #hero-preview-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.9;
+      }
+
+      .hero-glow {
+        position: absolute;
+        top: -120px;
+        left: 50%;
+        width: 680px;
+        height: 360px;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, rgba(180, 190, 254, 0.12) 0%, rgba(203, 166, 247, 0.04) 45%, transparent 72%);
+        pointer-events: none;
+      }
+
+      .hero-card {
+        position: relative;
+        z-index: 1;
+        background: rgba(30, 30, 46, 0.72);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(69, 71, 90, 0.65);
+        border-radius: 1.25rem;
+        padding: 2rem;
+      }
+
+      .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--mocha-mauve);
+        margin: 0 0 0.5rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 0 0 0.75rem;
+        color: var(--mocha-text);
+      }
+
+      .lead {
+        font-size: 1.075rem;
+        color: var(--mocha-subtext1);
+        max-width: 65ch;
+        margin: 0 0 1.5rem;
+      }
+
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 9999px;
+        background: rgba(49, 50, 68, 0.85);
+        border: 1px solid var(--mocha-surface1);
+        color: var(--mocha-subtext1);
+        font-size: 0.75rem;
+        font-weight: 500;
+        margin-bottom: 1.25rem;
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--mocha-green);
+        box-shadow: 0 0 10px rgba(166, 227, 161, 0.7);
+      }
+
+      /* Sections */
+      main {
+        padding: 3.5rem 0 5rem;
+      }
+
+      section {
+        margin-bottom: 4rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.4rem;
+        color: var(--mocha-text);
+      }
+
+      .section-desc {
+        color: var(--mocha-subtext0);
+        margin: 0 0 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      /* Before / After Comparison */
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .compare-box {
+        border-radius: 1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--mocha-surface1);
+      }
+
+      .compare-before {
+        background: #09090b;
+        color: #ffffff;
+        border-color: #27272a;
+      }
+
+      .compare-after {
+        background: var(--mocha-mantle);
+        color: var(--mocha-text);
+        border-color: var(--mocha-surface1);
+      }
+
+      /* Palette Grids */
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 0.85rem;
+      }
+
+      .swatch-card {
+        background: var(--mocha-surface0);
+        border: 1px solid var(--mocha-surface1);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        cursor: pointer;
+        text-align: left;
+        padding: 0;
+        color: inherit;
+        transition: border-color 0.15s, transform 0.15s;
+      }
+
+      .swatch-card:hover {
+        border-color: var(--mocha-lavender);
+        transform: translateY(-2px);
+      }
+
+      .swatch-color {
+        height: 64px;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 0.4rem 0.55rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .swatch-meta {
+        padding: 0.65rem 0.75rem;
+      }
+
+      .swatch-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--mocha-text);
+        display: block;
+      }
+
+      .swatch-token {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--mocha-subtext0);
+        display: block;
+        margin-top: 0.15rem;
+      }
+
+      .swatch-role {
+        font-size: 0.72rem;
+        color: var(--mocha-overlay2);
+        display: block;
+        margin-top: 0.25rem;
+      }
+
+      /* Components Grid */
+      .component-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .panel {
+        background: var(--mocha-surface0);
+        border: 1px solid var(--mocha-surface1);
+        border-radius: 1rem;
+        padding: 1.5rem;
+      }
+
+      .panel h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1rem;
+        color: var(--mocha-text);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.65rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        background: var(--mocha-base);
+        border: 1px solid var(--mocha-surface1);
+        color: var(--mocha-subtext1);
+      }
+
+      .tag-draft {
+        background: rgba(249, 226, 175, 0.14);
+        border-color: rgba(249, 226, 175, 0.35);
+        color: var(--mocha-yellow);
+      }
+
+      /* Prose & Highlighter Preview */
+      .prose-card {
+        background: var(--mocha-base);
+        border: 1px solid var(--mocha-surface1);
+        border-radius: 1rem;
+        padding: 1.75rem;
+      }
+
+      .prose-card blockquote {
+        margin: 1.25rem 0;
+        padding: 0.25rem 0 0.25rem 1rem;
+        border-left: 3px solid var(--mocha-lavender);
+        color: var(--mocha-subtext1);
+        font-style: italic;
+      }
+
+      .inline-code {
+        background: var(--mocha-surface0);
+        color: var(--mocha-peach);
+        padding: 0.15rem 0.4rem;
+        border-radius: 0.35rem;
+        font-size: 0.875em;
+      }
+
+      .code-block {
+        background: var(--mocha-mantle);
+        border: 1px solid var(--mocha-surface0);
+        border-radius: 0.75rem;
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        line-height: 1.65;
+      }
+
+      .hl-sample {
+        padding: 0.1rem 0.35rem;
+        border-radius: 0.25rem;
+        color: var(--mocha-crust);
+        font-weight: 500;
+      }
+
+      /* Mermaid Container Preview */
+      .mermaid-box {
+        background: var(--mocha-mantle);
+        border: 1px solid var(--mocha-surface1);
+        border-radius: 0.85rem;
+        padding: 1.5rem;
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background: var(--mocha-surface0);
+        color: var(--mocha-text);
+        border: 1px solid var(--mocha-lavender);
+        padding: 0.65rem 1rem;
+        border-radius: 0.6rem;
+        font-size: 0.85rem;
+        box-shadow: 0 10px 25px rgba(17, 17, 27, 0.5);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.2s, transform 0.2s;
+        pointer-events: none;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <svg width="24" height="24" viewBox="0 0 225 225" aria-hidden="true">
+            <path
+              d="M 34.623 38.539 C 34.298 39.386, 34.032 74.464, 34.032 116.490 C 34.032 176.002, 34.304 193.078, 35.266 193.701 C 37.380 195.070, 108 194.799, 108 193.422 C 108 192.044, 108.808 192.901, 68.570 151.642 C 51.482 134.120, 37.122 119.124, 36.660 118.319 C 36.198 117.514, 36.071 115.875, 36.379 114.678 C 36.951 112.453, 39.102 110.161, 82.500 65.536 C 96.250 51.398, 107.645 39.193, 107.823 38.415 C 108.098 37.215, 102.605 37, 71.680 37 C 39.775 37, 35.140 37.193, 34.623 38.539 M 115.617 50.750 C 81.182 86.367, 79.317 88.440, 76.247 94.500 C 69.100 108.607, 69.414 123.615, 77.158 138.145 C 80.056 143.583, 93.556 158.468, 120.034 185.421 L 128.798 194.343 138.434 194.519 C 143.734 194.616, 148.321 194.290, 148.627 193.795 C 148.932 193.300, 144.731 188.307, 139.291 182.698 C 133.851 177.089, 124.224 167.100, 117.899 160.500 C 111.573 153.900, 101.179 143.100, 94.800 136.500 C 80.543 121.749, 76.053 116.759, 76.023 115.628 C 76.002 114.838, 92.712 97.051, 124.055 64.500 C 143.729 44.068, 148 39.371, 148 38.165 C 148 37.360, 145.053 37, 138.455 37 L 128.911 37 115.617 50.750 M 164.618 41.284 C 162.353 43.640, 155.313 50.953, 148.974 57.534 C 118.534 89.136, 117.217 90.772, 113.223 101.904 C 111.167 107.634, 110.958 123.954, 112.876 129 C 117.291 140.619, 120.973 145.161, 151.688 176.884 L 168.520 194.269 177.665 194.502 C 182.695 194.630, 187.407 194.367, 188.136 193.916 C 189.105 193.317, 186.907 190.463, 179.981 183.326 C 174.767 177.953, 170.050 173.043, 169.500 172.416 C 168.950 171.789, 159.447 161.877, 148.382 150.388 C 121.575 122.554, 116.500 117.001, 116.500 115.506 C 116.500 114.388, 135.272 94.414, 169.606 59 C 183.825 44.333, 188.972 38.690, 188.988 37.750 C 188.994 37.337, 184.441 37, 178.868 37 L 168.737 37 164.618 41.284 M 157.500 98.417 C 153.384 100.255, 149.484 104.669, 147.453 109.790 C 142.056 123.394, 155.942 138.076, 170.382 134.033 C 175.481 132.606, 180.906 128.091, 182.796 123.703 C 184.433 119.900, 184.316 110.505, 182.589 107.200 C 180.695 103.575, 176.134 99.367, 172.685 98.064 C 168.844 96.613, 161.141 96.792, 157.500 98.417"
+              fill="#cdd6f4"
+              fill-rule="evenodd"
+            />
+          </svg>
+          <span>Keolo — Design System</span>
+        </a>
+        <nav class="nav-links" aria-label="Design system sections">
+          <a class="nav-link active" href="#palette">Palette</a>
+          <a class="nav-link" href="#typography">Typography</a>
+          <a class="nav-link" href="#components">Components</a>
+          <a class="nav-link" href="#mermaid">Mermaid</a>
+          <a class="btn-primary" href="#components">Book a Call →</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <canvas id="hero-preview-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-card">
+          <div class="pill-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Catppuccin Mocha · Visual Review Draft
+          </div>
+          <h1>Warm, approachable dark mode — zero harsh black.</h1>
+          <p class="lead">
+            Replacing stark <code>#09090b</code> Graphite black and neon RGB sparks with
+            <strong>Catppuccin Mocha</strong>: cozy indigo-espresso surfaces (<code>#1e1e2e</code>,
+            <code>#181825</code>, <code>#313244</code>), crisp warm text (<code>#cdd6f4</code>),
+            and soft pastel accents across the hero animation, prose, Mermaid diagrams, and cover art.
+          </p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a class="btn-primary" href="#palette">Inspect Color Tokens →</a>
+            <a class="btn-secondary" href="#mermaid">Preview Mermaid Palette</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Before vs After -->
+      <section id="comparison">
+        <p class="eyebrow">Tone Shift</p>
+        <h2>Before vs. After: Eliminating "Scary" Black</h2>
+        <p class="section-desc">
+          Side-by-side comparison of the retired Graphite 950 hero surface and the new Catppuccin Mocha foundation.
+        </p>
+        <div class="compare-grid">
+          <div class="compare-box compare-before">
+            <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#71717a; margin:0 0 0.5rem;">Retired · Graphite 950 (#09090b)</p>
+            <h3 style="margin:0 0 0.5rem; color:#ffffff;">Stark Black &amp; Cold Neon</h3>
+            <p style="margin:0; font-size:0.9rem; color:#a1a1aa;">
+              Pure-black void backdrop with harsh white glare and saturated neon RGB particles. Feels intense and intimidating.
+            </p>
+          </div>
+          <div class="compare-box compare-after">
+            <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--mocha-mauve); margin:0 0 0.5rem;">Proposed · Catppuccin Mocha (#181825 / #1e1e2e)</p>
+            <h3 style="margin:0 0 0.5rem; color:var(--mocha-text);">Warm Indigo-Espresso &amp; Pastels</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--mocha-subtext1);">
+              Low-glare dark canvas with 11.5:1 text contrast, warm Lavender/Mauve accents, and calm pastel animation sparks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Palette -->
+      <section id="palette">
+        <p class="eyebrow">Color Tokens</p>
+        <h2>Catppuccin Mocha Official Palette</h2>
+        <p class="section-desc">Click any swatch to copy its hex value.</p>
+
+        <h3 style="font-size:0.95rem; color:var(--mocha-subtext1); margin:1.5rem 0 0.75rem;">Surfaces &amp; Backgrounds</h3>
+        <div class="swatch-grid" id="grid-surfaces"></div>
+
+        <h3 style="font-size:0.95rem; color:var(--mocha-subtext1); margin:1.75rem 0 0.75rem;">Text &amp; Overlays</h3>
+        <div class="swatch-grid" id="grid-text"></div>
+
+        <h3 style="font-size:0.95rem; color:var(--mocha-subtext1); margin:1.75rem 0 0.75rem;">Accents (UI, Hero ASCII, Highlighter &amp; Diagrams)</h3>
+        <div class="swatch-grid" id="grid-accents"></div>
+      </section>
+
+      <!-- Typography & Prose -->
+      <section id="typography">
+        <p class="eyebrow">Reading Experience</p>
+        <h2>Typography, Prose &amp; Text Highlighter</h2>
+        <p class="section-desc">
+          Long-form technical articles use Inter + JetBrains Mono, Shiki <code>catppuccin-mocha</code> code blocks, and Mocha pastel CSS Custom Highlights with Crust (<code>#11111b</code>) ink (&ge; 9.5:1 WCAG AAA contrast).
+        </p>
+        <div class="prose-card">
+          <h3 style="margin-top:0; font-size:1.35rem; color:var(--mocha-text);">Spec-Driven Engineering at Startup Speed</h3>
+          <p style="color:var(--mocha-text);">
+            Strong engineering cultures combine
+            <span class="hl-sample" style="background:var(--mocha-yellow);">psychological safety</span>
+            with
+            <span class="hl-sample" style="background:var(--mocha-green);">deterministic verification</span>.
+            When teams pair
+            <span class="hl-sample" style="background:var(--mocha-sky);">clear specifications</span>,
+            <span class="hl-sample" style="background:var(--mocha-pink);">fast feedback loops</span>,
+            and
+            <span class="hl-sample" style="background:var(--mocha-mauve);">small vertical slices</span>,
+            delivery velocity compounds without sacrificing compliance.
+          </p>
+          <blockquote>
+            "The best architecture makes the safe path the easiest path — for both humans and autonomous agents."
+          </blockquote>
+          <p style="color:var(--mocha-subtext1); font-size:0.95rem;">
+            Configure build-time Mermaid rendering in <code class="inline-code">src/lib/mermaid-v13.ts</code> and verify with <a href="#mermaid">automated build assertions</a>.
+          </p>
+          <pre class="code-block"><code><span style="color:var(--mocha-mauve)">export const</span> <span style="color:var(--mocha-blue)">MOCHA_THEME</span> = {
+  <span style="color:var(--mocha-lavender)">base</span>: <span style="color:var(--mocha-green)">'#1e1e2e'</span>,
+  <span style="color:var(--mocha-lavender)">mantle</span>: <span style="color:var(--mocha-green)">'#181825'</span>,
+  <span style="color:var(--mocha-lavender)">text</span>: <span style="color:var(--mocha-green)">'#cdd6f4'</span>,
+  <span style="color:var(--mocha-lavender)">accent</span>: <span style="color:var(--mocha-green)">'#b4befe'</span>,
+} <span style="color:var(--mocha-mauve)">as const</span>;</code></pre>
+        </div>
+      </section>
+
+      <!-- Components -->
+      <section id="components">
+        <p class="eyebrow">UI Building Blocks</p>
+        <h2>Interactive Components &amp; Surfaces</h2>
+        <p class="section-desc">
+          Cards, buttons, tags, badges, and the floating Text Highlighter toolbar on Mocha surfaces.
+        </p>
+        <div class="component-grid">
+          <div class="panel">
+            <h3>Buttons &amp; Badges</h3>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:1.1rem;">
+              <button class="btn-primary" type="button">Primary CTA →</button>
+              <button class="btn-secondary" type="button">Secondary Action</button>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="tag">Agentic AI</span>
+              <span class="tag">HealthTech</span>
+              <span class="tag tag-draft">Draft</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Floating Text Highlighter Toolbar</h3>
+            <p style="font-size:0.85rem; color:var(--mocha-subtext0); margin:0 0 1rem;">
+              Rendered on Mocha <code>Surface 0</code> with <code>Surface 1</code> border and live Mocha pastel swatch.
+            </p>
+            <div style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.35rem 0.5rem; background:var(--mocha-mantle); border:1px solid var(--mocha-surface1); border-radius:0.6rem; box-shadow:0 8px 20px rgba(17,17,27,0.45);">
+              <span style="width:14px; height:14px; border-radius:9999px; background:var(--mocha-yellow); border:1px solid var(--mocha-surface2); margin-left:0.25rem;"></span>
+              <button type="button" style="background:transparent; border:none; color:var(--mocha-text); font-size:0.85rem; font-weight:500; padding:0.3rem 0.55rem; border-radius:0.4rem; cursor:pointer;">Highlight</button>
+              <button type="button" style="background:var(--mocha-surface0); border:none; color:var(--mocha-subtext1); font-size:0.85rem; font-weight:500; padding:0.3rem 0.55rem; border-radius:0.4rem; cursor:pointer;">Clear highlights</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mermaid -->
+      <section id="mermaid">
+        <p class="eyebrow">Architecture Diagrams</p>
+        <h2>Mermaid v13 Catppuccin Mocha Theme</h2>
+        <p class="section-desc">
+          Preview of build-time inline SVGs inside <code>.mermaid-diagram</code> (<code>Mantle #181825</code> container) using Mocha semantic fills and vivid pastel borders.
+        </p>
+        <div class="mermaid-box">
+          <svg width="760" height="210" viewBox="0 0 760 210" role="img" aria-label="Catppuccin Mocha Mermaid semantic palette preview">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9399b2" />
+              </marker>
+            </defs>
+            <!-- Cluster -->
+            <rect x="14" y="14" width="732" height="182" rx="12" fill="#1e1e2e" stroke="#585b70" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text x="30" y="38" fill="#a6adc8" font-size="12" font-weight="600">Agentic Harness (Cluster: Base #1e1e2e / Surface 2 #585b70)</text>
+
+            <!-- Node 1: Default -->
+            <rect x="36" y="68" width="136" height="58" rx="8" fill="#313244" stroke="#89b4fa" stroke-width="2" />
+            <text x="104" y="94" text-anchor="middle" fill="#cdd6f4" font-size="13" font-weight="600">Default Node</text>
+            <text x="104" y="112" text-anchor="middle" fill="#a6adc8" font-size="11">Surface 0 / Blue</text>
+
+            <!-- Edge 1 -->
+            <line x1="172" y1="97" x2="218" y2="97" stroke="#9399b2" stroke-width="1.75" marker-end="url(#arrow)" />
+
+            <!-- Node 2: Guardrail / Warning -->
+            <rect x="224" y="68" width="144" height="58" rx="8" fill="#3d3528" stroke="#f9e2af" stroke-width="2" />
+            <text x="296" y="94" text-anchor="middle" fill="#cdd6f4" font-size="13" font-weight="600">Guardrails</text>
+            <text x="296" y="112" text-anchor="middle" fill="#f9e2af" font-size="11">Warning / Yellow</text>
+
+            <!-- Edge 2a -->
+            <line x1="368" y1="84" x2="430" y2="66" stroke="#9399b2" stroke-width="1.75" marker-end="url(#arrow)" />
+            <!-- Edge 2b -->
+            <line x1="368" y1="110" x2="430" y2="140" stroke="#9399b2" stroke-width="1.75" marker-end="url(#arrow)" />
+
+            <!-- Node 3: Success -->
+            <rect x="436" y="42" width="144" height="52" rx="8" fill="#263932" stroke="#a6e3a1" stroke-width="2" />
+            <text x="508" y="65" text-anchor="middle" fill="#cdd6f4" font-size="13" font-weight="600">Production</text>
+            <text x="508" y="82" text-anchor="middle" fill="#a6e3a1" font-size="11">Success / Green</text>
+
+            <!-- Node 4: Danger -->
+            <rect x="436" y="116" width="144" height="52" rx="8" fill="#3c2532" stroke="#f38ba8" stroke-width="2" />
+            <text x="508" y="139" text-anchor="middle" fill="#cdd6f4" font-size="13" font-weight="600">Circuit Breaker</text>
+            <text x="508" y="156" text-anchor="middle" fill="#f38ba8" font-size="11">Danger / Red</text>
+
+            <!-- Edge 3 -->
+            <line x1="580" y1="68" x2="616" y2="92" stroke="#9399b2" stroke-width="1.75" marker-end="url(#arrow)" />
+
+            <!-- Node 5: Strategy / Mauve -->
+            <rect x="622" y="68" width="108" height="58" rx="8" fill="#332944" stroke="#cba6f7" stroke-width="2" />
+            <text x="676" y="94" text-anchor="middle" fill="#cdd6f4" font-size="13" font-weight="600">Telemetry</text>
+            <text x="676" y="112" text-anchor="middle" fill="#cba6f7" font-size="11">Mauve</text>
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const SURFACES = [
+        { name: 'Crust', token: '--color-mocha-crust', hex: '#11111b', role: 'Deep shadows & ink on pastel', dark: true },
+        { name: 'Mantle', token: '--color-mocha-mantle', hex: '#181825', role: 'Header, Footer, Hero, Code bg', dark: true },
+        { name: 'Base', token: '--color-mocha-base', hex: '#1e1e2e', role: 'Primary page canvas', dark: true },
+        { name: 'Surface 0', token: '--color-mocha-surface0', hex: '#313244', role: 'Cards, panels, ASCII standby', dark: true },
+        { name: 'Surface 1', token: '--color-mocha-surface1', hex: '#45475a', role: 'Borders, dividers, hover', dark: true },
+        { name: 'Surface 2', token: '--color-mocha-surface2', hex: '#585b70', role: 'Strong borders, active hover', dark: true },
+      ];
+
+      const TEXT_OVERLAYS = [
+        { name: 'Text', token: '--color-mocha-text', hex: '#cdd6f4', role: 'Primary text (11.5:1 on Base)', dark: false },
+        { name: 'Subtext 1', token: '--color-mocha-subtext1', hex: '#bac2de', role: 'Secondary copy (9.6:1)', dark: false },
+        { name: 'Subtext 0', token: '--color-mocha-subtext0', hex: '#a6adc8', role: 'Metadata & captions (7.6:1)', dark: false },
+        { name: 'Overlay 2', token: '--color-mocha-overlay2', hex: '#9399b2', role: 'Mermaid edges, muted icons', dark: false },
+        { name: 'Overlay 1', token: '--color-mocha-overlay1', hex: '#7f849c', role: 'Subtle labels', dark: true },
+        { name: 'Overlay 0', token: '--color-mocha-overlay0', hex: '#6c7086', role: 'Disabled / code comments', dark: true },
+      ];
+
+      const ACCENTS = [
+        { name: 'Lavender', token: '--color-mocha-lavender', hex: '#b4befe', role: 'Primary CTA & focus rings' },
+        { name: 'Blue', token: '--color-mocha-blue', hex: '#89b4fa', role: 'Links & primary diagram border' },
+        { name: 'Mauve', token: '--color-mocha-mauve', hex: '#cba6f7', role: 'Brand accent & highlighter #5' },
+        { name: 'Sapphire', token: '--color-mocha-sapphire', hex: '#74c7ec', role: 'Info accents & ASCII' },
+        { name: 'Sky', token: '--color-mocha-sky', hex: '#89dceb', role: 'Highlighter #3 & ASCII' },
+        { name: 'Teal', token: '--color-mocha-teal', hex: '#94e2d5', role: 'Secondary diagram & ASCII' },
+        { name: 'Green', token: '--color-mocha-green', hex: '#a6e3a1', role: 'Availability dot & highlighter #2' },
+        { name: 'Yellow', token: '--color-mocha-yellow', hex: '#f9e2af', role: 'Draft badge & highlighter #1' },
+        { name: 'Peach', token: '--color-mocha-peach', hex: '#fab387', role: 'Inline code & warm accents' },
+        { name: 'Maroon', token: '--color-mocha-maroon', hex: '#eba0ac', role: 'Soft error accent' },
+        { name: 'Red', token: '--color-mocha-red', hex: '#f38ba8', role: 'Critical / breaker nodes' },
+        { name: 'Pink', token: '--color-mocha-pink', hex: '#f5c2e7', role: 'Highlighter #4 & ASCII' },
+        { name: 'Flamingo', token: '--color-mocha-flamingo', hex: '#f2cdcd', role: 'Warm editorial accent' },
+        { name: 'Rosewater', token: '--color-mocha-rosewater', hex: '#f5e0dc', role: 'Bold text & ASCII peak spark' },
+      ];
+
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function renderSwatches(containerId, items) {
+        const el = document.getElementById(containerId);
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch-card';
+          const textColor = item.dark ? '#cdd6f4' : '#11111b';
+          btn.innerHTML = `
+            <div class="swatch-color" style="background:${item.hex}; color:${textColor};">${item.hex}</div>
+            <div class="swatch-meta">
+              <span class="swatch-name">${item.name}</span>
+              <span class="swatch-token">${item.token}</span>
+              <span class="swatch-role">${item.role}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            navigator.clipboard?.writeText(item.hex).catch(() => {});
+            showToast(`Copied ${item.name} (${item.hex})`);
+          });
+          el.appendChild(btn);
+        });
+      }
+
+      renderSwatches('grid-surfaces', SURFACES);
+      renderSwatches('grid-text', TEXT_OVERLAYS);
+      renderSwatches('grid-accents', ACCENTS);
+
+      // Subtle Mocha ASCII hero preview
+      (() => {
+        const canvas = document.getElementById('hero-preview-canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const palette = [
+          [243, 139, 168], [250, 179, 135], [249, 226, 175], [166, 227, 161],
+          [148, 226, 213], [137, 220, 235], [137, 180, 250], [180, 190, 254],
+          [203, 166, 247], [245, 194, 231],
+        ];
+        const chars = ['░', '▒', '▖', '▗', '▘', '▝', '▚', '▞'];
+        const cellW = 11, cellH = 13;
+        let cols = 0, rows = 0;
+        const sparks = [];
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          cols = Math.ceil(rect.width / cellW);
+          rows = Math.ceil(rect.height / cellH);
+          drawBase();
+        }
+
+        function drawBase() {
+          ctx.fillStyle = '#181825';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillStyle = 'rgb(49, 50, 68)';
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if ((r * 13 + c * 7) % 3 === 0) {
+                ctx.fillText(chars[(r + c) % chars.length], c * cellW, r * cellH + 10);
+              }
+            }
+          }
+        }
+
+        function tick() {
+          if (Math.random() < 0.35 && sparks.length < 28) {
+            sparks.push({
+              c: (Math.random() * cols) | 0,
+              r: 0,
+              color: palette[(Math.random() * palette.length) | 0],
+              speed: 0.12 + Math.random() * 0.2,
+            });
+          }
+          drawBase();
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.r += s.speed;
+            if (s.r > rows + 4) {
+              sparks.splice(i, 1);
+              continue;
+            }
+            for (let t = 0; t < 4; t++) {
+              const rr = Math.floor(s.r) - t;
+              if (rr >= 0 && rr < rows) {
+                const alpha = Math.max(0, 1 - t * 0.28);
+                const r = (49 + (s.color[0] - 49) * alpha) | 0;
+                const g = (50 + (s.color[1] - 50) * alpha) | 0;
+                const b = (68 + (s.color[2] - 68) * alpha) | 0;
+                ctx.fillStyle = `rgb(${r},${g},${b})`;
+                ctx.fillText(t === 0 ? '▓' : '▒', s.c * cellW, rr * cellH + 10);
+              }
+            }
+          }
+          if (!reduced) requestAnimationFrame(tick);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        if (!reduced) requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-11-25-project-case-study-for-evolve-don-t-include"
 title: "Project Case Study: Evolve (Public-Safe Human Performance Platform)"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-11-25"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-11-28"
 ---
 
 # Proposal: Project Case Study: Evolve (Public-Safe Human Performance Platform)
