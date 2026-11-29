@@ -154,7 +154,7 @@
   justify-content: center;
 
   /* Pele native CSS theming — Catppuccin Mocha */
-  --pele-bg: transparent;
+  --pele-bg: var(--color-mocha-mantle);
   --pele-fg: var(--color-mocha-text);
   --pele-muted: var(--color-mocha-subtext0);
   --pele-line: var(--color-mocha-overlay2);
@@ -179,4 +179,33 @@
 .mermaid-diagram svg {
   max-width: 100%;
   height: auto;
+}
+
+/* Pele timeline & diagram badge legibility on series backgrounds */
+.mermaid-diagram .pele-timeline .pele-period text,
+.mermaid-diagram .pele-timeline .pele-period text tspan,
+.mermaid-diagram .pele-timeline .pele-section text,
+.mermaid-diagram .pele-timeline .pele-section text tspan,
+.mermaid-diagram .pele-gitGraph .pele-branch text.pele-label,
+.mermaid-diagram .pele-pie .pele-slice-labels text {
+  fill: var(--color-mocha-crust);
+  font-weight: 600;
+}
+
+/* Pele timeline event elements below headings */
+.mermaid-diagram .pele-timeline .pele-edge {
+  stroke: var(--color-mocha-overlay2);
+  stroke-width: 1.5px;
+}
+
+.mermaid-diagram .pele-timeline .pele-event rect {
+  fill-opacity: 0.3;
+  stroke: var(--color-mocha-surface2);
+  stroke-width: 1px;
+}
+
+.mermaid-diagram .pele-timeline .pele-event text,
+.mermaid-diagram .pele-timeline .pele-event text tspan {
+  fill: var(--color-mocha-text);
+  font-weight: 500;
 }

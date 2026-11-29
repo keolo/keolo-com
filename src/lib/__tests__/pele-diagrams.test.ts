@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import rehypeStringify from 'rehype-stringify';
 import remarkParse from 'remark-parse';
@@ -56,6 +58,16 @@ timeline
     expect(html).toContain('--pele-');
     expect(html).toContain('Discovery');
     expect(html).not.toContain('<script');
+  });
+
+  it('configures global stylesheet for high contrast on timeline diagrams', () => {
+    const cssPath = path.resolve(__dirname, '../../styles/global.css');
+    const css = fs.readFileSync(cssPath, 'utf8');
+    expect(css).not.toMatch(/--pele-bg:\s*transparent;/);
+    expect(css).toMatch(/--pele-bg:\s*var\(--color-mocha-mantle\);/);
+    expect(css).toContain('.mermaid-diagram .pele-timeline .pele-period text');
+    expect(css).toContain('.mermaid-diagram .pele-timeline .pele-event rect');
+    expect(css).toContain('.mermaid-diagram .pele-timeline .pele-edge');
   });
 
   it('caches rendered SVGs and clears cache cleanly', () => {
