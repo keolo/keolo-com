@@ -1,6 +1,6 @@
 ---
 title: 'Evolve'
-description: 'Conducted a one-month Platform Engineering & Pilot Readiness Diagnostic for a multimodal biosensing and VR startup, partnering with the C-Suite to bridge gaps with Engineering and define technical strategy.'
+description: 'Led a Platform & Pilot Diagnostic for a biosensing/VR startup, aligning C-Suite and Engineering strategy.'
 draft: false
 weight: 15
 showtoc: false
