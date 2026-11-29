@@ -248,4 +248,16 @@ describe('production dist output (when built)', () => {
       }
     }
   );
+
+  it.skipIf(!hasDist)('verifies header and footer borders are removed', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    expect(indexHtml).not.toMatch(/<header[^>]*border-b/);
+    expect(indexHtml).not.toMatch(/<footer[^>]*border-t/);
+  });
+
+  it.skipIf(!hasDist)('verifies backticks are removed from inline code in CSS', () => {
+    const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
+    const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    expect(combinedCss).toContain('content:none!important');
+  });
 });

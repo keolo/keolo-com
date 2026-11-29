@@ -208,3 +208,11 @@
   fill: var(--color-mocha-text);
   font-weight: 500;
 }
+
+/* Remove rendering backticks from inline code */
+.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *))::before,
+.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *))::after,
+code::before,
+code::after {
+  content: none !important;
+}
