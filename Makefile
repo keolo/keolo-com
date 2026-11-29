@@ -34,12 +34,12 @@ maintain: install
 	pnpm run check
 	pnpm run lint
 	pnpm run format:check
+	pnpm run build
 	pnpm run test
 	pnpm audit --audit-level=high || true
-	pnpm run build
 
 build: install
 	pnpm run build
 
 clean:
-	rm -rf dist/ .astro/
+	rm -rf dist/ .astro/ node_modules/.astro/

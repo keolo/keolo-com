@@ -7,7 +7,7 @@ cover:
   image: 'images/covers/profile.jpg'
 ---
 
-## Leadership style As fill:#313244,stroke:#9399b2,stroke-width:2px,color:#cdd6f4
+## Leadership style
 
 Every decision starts with the user and hard data, favoring simple, well-documented architectures that scale gracefully and remain easy to maintain while meeting the highest security and privacy bars. I automate the rote, instrument quality, and run transparent, continuous release cadences that keep momentum high and surprises low.
 

@@ -22,9 +22,7 @@ const ehrChapters = ehrPosts.filter((p) => p.slug !== 'how-to-build-an-ehr');
       </p>
     </header>
 
-    <div
-      class="divide-y divide-mocha-surface1 rounded-2xl border border-mocha-surface1 bg-mocha-surface0"
-    >
+    <div class="divide-y divide-mocha-surface1 rounded-2xl bg-mocha-surface0">
       {
         standalonePosts.map((post) => (
           <a href={`/posts/${post.slug}/`} class="group block p-6 transition hover:bg-mocha-base">

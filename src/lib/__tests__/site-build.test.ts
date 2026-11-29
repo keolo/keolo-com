@@ -113,12 +113,26 @@ describe('production dist output (when built)', () => {
     }
   );
 
-  it.skipIf(!hasDist)('renders inline Mermaid SVGs with zero client-side Mermaid scripts', () => {
-    const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
-    expect(aboutHtml).toContain('<figure class="mermaid-diagram"');
-    expect(aboutHtml).toContain('<svg');
-    expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
-  });
+  it.skipIf(!hasDist)(
+    'renders inline Pele SVGs with zero client-side Mermaid or Pele scripts',
+    () => {
+      const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
+      expect(aboutHtml).toContain('<figure class="mermaid-diagram pele"');
+      expect(aboutHtml).toContain('<svg');
+      expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
+      expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+
+      // Ensure no escaped raw HTML tag artifacts in rendered diagrams (e.g. &lt;b&gt;, &lt;code&gt;, etc.)
+      // We check inside the <figure> blocks.
+      const figureMatches =
+        aboutHtml.match(/<figure class="mermaid-diagram pele"[\s\S]*?<\/figure>/g) || [];
+      expect(figureMatches.length).toBeGreaterThan(0);
+      for (const figure of figureMatches) {
+        expect(figure).not.toContain('&lt;');
+        expect(figure).not.toContain('&gt;');
+      }
+    }
+  );
 
   it.skipIf(!hasDist)('verifies Evolve case study in LLM indexes and metadata', () => {
     const llmsTxt = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf8');
@@ -234,4 +248,16 @@ describe('production dist output (when built)', () => {
       }
     }
   );
+
+  it.skipIf(!hasDist)('verifies header and footer borders are removed', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    expect(indexHtml).not.toMatch(/<header[^>]*border-b/);
+    expect(indexHtml).not.toMatch(/<footer[^>]*border-t/);
+  });
+
+  it.skipIf(!hasDist)('verifies backticks are removed from inline code in CSS', () => {
+    const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
+    const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    expect(combinedCss).toContain('content:none!important');
+  });
 });

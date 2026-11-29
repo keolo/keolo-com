@@ -139,7 +139,7 @@ const highlights = [
               Keolo
             </span>
           </h1>
-          <DecipherText class="mt-6 text-lg leading-relaxed text-mocha-overlay1 sm:text-xl" />
+          <DecipherText class="mt-6 text-lg leading-relaxed text-mocha-overlay1" />
 
           <div class="hero-cta-enter mt-8 flex flex-wrap items-center gap-3">
             <a
@@ -224,7 +224,7 @@ const highlights = [
           projects.map((project) => (
             <a
               href={`/projects/${project.slug}/`}
-              class="group flex flex-col overflow-hidden rounded-2xl border border-mocha-surface1 bg-mocha-surface0 transition hover:border-mocha-overlay0"
+              class="group flex flex-col overflow-hidden rounded-2xl bg-mocha-surface0 transition"
             >
               {project.data.cover?.image ? (
                 <div class="aspect-16/10 overflow-hidden bg-mocha-mantle">
@@ -271,9 +271,7 @@ const highlights = [
         </a>
       </div>
 
-      <div
-        class="mt-8 divide-y divide-mocha-surface1 rounded-2xl border border-mocha-surface1 bg-mocha-surface0"
-      >
+      <div class="mt-8 divide-y divide-mocha-surface1 rounded-2xl bg-mocha-surface0">
         {
           featuredPosts.map((post) => (
             <a
