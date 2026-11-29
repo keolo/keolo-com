@@ -95,23 +95,23 @@
   color: var(--color-mocha-crust);
 }
 
-::highlight(keolo-hl-amber) {
+::highlight(keolo-hl-yellow) {
   background-color: var(--color-mocha-yellow);
   color: var(--color-mocha-crust);
 }
-::highlight(keolo-hl-mint) {
+::highlight(keolo-hl-green) {
   background-color: var(--color-mocha-green);
   color: var(--color-mocha-crust);
 }
-::highlight(keolo-hl-sky) {
-  background-color: var(--color-mocha-sky);
+::highlight(keolo-hl-sapphire) {
+  background-color: var(--color-mocha-sapphire);
   color: var(--color-mocha-crust);
 }
-::highlight(keolo-hl-rose) {
-  background-color: var(--color-mocha-rosewater);
+::highlight(keolo-hl-pink) {
+  background-color: var(--color-mocha-pink);
   color: var(--color-mocha-crust);
 }
-::highlight(keolo-hl-violet) {
+::highlight(keolo-hl-mauve) {
   background-color: var(--color-mocha-mauve);
   color: var(--color-mocha-crust);
 }
