@@ -32,8 +32,9 @@ The migration replaces the monochrome `--color-graphite-*` light/black split wit
 
 ```css
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Catppuccin Mocha — Surfaces & Backgrounds */
   --color-mocha-crust: #11111b;
@@ -84,8 +85,12 @@ The migration replaces the monochrome `--color-graphite-*` light/black split wit
 | Draft Badge | `mocha-yellow` (15% bg) | `#f9e2af` text | `mocha-base` (`#1e1e2e`) | 12.7 : 1 | AAA |
 | Availability Dot | `mocha-green` | `#a6e3a1` | `mocha-surface0` (`#313244`) | 9.7 : 1 | AAA |
 
-### 2.3 Prose & Syntax Highlighting
+### 2.3 Typography, Prose & Syntax Highlighting
 
+- **Google Fonts Pairing** (loaded via `<link rel="preconnect">` + Google Fonts CSS2 in `src/components/SEOHead.astro`):
+  - **Headings / Display (`--font-display`)**: **`Fraunces`** (variable soft-serif, `opsz,SOFT,WONK,wght`, tuned to `font-variation-settings: 'SOFT' 40, 'WONK' 0` for warm editorial gravitas without quirkiness). Applied to `h1`–`h4` and `.prose :is(h1, h2, h3, h4)`.
+  - **Body / UI (`--font-sans`)**: **`Atkinson Hyperlegible Next`** (variable sans-serif from the Braille Institute — high character distinction, rare on developer sites, ideal for long-form technical & HealthTech reading on dark Mocha surfaces).
+  - **Code / Technical / ASCII (`--font-mono`)**: **`Spline Sans Mono`** (grotesque geometric monospace with clean proportions for code blocks, series indices, metadata, and `HeroAsciiBackground.astro`).
 - In `src/styles/global.css`, configure `.prose` (used with `prose-invert` on `PostLayout.astro`, `ProjectLayout.astro`, and `about.astro`) with explicit Mocha `--tw-prose-invert-*` variables:
   - `--tw-prose-invert-body: var(--color-mocha-text);`
   - `--tw-prose-invert-headings: var(--color-mocha-text);`
@@ -166,7 +171,7 @@ In `src/lib/mermaid-v13.ts`, initialize Mermaid once with `theme: 'base'` and Ca
 export const MOCHA_MERMAID_THEME = {
   darkMode: true,
   background: '#181825',
-  fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, sans-serif',
+  fontFamily: 'Atkinson Hyperlegible Next, ui-sans-serif, system-ui, -apple-system, sans-serif',
   fontSize: '14px',
   primaryColor: '#313244',
   primaryTextColor: '#cdd6f4',

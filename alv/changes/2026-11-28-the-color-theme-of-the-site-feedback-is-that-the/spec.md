@@ -25,6 +25,7 @@ This specification defines the visual theme behavior, token architecture, Hero A
 - **When** the page renders
 - **Then** the document canvas uses Catppuccin Mocha `Base` (`#1e1e2e`), chrome surfaces (sticky `<Header />`, `<Footer />`, homepage hero backdrop) use `Mantle` (`#181825`), cards and interactive containers use `Surface 0` (`#313244`) with `Surface 1` (`#45475a`) borders, and typography uses `Text` (`#cdd6f4`), `Subtext 1` (`#bac2de`), and `Subtext 0` (`#a6adc8`),
 - **And** zero UI surfaces, buttons, hero sections, or `public/k-mark.svg` use stark pure black (`#000000`) or `graphite-950` (`#09090b`),
+- **And** headings render in **Fraunces** (soft-serif display via Google Fonts), body/UI copy renders in **Atkinson Hyperlegible Next**, and code/technical metadata renders in **Spline Sans Mono**,
 - **And** code blocks rendered by Shiki use the `catppuccin-mocha` theme,
 - **And** `<SEOHead />` emits `<meta name="theme-color" content="#1e1e2e" />` so browser chrome matches the Mocha canvas.
 
