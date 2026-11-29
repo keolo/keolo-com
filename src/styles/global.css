@@ -153,26 +153,27 @@
   display: flex;
   justify-content: center;
 
-  /* Pele Diagram CSS Variables mapped to Catppuccin Mocha */
+  /* Pele native CSS theming — Catppuccin Mocha */
   --pele-bg: transparent;
   --pele-fg: var(--color-mocha-text);
   --pele-muted: var(--color-mocha-subtext0);
-  --pele-line: var(--color-mocha-overlay0);
+  --pele-line: var(--color-mocha-overlay2);
   --pele-surface: var(--color-mocha-surface0);
   --pele-surface-alt: var(--color-mocha-surface1);
   --pele-border: var(--color-mocha-surface2);
-  --pele-accent: var(--color-mocha-mauve);
+  --pele-accent: var(--color-mocha-blue);
   --pele-error: var(--color-mocha-red);
   --pele-font: var(--font-sans);
+  --pele-font-mono: var(--font-mono);
   --pele-radius: 0.5rem;
   --pele-series-1: var(--color-mocha-blue);
-  --pele-series-2: var(--color-mocha-green);
-  --pele-series-3: var(--color-mocha-peach);
-  --pele-series-4: var(--color-mocha-mauve);
-  --pele-series-5: var(--color-mocha-flamingo);
-  --pele-series-6: var(--color-mocha-teal);
-  --pele-series-7: var(--color-mocha-yellow);
-  --pele-series-8: var(--color-mocha-sapphire);
+  --pele-series-2: var(--color-mocha-teal);
+  --pele-series-3: var(--color-mocha-mauve);
+  --pele-series-4: var(--color-mocha-peach);
+  --pele-series-5: var(--color-mocha-green);
+  --pele-series-6: var(--color-mocha-pink);
+  --pele-series-7: var(--color-mocha-sapphire);
+  --pele-series-8: var(--color-mocha-yellow);
 }
 
 .mermaid-diagram svg {

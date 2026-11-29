@@ -53,6 +53,9 @@ status: COMPLETED
   - [ ] Zero escaped literal HTML tag artifacts (`&lt;b&gt;`, `&lt;small&gt;`, `&lt;code&gt;`) or broken `\n` sequences appear inside rendered diagram SVGs in `dist/`.
   - [ ] All 3 `timeline` diagrams (`evolve.md`, `joyo.md`, `riiu.md`) and all 18 flowcharts/graphs render cleanly with readable Mocha styling.
 
+```yaml
+status: IN PROGRESS
+```
 ## Task T4: Update Unit Tests, Build Integration Tests & Documentation
 - status: PENDING
 - blocked_by: [T1, T2, T3]

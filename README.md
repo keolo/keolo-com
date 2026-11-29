@@ -1,6 +1,6 @@
 # keolo.com
 
-Personal website for **Keolo**, Managing Partner & Fractional CTO at [Aliveness Ventures](https://aliveness.ventures), built with [Astro](https://astro.build/), [Tailwind CSS v4](https://tailwindcss.com/), and build-time [Mermaid v13 Alpha](https://mermaid.js.org/) SVG rendering.
+Personal website for **Keolo**, Managing Partner & Fractional CTO at [Aliveness Ventures](https://aliveness.ventures), built with [Astro](https://astro.build/), [Tailwind CSS v4](https://tailwindcss.com/), and build-time [Pele](https://pele.run/) SVG rendering.
 
 ## Prerequisites
 
@@ -37,9 +37,9 @@ make clean
 - **Projects**: `src/content/projects/` (case studies with interactive `<Carousel />` galleries)
 - **Drafts**: Set `draft: true` in frontmatter to preview locally in `alv run` while automatically excluding the entry from production builds, `sitemap-index.xml`, `rss.xml`, `llms.txt`, and `llms-full.txt`.
 
-## Build-Time Mermaid v13 SVG Pipeline
+## Build-Time Pele SVG Pipeline
 
-All fenced ` ```mermaid ` blocks are rendered DOM-free at build/dev time via `src/lib/mermaid-v13.ts` (`mermaid@13.0.0-alpha.3`) into inline `<svg>` elements. Zero client-side Mermaid JavaScript is shipped to the browser, and invalid or unsupported diagrams fail the build fast with the offending file path.
+All fenced ` ```mermaid ` blocks are rendered DOM-free at build/dev time via `src/lib/pele-diagrams.ts` (`pele`) into inline `<svg>` elements. Zero client-side Pele JavaScript is shipped to the browser, and invalid or unsupported diagrams fail the build fast with the offending file path.
 
 ## SEO & LLM Outputs
 

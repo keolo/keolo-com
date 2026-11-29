@@ -115,7 +115,7 @@ describe('production dist output (when built)', () => {
 
   it.skipIf(!hasDist)('renders inline Mermaid SVGs with zero client-side Mermaid scripts', () => {
     const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
-    expect(aboutHtml).toContain('<figure class="mermaid-diagram"');
+    expect(aboutHtml).toContain('<figure class="mermaid-diagram pele"');
     expect(aboutHtml).toContain('<svg');
     expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
   });

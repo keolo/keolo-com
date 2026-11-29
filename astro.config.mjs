@@ -3,14 +3,14 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
-import remarkMermaidV13 from './src/lib/mermaid-v13';
+import remarkPeleDiagrams from './src/lib/pele-diagrams';
 
 export default defineConfig({
   site: 'https://keolo.com',
   integrations: [mdx(), sitemap()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMermaidV13],
+      remarkPlugins: [remarkPeleDiagrams],
     }),
     shikiConfig: {
       theme: 'catppuccin-mocha',
