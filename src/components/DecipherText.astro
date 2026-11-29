@@ -26,16 +26,25 @@ const line1Segments: Segment[] = [
     target: '_blank',
     rel: 'noopener noreferrer',
     class:
-      'font-medium text-mocha-text underline decoration-mocha-overlay1 underline-offset-4 transition-colors hover:decoration-mocha-text',
+      'font-medium text-mocha-sapphire underline decoration-mocha-sapphire/40 underline-offset-4 transition-colors hover:text-mocha-sky hover:decoration-mocha-sky',
   },
   {
     type: 'text',
-    content: ', turning ideas into ',
+    content: ', turning ',
+  },
+  {
+    type: 'strong',
+    content: 'ideas',
+    class: 'font-semibold text-mocha-yellow',
+  },
+  {
+    type: 'text',
+    content: ' into ',
   },
   {
     type: 'strong',
     content: 'revenue-generating products',
-    class: 'font-semibold text-mocha-text',
+    class: 'font-semibold text-mocha-green',
   },
   {
     type: 'text',
@@ -51,15 +60,14 @@ const line2Segments: Segment[] = [
 ];
 ---
 
-<p class:list={['decipher-text relative leading-relaxed', className]} data-decipher-text>
+<p class:list={['decipher-text font-mono relative leading-relaxed', className]} data-decipher-text>
   <span class="sr-only">
     Partner &amp; CTO at <a
       href="https://aliveness.ventures"
       target="_blank"
       rel="noopener noreferrer">Aliveness Ventures</a
-    >, turning ideas into <strong class="font-semibold text-mocha-text"
-      >revenue-generating products</strong
-    >. 20+ years building products and startups.
+    >, turning <strong>ideas</strong> into <strong>revenue-generating products</strong>. 20+ years
+    building products and startups.
   </span>
   <span class="decipher-visual" aria-hidden="true">
     <span class="decipher-cursor is-initial" aria-hidden="true"></span>
@@ -95,7 +103,7 @@ const line2Segments: Segment[] = [
             );
           }
           return (
-            <span>
+            <span class={segment.class}>
               {chars.map((char) => (
                 <span class="decipher-char is-hidden" data-char={char}>
                   {char}
@@ -112,7 +120,7 @@ const line2Segments: Segment[] = [
         line2Segments.map((segment) => {
           const chars = segment.content.split('');
           return (
-            <span>
+            <span class={segment.class}>
               {chars.map((char) => (
                 <span class="decipher-char is-hidden" data-char={char}>
                   {char}
@@ -139,6 +147,11 @@ const line2Segments: Segment[] = [
 </noscript>
 
 <style>
+  .decipher-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+  }
+
   .decipher-visual {
     display: inline;
   }
@@ -154,9 +167,9 @@ const line2Segments: Segment[] = [
 
   .decipher-char.is-scrambling {
     visibility: visible;
-    opacity: 0.65;
-    color: #9ca3af;
-    text-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
+    opacity: 0.75;
+    color: inherit;
+    text-shadow: 0 0 4px currentColor;
   }
 
   .decipher-char.is-resolved {
