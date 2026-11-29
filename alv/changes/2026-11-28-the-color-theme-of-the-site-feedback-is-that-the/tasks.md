@@ -39,10 +39,13 @@ status: COMPLETED
 - **Description**:
   Replace all `graphite-*`, `bg-white`, `prose-zinc`, and stark-black classes across `src/layouts/BaseLayout.astro`, `src/layouts/PostLayout.astro`, `src/layouts/ProjectLayout.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/SeriesNav.astro`, `src/components/Carousel.astro`, `src/components/TextHighlighter.astro`, `src/lib/text-highlighter.ts`, `src/pages/index.astro`, `src/pages/about.astro`, `src/pages/posts/index.astro`, and `src/pages/projects/index.astro` with Catppuccin Mocha tokens (`bg-mocha-base`, `bg-mocha-mantle`, `bg-mocha-surface0`, `border-mocha-surface1`, `text-mocha-text`, `text-mocha-subtext1`, `bg-mocha-lavender text-mocha-crust`, `prose-invert`, etc.). Update `DEFAULT_HIGHLIGHT_COLORS` in `src/lib/text-highlighter.ts` to Mocha pastel tokens.
 ### Acceptance Criteria
-  - [ ] Zero `graphite-*` or `#09090b` references remain in `src/layouts/`, `src/components/`, `src/pages/`, or `src/lib/text-highlighter.ts`.
-  - [ ] All primary CTAs, navigation pills, cards, badges, carousels, and the floating text-highlighter toolbar use Catppuccin Mocha tokens with ≥ 4.5:1 contrast and visible `focus-visible` outlines.
-  - [ ] Homepage hero uses `bg-mocha-mantle` with soft Lavender/Mauve ambient glow instead of `bg-graphite-950`.
+  - [x] Zero `graphite-*` or `#09090b` references remain in `src/layouts/`, `src/components/`, `src/pages/`, or `src/lib/text-highlighter.ts`.
+  - [x] All primary CTAs, navigation pills, cards, badges, carousels, and the floating text-highlighter toolbar use Catppuccin Mocha tokens with ≥ 4.5:1 contrast and visible `focus-visible` outlines.
+  - [x] Homepage hero uses `bg-mocha-mantle` with soft Lavender/Mauve ambient glow instead of `bg-graphite-950`.
 
+```yaml
+status: COMPLETED
+```
 ## Task T3: Re-Theme Hero ASCII Background Animation to Catppuccin Mocha
 - status: PENDING
 - blocked_by: [T1]

@@ -151,7 +151,7 @@ describe('text-highlighter', () => {
       controller.applyHighlight(mockRange);
 
       expect((globalThis as any).CSS.highlights.set).toHaveBeenCalledWith(
-        'keolo-hl-amber',
+        'keolo-hl-yellow',
         expect.anything()
       );
       expect(mockHighlight.add).toHaveBeenCalledWith(mockRange);

@@ -21,20 +21,20 @@ const coverImage = aboutEntry.data.cover?.image
   image={coverImage}
 >
   <article class="mx-auto max-w-3xl">
-    <header class="mb-10 border-b border-graphite-200 pb-8">
-      <p class="text-xs font-semibold tracking-wider text-graphite-500 uppercase">Profile</p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-graphite-950 sm:text-5xl">
+    <header class="mb-10 border-b border-mocha-surface1 pb-8">
+      <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">Profile</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-mocha-text sm:text-5xl">
         {aboutEntry.data.title}
       </h1>
       <img
         src={coverImage}
         alt="Keolo profile"
-        class="mt-8 w-full rounded-2xl border border-graphite-200 object-cover shadow-xs"
+        class="mt-8 w-full rounded-2xl border border-mocha-surface1 object-cover shadow-xs"
       />
     </header>
 
     <div
-      class="prose prose-zinc max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-graphite-900 prose-a:underline-offset-4"
+      class="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-mocha-text prose-a:underline-offset-4"
       data-highlight-root
     >
       <Content />

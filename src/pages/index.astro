@@ -38,7 +38,7 @@ const highlights = [
 >
   <Fragment slot="hero">
     <section
-      class="relative flex w-full min-h-screen min-h-[100dvh] flex-col justify-end overflow-hidden bg-graphite-950 px-4 pb-24 pt-16 text-white sm:px-6 sm:pb-28 lg:px-8 lg:pb-32"
+      class="relative flex w-full min-h-screen min-h-[100dvh] flex-col justify-end overflow-hidden bg-mocha-mantle px-4 pb-24 pt-16 text-mocha-text sm:px-6 sm:pb-28 lg:px-8 lg:pb-32"
     >
       <HeroAsciiBackground />
 
@@ -53,7 +53,7 @@ const highlights = [
           id="hero-bg-prev"
           aria-label="Previous animation"
           title="Previous animation"
-          class="group flex cursor-pointer items-center p-1.5 text-graphite-500 transition-colors duration-200 hover:text-white"
+          class="group flex cursor-pointer items-center p-1.5 text-mocha-overlay1 transition-colors duration-200 hover:text-mocha-text"
         >
           <svg
             class="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -74,7 +74,7 @@ const highlights = [
           type="button"
           id="hero-bg-mode-name"
           title="Click to cycle animation"
-          class="min-w-[8rem] cursor-pointer text-center text-[10px] font-medium tracking-widest text-graphite-500 uppercase opacity-80 transition-colors duration-200 hover:text-graphite-300 select-none"
+          class="min-w-[8rem] cursor-pointer text-center text-[10px] font-medium tracking-widest text-mocha-overlay1 uppercase opacity-80 transition-colors duration-200 hover:text-mocha-overlay1 select-none"
         >
           <span id="hero-bg-mode-label">RAIN</span>
         </button>
@@ -84,7 +84,7 @@ const highlights = [
           id="hero-bg-next"
           aria-label="Next animation"
           title="Next animation"
-          class="group flex cursor-pointer items-center p-1.5 text-graphite-500 transition-colors duration-200 hover:text-white"
+          class="group flex cursor-pointer items-center p-1.5 text-mocha-overlay1 transition-colors duration-200 hover:text-mocha-text"
         >
           <svg
             class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -102,17 +102,17 @@ const highlights = [
       <!-- Ambient background glow for visual depth -->
       <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          class="hero-glow-enter absolute -top-32 left-1/2 h-[480px] w-[750px] -translate-x-1/2 rounded-full bg-radial from-white/[0.05] via-white/[0.015] to-transparent blur-3xl"
+          class="hero-glow-enter absolute -top-32 left-1/2 h-[480px] w-[750px] -translate-x-1/2 rounded-full bg-radial from-mocha-lavender/[0.05] via-mocha-mauve/[0.015] to-transparent blur-3xl"
         >
         </div>
       </div>
 
       <div class="relative z-10 mx-auto w-full max-w-5xl">
         <div
-          class="hero-card-enter w-full max-w-5xl rounded-2xl bg-graphite-950/5 p-6 sm:rounded-3xl sm:p-8 md:p-10 backdrop-blur-xs"
+          class="hero-card-enter w-full max-w-5xl rounded-2xl bg-mocha-surface0/50 p-6 sm:rounded-3xl sm:p-8 md:p-10 backdrop-blur-xs"
         >
           <p
-            class="hero-badge-enter inline-flex items-center gap-2.5 rounded-full border border-graphite-800/90 bg-graphite-900/80 px-3.5 py-1 text-xs font-medium text-graphite-300 shadow-[0_0_20px_-3px_rgba(255,255,255,0.04)] backdrop-blur-md transition hover:border-graphite-700"
+            class="hero-badge-enter inline-flex items-center gap-2.5 rounded-full border border-mocha-subtext0/90 bg-mocha-surface1/80 px-3.5 py-1 text-xs font-medium text-mocha-overlay1 shadow-[0_0_20px_-3px_rgba(255,255,255,0.04)] backdrop-blur-md transition hover:border-mocha-overlay2"
           >
             <span class="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
               <span
@@ -123,22 +123,22 @@ const highlights = [
             <span>Fractional CTO &bull; AI, HealthTech &amp; FinTech</span>
           </p>
           <h1
-            class="hero-title-enter mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.1]"
+            class="hero-title-enter mt-6 text-4xl font-bold tracking-tight text-mocha-text sm:text-5xl sm:leading-[1.1]"
           >
             <span
-              class="bg-gradient-to-r from-white via-graphite-100 to-graphite-300 bg-clip-text text-transparent"
+              class="bg-gradient-to-r from-mocha-text via-mocha-subtext1 to-mocha-overlay1 bg-clip-text text-transparent"
             >
               Keolo
             </span>
           </h1>
-          <DecipherText class="mt-6 text-lg leading-relaxed text-graphite-300 sm:text-xl" />
+          <DecipherText class="mt-6 text-lg leading-relaxed text-mocha-overlay1 sm:text-xl" />
 
           <div class="hero-cta-enter mt-8 flex flex-wrap items-center gap-3">
             <a
               href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Egyi1WiHd5jvKcIoI3B6T9NnGpeIssIZd7vGybBS6Sl_JyUBMjMk7Lp3YL2GCfb_GjyVjbDMI?gv=true"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-graphite-950 shadow-[0_0_20px_-3px_rgba(255,255,255,0.2)] transition duration-200 hover:bg-graphite-200 hover:shadow-[0_0_25px_0px_rgba(255,255,255,0.3)] active:scale-[0.98]"
+              class="group inline-flex items-center gap-2 rounded-lg bg-mocha-lavender px-5 py-3 text-sm font-medium text-mocha-crust shadow-[0_0_20px_-3px_rgba(203,166,247,0.2)] transition duration-200 hover:bg-mocha-mauve hover:shadow-[0_0_25px_0px_rgba(203,166,247,0.3)] active:scale-[0.98]"
             >
               <span>Book a Call</span>
               <span
@@ -148,7 +148,7 @@ const highlights = [
             </a>
             <a
               href="/about/"
-              class="inline-flex items-center gap-2 rounded-lg border border-graphite-800 bg-graphite-900/60 px-5 py-3 text-sm font-medium text-graphite-200 backdrop-blur-sm transition duration-200 hover:border-graphite-700 hover:bg-graphite-800 active:scale-[0.98]"
+              class="inline-flex items-center gap-2 rounded-lg border border-mocha-surface2 bg-mocha-surface0/60 px-5 py-3 text-sm font-medium text-mocha-text backdrop-blur-sm transition duration-200 hover:border-mocha-surface1 hover:bg-mocha-surface1 active:scale-[0.98]"
             >
               About &amp; Engagement Models
             </a>
@@ -160,10 +160,10 @@ const highlights = [
         <a
           href="#content"
           aria-label="Scroll down"
-          class="group flex flex-col items-center gap-1.5 text-graphite-500 transition-colors duration-200 hover:text-white"
+          class="group flex flex-col items-center gap-1.5 text-mocha-overlay1 transition-colors duration-200 hover:text-mocha-text"
         >
           <span
-            class="text-[10px] font-medium tracking-widest text-graphite-500 uppercase opacity-80 transition-colors group-hover:text-graphite-300"
+            class="text-[10px] font-medium tracking-widest text-mocha-overlay1 uppercase opacity-80 transition-colors group-hover:text-mocha-overlay1"
             >Scroll</span
           >
           <svg
@@ -189,24 +189,24 @@ const highlights = [
       <MotionReveal class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           highlights.map((item) => (
-            <div class="rounded-2xl border border-graphite-200 bg-white p-6 shadow-xs transition hover:border-graphite-400">
-              <h2 class="text-sm font-semibold tracking-tight text-graphite-950">{item.label}</h2>
-              <p class="mt-2 text-sm leading-relaxed text-graphite-600">{item.detail}</p>
+            <div class="rounded-2xl border border-mocha-surface1 bg-mocha-surface0 p-6 shadow-xs transition hover:border-mocha-overlay0">
+              <h2 class="text-sm font-semibold tracking-tight text-mocha-text">{item.label}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-mocha-subtext0">{item.detail}</p>
             </div>
           ))
         }
       </MotionReveal>
     </section>
 
-    <MotionReveal class="mt-16 border-t border-graphite-200 pt-14">
+    <MotionReveal class="mt-16 border-t border-mocha-surface1 pt-14">
       <div class="flex items-end justify-between gap-4">
         <div>
-          <p class="text-xs font-semibold tracking-wider text-graphite-500 uppercase">
+          <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">
             Selected Work
           </p>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-graphite-950">Projects</h2>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Projects</h2>
         </div>
-        <a href="/projects/" class="text-sm font-medium text-graphite-600 hover:text-graphite-950">
+        <a href="/projects/" class="text-sm font-medium text-mocha-subtext0 hover:text-mocha-text">
           All projects →
         </a>
       </div>
@@ -216,10 +216,10 @@ const highlights = [
           projects.map((project) => (
             <a
               href={`/projects/${project.slug}/`}
-              class="group flex flex-col overflow-hidden rounded-2xl border border-graphite-200 bg-white transition hover:border-graphite-400"
+              class="group flex flex-col overflow-hidden rounded-2xl border border-mocha-surface1 bg-mocha-surface0 transition hover:border-mocha-overlay0"
             >
               {project.data.cover?.image ? (
-                <div class="aspect-16/10 overflow-hidden bg-graphite-100">
+                <div class="aspect-16/10 overflow-hidden bg-mocha-mantle">
                   <img
                     src={
                       project.data.cover.image.startsWith('/')
@@ -231,20 +231,20 @@ const highlights = [
                   />
                 </div>
               ) : (
-                <div class="aspect-16/10 flex items-center justify-center bg-graphite-50 border-b border-graphite-100">
-                  <span class="text-4xl font-bold text-graphite-200 uppercase tracking-widest group-hover:text-graphite-300 transition-colors">
+                <div class="aspect-16/10 flex items-center justify-center bg-mocha-base border-b border-mocha-surface0">
+                  <span class="text-4xl font-bold text-mocha-overlay2 uppercase tracking-widest group-hover:text-mocha-overlay1 transition-colors">
                     {project.data.title.slice(0, 2)}
                   </span>
                 </div>
               )}
               <div class="flex flex-1 flex-col p-5">
-                <h3 class="text-lg font-semibold text-graphite-950 group-hover:underline">
+                <h3 class="text-lg font-semibold text-mocha-text group-hover:underline">
                   {project.data.title}
                 </h3>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-graphite-600">
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-mocha-subtext0">
                   {project.data.description}
                 </p>
-                <span class="mt-4 text-xs font-semibold text-graphite-800">Read case study →</span>
+                <span class="mt-4 text-xs font-semibold text-mocha-text">Read case study →</span>
               </div>
             </a>
           ))
@@ -252,35 +252,37 @@ const highlights = [
       </div>
     </MotionReveal>
 
-    <MotionReveal class="mt-16 border-t border-graphite-200 pt-14">
+    <MotionReveal class="mt-16 border-t border-mocha-surface1 pt-14">
       <div class="flex items-end justify-between gap-4">
         <div>
-          <p class="text-xs font-semibold tracking-wider text-graphite-500 uppercase">Writing</p>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-graphite-950">Latest Posts</h2>
+          <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">Writing</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Latest Posts</h2>
         </div>
-        <a href="/posts/" class="text-sm font-medium text-graphite-600 hover:text-graphite-950">
+        <a href="/posts/" class="text-sm font-medium text-mocha-subtext0 hover:text-mocha-text">
           All posts →
         </a>
       </div>
 
       <div
-        class="mt-8 divide-y divide-graphite-200 rounded-2xl border border-graphite-200 bg-white"
+        class="mt-8 divide-y divide-mocha-surface1 rounded-2xl border border-mocha-surface1 bg-mocha-surface0"
       >
         {
           featuredPosts.map((post) => (
             <a
               href={`/posts/${post.slug}/`}
-              class="group flex flex-col justify-between gap-2 p-6 transition hover:bg-graphite-50 sm:flex-row sm:items-center"
+              class="group flex flex-col justify-between gap-2 p-6 transition hover:bg-mocha-base sm:flex-row sm:items-center"
             >
               <div>
-                <h3 class="text-base font-semibold text-graphite-950 group-hover:underline">
+                <h3 class="text-base font-semibold text-mocha-text group-hover:underline">
                   {post.data.title}
                 </h3>
                 {post.data.description && (
-                  <p class="mt-1 line-clamp-2 text-sm text-graphite-600">{post.data.description}</p>
+                  <p class="mt-1 line-clamp-2 text-sm text-mocha-subtext0">
+                    {post.data.description}
+                  </p>
                 )}
               </div>
-              <span class="shrink-0 text-sm font-medium text-graphite-500 group-hover:text-graphite-950">
+              <span class="shrink-0 text-sm font-medium text-mocha-overlay1 group-hover:text-mocha-text">
                 Read →
               </span>
             </a>

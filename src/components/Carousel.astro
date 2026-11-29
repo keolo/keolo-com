@@ -15,14 +15,14 @@ const { items, id = 'project-carousel' } = Astro.props;
 {
   items.length > 0 && (
     <div
-      class="graphite-carousel my-8 overflow-hidden rounded-2xl border border-graphite-200 bg-white shadow-xs"
+      class="mocha-carousel my-8 overflow-hidden rounded-2xl border border-mocha-surface1 bg-mocha-surface0 shadow-xs"
       data-carousel={id}
       tabindex="0"
       role="region"
       aria-roledescription="carousel"
       aria-label="Project gallery"
     >
-      <div class="relative bg-graphite-100">
+      <div class="relative bg-mocha-mantle">
         <div class="relative flex h-[320px] items-center justify-center sm:h-[460px] md:h-[540px]">
           {items.map((item, idx) => (
             <div
@@ -48,7 +48,7 @@ const { items, id = 'project-carousel' } = Astro.props;
               type="button"
               data-carousel-prev
               aria-label="Previous slide"
-              class="absolute top-1/2 left-3 z-20 -translate-y-1/2 rounded-full border border-graphite-200 bg-white/90 px-3 py-2 text-sm font-medium text-graphite-900 shadow-xs backdrop-blur-xs transition hover:bg-white"
+              class="absolute top-1/2 left-3 z-20 -translate-y-1/2 rounded-full border border-mocha-surface1 bg-mocha-surface0/90 px-3 py-2 text-sm font-medium text-mocha-text shadow-xs backdrop-blur-xs transition hover:bg-mocha-surface0"
             >
               ←
             </button>
@@ -56,7 +56,7 @@ const { items, id = 'project-carousel' } = Astro.props;
               type="button"
               data-carousel-next
               aria-label="Next slide"
-              class="absolute top-1/2 right-3 z-20 -translate-y-1/2 rounded-full border border-graphite-200 bg-white/90 px-3 py-2 text-sm font-medium text-graphite-900 shadow-xs backdrop-blur-xs transition hover:bg-white"
+              class="absolute top-1/2 right-3 z-20 -translate-y-1/2 rounded-full border border-mocha-surface1 bg-mocha-surface0/90 px-3 py-2 text-sm font-medium text-mocha-text shadow-xs backdrop-blur-xs transition hover:bg-mocha-surface0"
             >
               →
             </button>
@@ -65,7 +65,7 @@ const { items, id = 'project-carousel' } = Astro.props;
       </div>
 
       {items.length > 1 && (
-        <div class="flex items-center justify-center gap-2 border-t border-graphite-200 bg-white px-4 py-3">
+        <div class="flex items-center justify-center gap-2 border-t border-mocha-surface1 bg-mocha-surface0 px-4 py-3">
           {items.map((item, idx) => (
             <button
               type="button"
@@ -73,7 +73,7 @@ const { items, id = 'project-carousel' } = Astro.props;
               aria-label={`View slide ${idx + 1}: ${item.alt}`}
               class:list={[
                 'h-2.5 w-2.5 rounded-full transition-colors',
-                idx === 0 ? 'bg-graphite-900' : 'bg-graphite-300 hover:bg-graphite-500',
+                idx === 0 ? 'bg-mocha-surface1' : 'bg-mocha-surface2 hover:bg-mocha-base0',
               ]}
             />
           ))}
@@ -104,11 +104,11 @@ const { items, id = 'project-carousel' } = Astro.props;
       });
       dots.forEach((dot, i) => {
         if (i === current) {
-          dot.classList.add('bg-graphite-900');
-          dot.classList.remove('bg-graphite-300');
+          dot.classList.add('bg-mocha-surface1');
+          dot.classList.remove('bg-mocha-surface2');
         } else {
-          dot.classList.remove('bg-graphite-900');
-          dot.classList.add('bg-graphite-300');
+          dot.classList.remove('bg-mocha-surface1');
+          dot.classList.add('bg-mocha-surface2');
         }
       });
     }
