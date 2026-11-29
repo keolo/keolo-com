@@ -22,11 +22,14 @@ related:
 - **Description**:
   Remove `mermaid` (`13.0.0-alpha.3`) and install `pele` via `pnpm` (`package.json` and `pnpm-lock.yaml`). Inspect the installed `pele` TypeScript types and runtime behavior for `render()` (including error handling on invalid syntax and unsupported diagram types like `zenuml`). Create `src/lib/pele-diagrams.ts` exporting `remarkPeleDiagrams` (default), `renderPeleSvg`, and `clearPeleCache` with SHA-256 caching and fail-fast error handling including the source file path. Update `astro.config.mjs` to use `remarkPeleDiagrams` and remove `src/lib/mermaid-v13.ts`.
 ### Acceptance Criteria
-  - [ ] `package.json` and `pnpm-lock.yaml` depend on `pele` and no longer depend on `mermaid`.
-  - [ ] `src/lib/pele-diagrams.ts` renders ```` ```mermaid ```` code blocks synchronously via `pele`'s `render()` into `<figure class="mermaid-diagram pele" role="img" aria-label="Mermaid diagram">${svg}</figure>`.
-  - [ ] `renderPeleSvg` throws a descriptive error including `filePath` on empty blocks, invalid syntax, or unsupported diagram types.
-  - [ ] `astro.config.mjs` uses `remarkPeleDiagrams` and `src/lib/mermaid-v13.ts` is deleted.
+  - [x] `package.json` and `pnpm-lock.yaml` depend on `pele` and no longer depend on `mermaid`.
+  - [x] `src/lib/pele-diagrams.ts` renders ```` ```mermaid ```` code blocks synchronously via `pele`'s `render()` into `<figure class="mermaid-diagram pele" role="img" aria-label="Mermaid diagram">${svg}</figure>`.
+  - [x] `renderPeleSvg` throws a descriptive error including `filePath` on empty blocks, invalid syntax, or unsupported diagram types.
+  - [x] `astro.config.mjs` uses `remarkPeleDiagrams` and `src/lib/mermaid-v13.ts` is deleted.
 
+```yaml
+status: COMPLETED
+```
 ## Task T2: Configure Catppuccin Mocha Pele CSS Variables in `src/styles/global.css`
 - status: PENDING
 - blocked_by: [T1]
