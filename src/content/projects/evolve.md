@@ -20,8 +20,6 @@ tags:
 
 I performed a **Platform Engineering & Pilot Readiness Diagnostic**, working directly with the **C-Suite** to bridge alignment gaps with **Engineering** and advise on technical strategy ahead of a high-stakes pilot launch.
 
----
-
 ## Challenge
 
 Evolve's engineering team had proven the core biosensing and VR concept, but leadership lacked a ground-truth picture of whether the surrounding platform, operator workflows, and team capacity could support an upcoming pilot deadline.
