@@ -40,9 +40,9 @@ const normalizedCover = coverImage
   tags={tags}
 >
   <article class="mx-auto max-w-3xl">
-    <header class="mb-10 border-b border-graphite-200 pb-8">
-      <div class="mb-4 flex items-center gap-2 text-sm text-graphite-500">
-        <a href="/posts/" class="transition-colors hover:text-graphite-900">Posts</a>
+    <header class="mb-10 border-b border-mocha-surface1 pb-8">
+      <div class="mb-4 flex items-center gap-2 text-sm text-mocha-overlay1">
+        <a href="/posts/" class="transition-colors hover:text-mocha-text">Posts</a>
         <span>/</span>
         {
           draft && (
@@ -53,15 +53,15 @@ const normalizedCover = coverImage
         }
       </div>
 
-      <h1 class="text-3xl font-bold tracking-tight text-graphite-950 sm:text-4xl">{title}</h1>
+      <h1 class="text-3xl font-bold tracking-tight text-mocha-text sm:text-4xl">{title}</h1>
 
-      {description && <p class="mt-4 text-lg leading-relaxed text-graphite-600">{description}</p>}
+      {description && <p class="mt-4 text-lg leading-relaxed text-mocha-subtext0">{description}</p>}
 
       {
         tags.length > 0 && (
           <div class="mt-5 flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <span class="rounded-full border border-graphite-200 bg-white px-3 py-1 text-xs font-medium text-graphite-600">
+              <span class="rounded-full border border-mocha-surface1 bg-mocha-surface0 px-3 py-1 text-xs font-medium text-mocha-subtext0">
                 {tag}
               </span>
             ))}
@@ -74,7 +74,7 @@ const normalizedCover = coverImage
           <img
             src={normalizedCover}
             alt={title}
-            class="mt-8 w-full rounded-2xl border border-graphite-200 object-cover shadow-xs"
+            class="mt-8 w-full rounded-2xl border border-mocha-surface1 object-cover shadow-xs"
           />
         )
       }
@@ -87,7 +87,7 @@ const normalizedCover = coverImage
     }
 
     <div
-      class="prose prose-zinc max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-graphite-900 prose-a:underline-offset-4 prose-img:rounded-xl prose-img:border prose-img:border-graphite-200"
+      class="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-mocha-text prose-a:underline-offset-4 prose-img:rounded-xl prose-img:border prose-img:border-mocha-surface1"
       data-highlight-root
     >
       <slot />

@@ -31,20 +31,41 @@ flowchart TD
     const html = await renderMarkdown(md, 'architecture.md');
     expect(html).toContain('<figure class="mermaid-diagram"');
     expect(html).toContain('<svg');
+
+    // Assert Mocha theme variables in SVG output
+    expect(html).toContain('#313244'); // primaryColor
+    expect(html).toContain('#89b4fa'); // primaryBorderColor
+    expect(html).toContain('#9399b2'); // lineColor
+
     expect(html).toContain('</svg>');
     expect(html).not.toContain('<script');
   });
 
-  it('renders a timeline diagram to inline <svg> without a browser DOM', async () => {
+  it('renders a timeline diagram to inline <svg> with multi-color Mocha palette', async () => {
     const md = `\`\`\`mermaid
 timeline
     title Evolution
     2024 : Prompting
     2025 : Spec-Driven Development
+    2026 : Agentic Systems
+    2027 : Autonomous Delivery
 \`\`\`
 `;
     const html = await renderMarkdown(md, 'timeline.md');
     expect(html).toContain('<svg');
+
+    // Assert Mocha theme variables and distinct cScale fills/accents in SVG output
+    expect(html).toContain('#cdd6f4'); // primaryTextColor / cScaleLabel
+    expect(html).toContain('#34486b'); // cScale0 (Blue)
+    expect(html).toContain('#2d5254'); // cScale1 (Teal)
+    expect(html).toContain('#4b3b68'); // cScale2 (Mauve)
+    expect(html).toContain('#5e3f35'); // cScale3 (Peach)
+    expect(html).toContain('#89b4fa'); // cScaleInv0 (Blue accent)
+    expect(html).toContain('#94e2d5'); // cScaleInv1 (Teal accent)
+    expect(html).toContain('#cba6f7'); // cScaleInv2 (Mauve accent)
+    expect(html).toContain('#fab387'); // cScaleInv3 (Peach accent)
+    expect(html).not.toContain('fill="#000000"');
+
     expect(html).toContain('</svg>');
     expect(html).not.toContain('<script');
   });

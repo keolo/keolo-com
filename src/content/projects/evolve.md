@@ -1,6 +1,6 @@
 ---
 title: 'Evolve'
-description: 'Conducted a one-month Platform Engineering & Pilot Readiness Diagnostic for a multimodal biosensing and VR startup, partnering with the C-Suite to bridge gaps with Engineering and define technical strategy.'
+description: 'Led a Platform & Pilot Diagnostic for a biosensing/VR startup, aligning C-Suite and Engineering strategy.'
 draft: false
 weight: 15
 showtoc: false
@@ -19,8 +19,6 @@ tags:
 **Evolve** is a deep-tech human performance startup uniting multimodal hardware biosensors (EEG, PPG, eye tracking) with real-time Unity virtual reality (VR) to deliver adaptive biofeedback training environments for enterprise and research pilots.
 
 I performed a **Platform Engineering & Pilot Readiness Diagnostic**, working directly with the **C-Suite** to bridge alignment gaps with **Engineering** and advise on technical strategy ahead of a high-stakes pilot launch.
-
----
 
 ## Challenge
 
@@ -63,6 +61,21 @@ flowchart TD
     RISKS --> HYBRID
     RISKS --> ROADMAP
     HYBRID --> ROADMAP
+
+    style AUDIT fill:#1e1e2e,stroke:#89b4fa,stroke-width:1.5px,color:#89b4fa
+    style FINDINGS fill:#1e1e2e,stroke:#f9e2af,stroke-width:1.5px,color:#f9e2af
+    style STRATEGY fill:#1e1e2e,stroke:#cba6f7,stroke-width:1.5px,color:#cba6f7
+
+    style CODE fill:#34486b,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+    style FLOW fill:#2d5254,stroke:#94e2d5,stroke-width:2px,color:#cdd6f4
+    style CAP fill:#2b4b63,stroke:#74c7ec,stroke-width:2px,color:#cdd6f4
+
+    style CORE fill:#335241,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style RISKS fill:#5c3445,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+
+    style HYBRID fill:#5e3f35,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style ROADMAP fill:#4b3b68,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+    style ORG fill:#5c3e58,stroke:#f5c2e7,stroke-width:2px,color:#cdd6f4
 ```
 
 ## Strategic Recommendations

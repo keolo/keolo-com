@@ -39,9 +39,9 @@ graph TB
     F[No Full-time Engineers]
     G[Zero Downtime]
   end
-  style E fill:#ffcdd2
-  style F fill:#ffcdd2
-  style G fill:#ffcdd2
+  style E fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style F fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style G fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
 ```
 
 ## Approach
@@ -82,14 +82,14 @@ graph LR
   T --> CIO[Customer.io]
   SH --> F[Front Support]
   SH --> WF[Webflow Landing]
-  style IG fill:#e1f5fe
-  style LS fill:#c5e1a5
-  style SH fill:#fff9c4
-  style SS fill:#bbdefb
-  style T fill:#ffcdd2
-  style CIO fill:#c5cae9
-  style F fill:#d7ccc8
-  style WF fill:#ffccbc
+  style IG fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+  style LS fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+  style SH fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+  style SS fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+  style T fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+  style CIO fill:#313244,stroke:#cba6f7,stroke-width:2px,color:#cdd6f4
+  style F fill:#313244,stroke:#9399b2,stroke-width:2px,color:#cdd6f4
+  style WF fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
 ```
 
 ## Want similar impact?

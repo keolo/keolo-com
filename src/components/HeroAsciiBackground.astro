@@ -14,7 +14,7 @@
       cellW: 9,
       cellH: 10,
       fontSize: 10,
-      bgColor: '#09090b',
+      bgColor: '#181825',
       bgShimmerCount: 20, // Standby shimmer when active
     };
 
@@ -24,21 +24,21 @@
     const CHARS_BG = ['░', '▒', '▖', '▗', '▘', '▝', '▚', '▞', '▀', '▄', '▌', '▐'];
 
     const PALETTE = [
-      [255, 59, 48], // Red
-      [255, 112, 52], // Coral / Orange
-      [255, 179, 38], // Amber
-      [245, 224, 52], // Yellow
-      [120, 235, 72], // Lime
-      [34, 214, 118], // Emerald
-      [24, 218, 224], // Cyan
-      [56, 152, 255], // Sky Blue
-      [99, 102, 241], // Indigo
-      [176, 102, 255], // Violet
-      [244, 72, 150], // Magenta
+      [243, 139, 168], // Red
+      [250, 179, 135], // Peach
+      [249, 226, 175], // Yellow
+      [166, 227, 161], // Green
+      [148, 226, 213], // Teal
+      [137, 220, 235], // Sky
+      [116, 199, 236], // Sapphire
+      [137, 180, 250], // Blue
+      [180, 190, 254], // Lavender
+      [203, 166, 247], // Mauve
+      [245, 194, 231], // Pink
     ];
 
-    const WHITE_HIGHLIGHT = [245, 248, 255];
-    const BG_TEXT_BASE = [24, 24, 28];
+    const WHITE_HIGHLIGHT = [245, 224, 220];
+    const BG_TEXT_BASE = [49, 50, 68];
 
     const canvas = document.getElementById('hero-ascii-bg') as HTMLCanvasElement;
     if (!canvas) return;

@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it, beforeEach, vi } from 'vitest';
 import {
   TextHighlightController,
@@ -151,7 +153,7 @@ describe('text-highlighter', () => {
       controller.applyHighlight(mockRange);
 
       expect((globalThis as any).CSS.highlights.set).toHaveBeenCalledWith(
-        'keolo-hl-amber',
+        'keolo-hl-yellow',
         expect.anything()
       );
       expect(mockHighlight.add).toHaveBeenCalledWith(mockRange);
@@ -168,6 +170,18 @@ describe('text-highlighter', () => {
 
       expect(mockHighlight.clear).toHaveBeenCalled();
       expect(controller.getActiveColor()).toEqual(DEFAULT_HIGHLIGHT_COLORS[0]);
+    });
+  });
+
+  describe('CSS ::highlight rules', () => {
+    it('defines a matching ::highlight() rule in global.css for every default highlight color', () => {
+      const globalCss = readFileSync(resolve(process.cwd(), 'src/styles/global.css'), 'utf-8');
+      for (const color of DEFAULT_HIGHLIGHT_COLORS) {
+        expect(
+          globalCss.includes(`::highlight(${color.id})`),
+          `Missing ::highlight(${color.id}) in src/styles/global.css`
+        ).toBe(true);
+      }
     });
   });
 });
