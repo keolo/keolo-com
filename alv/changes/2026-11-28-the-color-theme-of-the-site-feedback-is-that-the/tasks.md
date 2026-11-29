@@ -97,12 +97,12 @@ status: COMPLETED
 - **Description**:
   Regenerate the 6 illustrated cover PNGs in `public/images/covers/` (`ehr.png`, `composition.png`, `evolve.png`, `riiu.png`, `joyo.png`, `global-peace-yes.png`) in a cohesive Catppuccin Mocha editorial style (`#1e1e2e` / `#181825` warm dark backgrounds with Mocha pastel accents, zero harsh black), preserving exact filenames and aspect ratios. Keep `public/images/covers/profile.jpg` untouched.
 ### Acceptance Criteria
-  - [ ] All 6 illustrated PNGs in `public/images/covers/` are updated to Catppuccin Mocha visuals with valid PNG headers and matching aspect ratios.
-  - [ ] `public/images/covers/profile.jpg` remains unmodified.
-  - [ ] All cover image references in `src/content/` resolve cleanly with zero broken links.
+  - [x] All 6 illustrated PNGs in `public/images/covers/` are updated to Catppuccin Mocha visuals with valid PNG headers and matching aspect ratios.
+  - [x] `public/images/covers/profile.jpg` remains unmodified.
+  - [x] All cover image references in `src/content/` resolve cleanly with zero broken links.
 
 ```yaml
-status: IN PROGRESS
+status: COMPLETED
 ```
 ## Task T7: Update Automated Tests & Run Full Verification Gate
 - status: PENDING
