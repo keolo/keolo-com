@@ -52,12 +52,12 @@ status: COMPLETED
 - **Description**:
   Run `pnpm run build` and inspect the rendered `<svg>` markup for all 21 ```` ```mermaid ```` diagrams across the 8 files in `src/content/` (`about.md`, `ai-harness-vs-guardrails.md`, `planned-vs-unplanned-work-in-agentic-development.md`, `spec-driven-development.md`, `evolve.md`, `global-peace-yes.md`, `joyo.md`, `riiu.md`). Verify there are no escaped raw HTML tag artifacts (`&lt;b&gt;`, `&lt;small&gt;`, `&lt;code&gt;`, `&lt;br/&gt;`), literal `\n` characters, broken inline `style` rules, or malformed `timeline` SVGs. Normalize any incompatible label syntax in `src/content/` while preserving diagram meaning and Mocha visual hierarchy.
 ### Acceptance Criteria
-  - [ ] All 21 diagrams across all 8 content files render to valid, non-empty inline `<svg>` elements during `pnpm run build`.
-  - [ ] Zero escaped literal HTML tag artifacts (`&lt;b&gt;`, `&lt;small&gt;`, `&lt;code&gt;`) or broken `\n` sequences appear inside rendered diagram SVGs in `dist/`.
-  - [ ] All 3 `timeline` diagrams (`evolve.md`, `joyo.md`, `riiu.md`) and all 18 flowcharts/graphs render cleanly with readable Mocha styling.
+  - [x] All 21 diagrams across all 8 content files render to valid, non-empty inline `<svg>` elements during `pnpm run build`.
+  - [x] Zero escaped literal HTML tag artifacts (`&lt;b&gt;`, `&lt;small&gt;`, `&lt;code&gt;`) or broken `\n` sequences appear inside rendered diagram SVGs in `dist/`.
+  - [x] All 3 `timeline` diagrams (`evolve.md`, `joyo.md`, `riiu.md`) and all 18 flowcharts/graphs render cleanly with readable Mocha styling.
 
 ```yaml
-status: IN PROGRESS
+status: COMPLETED
 ```
 ## Task T4: Update Unit Tests, Build Integration Tests & Documentation
 - status: PENDING
