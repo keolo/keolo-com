@@ -112,15 +112,23 @@ const highlights = [
           class="hero-card-enter w-full max-w-5xl rounded-2xl bg-mocha-surface0/50 p-6 sm:rounded-3xl sm:p-8 md:p-10 backdrop-blur-xs"
         >
           <p
-            class="hero-badge-enter inline-flex items-center gap-2.5 rounded-full border border-mocha-subtext0/90 bg-mocha-surface1/80 px-3.5 py-1 text-xs font-medium text-mocha-overlay1 shadow-[0_0_20px_-3px_rgba(255,255,255,0.04)] backdrop-blur-md transition hover:border-mocha-overlay2"
+            class="hero-badge-enter hero-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-mocha-subtext1 backdrop-blur-md"
           >
-            <span class="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
-              <span
-                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"
-              ></span>
-              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <svg
+              class="h-3 w-3 shrink-0 text-mocha-lavender/80"
+              viewBox="0 0 12 12"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 0.75L7.35 4.65L11.25 6L7.35 7.35L6 11.25L4.65 7.35L0.75 6L4.65 4.65L6 0.75Z"
+              ></path>
+            </svg>
+            <span>
+              <span class="text-mocha-subtext1">Fractional CTO</span>
+              <span class="mx-1.5 text-mocha-lavender/70" aria-hidden="true">&bull;</span>
+              <span class="text-mocha-subtext0">AI, HealthTech &amp; FinTech</span>
             </span>
-            <span>Fractional CTO &bull; AI, HealthTech &amp; FinTech</span>
           </p>
           <h1
             class="hero-title-enter mt-6 text-4xl font-bold tracking-tight text-mocha-text sm:text-5xl sm:leading-[1.1]"
@@ -353,6 +361,19 @@ const highlights = [
     }
   }
 
+  @keyframes heroBadgeBorderShift {
+    0% {
+      background-position:
+        0% 50%,
+        0% 50%;
+    }
+    100% {
+      background-position:
+        0% 50%,
+        100% 50%;
+    }
+  }
+
   .hero-glow-enter {
     animation: heroGlowFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
   }
@@ -361,8 +382,39 @@ const highlights = [
     animation: heroCardFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
   }
 
+  .hero-badge {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(135deg, rgba(30, 30, 46, 0.72), rgba(49, 50, 68, 0.62)) padding-box,
+      linear-gradient(
+          125deg,
+          rgba(180, 190, 254, 0.48) 0%,
+          rgba(203, 166, 247, 0.3) 35%,
+          rgba(137, 180, 250, 0.2) 65%,
+          rgba(148, 226, 213, 0.42) 100%
+        )
+        border-box;
+    background-size:
+      100% 100%,
+      200% 200%;
+    box-shadow:
+      0 0 18px -6px rgba(180, 190, 254, 0.18),
+      inset 0 1px 0 rgba(205, 214, 244, 0.08);
+    transition:
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .hero-badge:hover {
+    box-shadow:
+      0 0 22px -4px rgba(203, 166, 247, 0.26),
+      inset 0 1px 0 rgba(205, 214, 244, 0.14);
+  }
+
   .hero-badge-enter {
-    animation: heroBadgeFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+    animation:
+      heroBadgeFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both,
+      heroBadgeBorderShift 8s ease-in-out 0.8s infinite alternate;
   }
 
   .hero-title-enter {
