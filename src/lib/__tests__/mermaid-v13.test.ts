@@ -31,6 +31,12 @@ flowchart TD
     const html = await renderMarkdown(md, 'architecture.md');
     expect(html).toContain('<figure class="mermaid-diagram"');
     expect(html).toContain('<svg');
+
+    // Assert Mocha theme variables in SVG output
+    expect(html).toContain('#313244'); // primaryColor
+    expect(html).toContain('#89b4fa'); // primaryBorderColor
+    expect(html).toContain('#9399b2'); // lineColor
+
     expect(html).toContain('</svg>');
     expect(html).not.toContain('<script');
   });
@@ -45,6 +51,10 @@ timeline
 `;
     const html = await renderMarkdown(md, 'timeline.md');
     expect(html).toContain('<svg');
+
+    // Assert Mocha theme variables in SVG output
+    expect(html).toContain('#cdd6f4'); // primaryTextColor
+
     expect(html).toContain('</svg>');
     expect(html).not.toContain('<script');
   });

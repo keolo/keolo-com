@@ -4,6 +4,20 @@ import mermaid from 'mermaid';
 import { visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
 
+export const MOCHA_MERMAID_THEME = {
+  theme: 'base' as const,
+  themeVariables: {
+    darkMode: true,
+    primaryColor: '#313244',
+    primaryTextColor: '#cdd6f4',
+    primaryBorderColor: '#89b4fa',
+    lineColor: '#9399b2',
+    clusterBkg: '#1e1e2e',
+  },
+};
+
+mermaid.initialize(MOCHA_MERMAID_THEME);
+
 const svgCache = new Map<string, string>();
 
 interface MermaidTarget {
@@ -17,7 +31,10 @@ export function clearMermaidCache(): void {
 }
 
 export async function renderMermaidSvg(code: string, filePath = 'unknown file'): Promise<string> {
-  const hash = crypto.createHash('sha256').update(code).digest('hex');
+  const hash = crypto
+    .createHash('sha256')
+    .update(code + JSON.stringify(MOCHA_MERMAID_THEME))
+    .digest('hex');
   const cached = svgCache.get(hash);
   if (cached) {
     return cached;

@@ -98,6 +98,9 @@ status: COMPLETED
   - [ ] `public/images/covers/profile.jpg` remains unmodified.
   - [ ] All cover image references in `src/content/` resolve cleanly with zero broken links.
 
+```yaml
+status: IN PROGRESS
+```
 ## Task T7: Update Automated Tests & Run Full Verification Gate
 - status: PENDING
 - blocked_by: [T2, T3, T4, T5, T6]
@@ -106,5 +109,9 @@ status: COMPLETED
 - **Description**:
   Update `src/lib/__tests__/site-build.test.ts` (replace `bg-graphite-950` assertion with `bg-mocha-mantle`, assert `<meta name="theme-color" content="#1e1e2e">`, assert zero `#09090b` / `bg-graphite-950` in `index.html`), update `src/lib/__tests__/mermaid-v13.test.ts` to assert Mocha theme variables in rendered SVG output, and update `src/lib/__tests__/text-highlighter.test.ts` if any hex assertions changed. Run the full verification suite (`npm test`, `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`).
 ### Acceptance Criteria
-  - [ ] `npm test` passes all unit and build integration tests.
-  - [ ] `npm run check`, `npm run lint`, `npm run format:check`, and `npm run build` all pass with zero errors.
+  - [x] `npm test` passes all unit and build integration tests.
+  - [x] `npm run check`, `npm run lint`, `npm run format:check`, and `npm run build` all pass with zero errors.
+
+```yaml
+status: COMPLETED
+```
