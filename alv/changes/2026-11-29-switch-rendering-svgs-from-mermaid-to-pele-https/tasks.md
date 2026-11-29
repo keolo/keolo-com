@@ -35,9 +35,12 @@ related:
 - **Description**:
   Inspect the `--pele-*` CSS custom properties referenced in SVGs emitted by the installed `pele` version. Update `.mermaid-diagram` in `src/styles/global.css` to map all active `--pele-*` variables (`--pele-bg`, `--pele-fg`, `--pele-muted`, `--pele-line`, `--pele-surface`, `--pele-surface-alt`, `--pele-border`, `--pele-accent`, `--pele-error`, `--pele-font`, `--pele-radius`, and `--pele-series-1` through `--pele-series-8`) to the existing Catppuccin Mocha `@theme` tokens (`--color-mocha-*` and `--font-sans`).
 ### Acceptance Criteria
-  - [ ] `.mermaid-diagram` in `src/styles/global.css` defines Catppuccin Mocha mappings for all `--pele-*` variables consumed by Pele's SVG output.
-  - [ ] Flowcharts and multi-series timelines inherit Mocha Mantle/Surface0 surfaces, Mocha Text (`#cdd6f4`) labels, and Mocha pastel accents with WCAG AA readability.
+  - [x] `.mermaid-diagram` in `src/styles/global.css` defines Catppuccin Mocha mappings for all `--pele-*` variables consumed by Pele's SVG output.
+  - [x] Flowcharts and multi-series timelines inherit Mocha Mantle/Surface0 surfaces, Mocha Text (`#cdd6f4`) labels, and Mocha pastel accents with WCAG AA readability.
 
+```yaml
+status: COMPLETED
+```
 ## Task T3: Audit & Normalize All 21 Content Diagrams for Pele Compatibility
 - status: PENDING
 - blocked_by: [T1, T2]
@@ -73,3 +76,7 @@ related:
   - [ ] `pnpm run check` passes with zero errors.
   - [ ] `pnpm run lint` and `pnpm run format:check` pass with zero errors.
   - [ ] `pnpm run build` and `pnpm run test` pass completely with all 21 diagrams rendered cleanly as inline SVGs.
+
+```yaml
+status: IN PROGRESS
+```
