@@ -28,6 +28,9 @@ related:
   - [ ] `src/components/SEOHead.astro` loads Google Fonts (`Fraunces`, `Atkinson Hyperlegible Next`, `Spline Sans Mono`) and emits `<meta name="theme-color" content="#1e1e2e" />`.
   - [ ] `public/k-mark.svg` uses `#cdd6f4` instead of `#000000`.
 
+```yaml
+status: IN PROGRESS
+```
 ## Task T2: Migrate Layouts, Pages & UI Components to Catppuccin Mocha
 - status: PENDING
 - blocked_by: [T1]
@@ -48,10 +51,13 @@ related:
 - **Description**:
   Update `src/components/HeroAsciiBackground.astro` so `CONFIG.bgColor` is `'#181825'` (Mocha Mantle), `BG_TEXT_BASE` is `[49, 50, 68]` (Mocha Surface 0), `WHITE_HIGHLIGHT` is `[245, 224, 220]` (Mocha Rosewater), and `PALETTE` contains the 11 Catppuccin Mocha pastel accent RGB tuples (`Red`, `Peach`, `Yellow`, `Green`, `Teal`, `Sky`, `Sapphire`, `Blue`, `Lavender`, `Mauve`, `Pink`). Ensure all 6 modes (`rain`, `life`, `contours`, `orchestrator`, `agents`, `lattice`) and `prefers-reduced-motion: reduce` render cleanly on Mocha Mantle.
 ### Acceptance Criteria
-  - [ ] `HeroAsciiBackground.astro` contains zero `#09090b` or legacy neon RGB palette values.
-  - [ ] All 6 animation modes render on `#181825` with Catppuccin Mocha pastel colors and `#313244` standby glyphs.
-  - [ ] `prefers-reduced-motion: reduce` continues to render a static Mocha ASCII field without animation frames.
+  - [x] `HeroAsciiBackground.astro` contains zero `#09090b` or legacy neon RGB palette values.
+  - [x] All 6 animation modes render on `#181825` with Catppuccin Mocha pastel colors and `#313244` standby glyphs.
+  - [x] `prefers-reduced-motion: reduce` continues to render a static Mocha ASCII field without animation frames.
 
+```yaml
+status: COMPLETED
+```
 ## Task T4: Configure Build-Time Mermaid v13 Mocha Theme
 - status: PENDING
 - blocked_by: [T1]
