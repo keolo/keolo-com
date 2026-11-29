@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-11-24-refine-hero-section-of-the-homepage"
 title: "Refine Hero Section of the Homepage"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-11-24"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-11-28"
 ---
 
 # Proposal: Refine Hero Section of the Homepage

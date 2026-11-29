@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-11-24-the-hero-background-with-the-rain-or-life"
 title: "Hero Background with Random Rain or Life ASCII Animation"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-11-24"
 owner: "keolo"
 parent: "proposal:2026-11-24-refine-hero-section-of-the-homepage"
 related: []
+archived_at: "2026-11-28"
 ---
 
 # Proposal: Hero Background with Random Rain or Life ASCII Animation

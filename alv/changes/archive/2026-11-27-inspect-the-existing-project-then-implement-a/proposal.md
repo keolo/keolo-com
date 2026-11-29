@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-11-27-inspect-the-existing-project-then-implement-a"
 title: "Non-Destructive Text Highlighting with Color Cycling"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-11-27"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-11-28"
 ---
 
 # Proposal: Non-Destructive Text Highlighting with Color Cycling
