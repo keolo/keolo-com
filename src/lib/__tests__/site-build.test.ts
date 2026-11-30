@@ -259,11 +259,17 @@ describe('production dist output (when built)', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     const projectsIndex = indexHtml.indexOf('Projects');
     const postsIndex = indexHtml.indexOf('Latest Posts');
+    const trackRecordHeadingIndex = indexHtml.indexOf('Track Record');
     const trackRecordIndex = indexHtml.indexOf('0→1 Delivery');
 
     expect(projectsIndex).toBeGreaterThan(-1);
     expect(postsIndex).toBeGreaterThan(projectsIndex);
-    expect(trackRecordIndex).toBeGreaterThan(postsIndex);
+    expect(trackRecordHeadingIndex).toBeGreaterThan(postsIndex);
+    expect(trackRecordIndex).toBeGreaterThan(trackRecordHeadingIndex);
+    expect(indexHtml).toContain('text-mocha-blue');
+    expect(indexHtml).toContain('text-mocha-teal');
+    expect(indexHtml).toContain('text-mocha-mauve');
+    expect(indexHtml).toContain('text-mocha-peach');
   });
 
   it.skipIf(!hasDist)('verifies horizontal rule lines are darkened to surface0', () => {

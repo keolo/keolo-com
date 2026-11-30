@@ -15,18 +15,22 @@ const highlights = [
   {
     label: '0→1 Delivery',
     detail: '25+ MVPs, Agentic AI; 4M+ OSS; 4x velocity',
+    colorClass: 'text-mocha-blue',
   },
   {
     label: 'Hyper Scaling',
     detail: '0→30 team, <1% attrition; Pre-seed–Series C',
+    colorClass: 'text-mocha-teal',
   },
   {
     label: 'Strategic Impact',
     detail: 'Tech behind 5 startup exits (and counting)',
+    colorClass: 'text-mocha-mauve',
   },
   {
     label: 'Compliance',
     detail: 'SOC 2, HIPAA, HITRUST & GDPR; audit-ready',
+    colorClass: 'text-mocha-peach',
   },
 ];
 ---
@@ -300,13 +304,24 @@ const highlights = [
       </MotionReveal>
     </section>
 
-    <section aria-label="Highlights">
+    <section aria-label="Track Record">
       <MotionReveal class="mt-16 border-t border-mocha-surface0 pt-14">
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">
+              Highlights
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Track Record</h2>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {
             highlights.map((item) => (
               <div class="rounded-2xl border border-mocha-surface1 bg-mocha-surface0 p-6 shadow-xs transition hover:border-mocha-overlay0">
-                <h2 class="text-sm font-semibold tracking-tight text-mocha-text">{item.label}</h2>
+                <h3 class={`text-sm font-semibold tracking-tight ${item.colorClass}`}>
+                  {item.label}
+                </h3>
                 <p class="mt-2 text-sm leading-relaxed text-mocha-subtext0">{item.detail}</p>
               </div>
             ))
