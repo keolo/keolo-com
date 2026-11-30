@@ -4,8 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TextHighlighter from '../components/TextHighlighter.astro';
 
 const aboutEntry = await getEntry('pages', 'about');
+
 if (!aboutEntry) {
-  throw new Error('Missing src/content/pages/about.mdx');
+  throw new Error('Missing src/content/pages/about content entry');
 }
 const { Content } = await render(aboutEntry);
 const coverImage = aboutEntry.data.cover?.image

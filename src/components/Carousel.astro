@@ -16,7 +16,7 @@ const totalPadded = String(items.length).padStart(2, '0');
 {
   items.length > 0 && (
     <div
-      class="mocha-carousel group/carousel my-10 overflow-hidden rounded-2xl border border-mocha-surface1/80 bg-mocha-mantle shadow-lg shadow-mocha-crust/40 transition-colors focus-within:border-mocha-lavender/50 focus:outline-none"
+      class="mocha-carousel group/carousel my-10 overflow-hidden rounded-2xl bg-mocha-mantle/85 shadow-2xl shadow-mocha-crust/70 focus:outline-none"
       data-carousel={id}
       tabindex="0"
       role="region"
@@ -40,7 +40,7 @@ const totalPadded = String(items.length).padStart(2, '0');
           {items.length > 1 && (
             <span
               data-carousel-counter
-              class="rounded-full border border-mocha-surface1/80 bg-mocha-base/80 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-mocha-subtext1 backdrop-blur-md"
+              class="rounded-full bg-mocha-surface0/85 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-mocha-subtext1 backdrop-blur-md"
             >
               01 / {totalPadded}
             </span>
@@ -50,7 +50,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             data-carousel-expand
             aria-label="Inspect image fullscreen"
             title="Inspect fullscreen"
-            class="pointer-events-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1/80 bg-mocha-base/80 text-mocha-subtext1 backdrop-blur-md transition duration-200 hover:border-mocha-lavender/60 hover:text-mocha-text active:scale-95"
+            class="pointer-events-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-subtext1 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 hover:text-mocha-text active:scale-95"
           >
             <svg
               class="h-3.5 w-3.5"
@@ -82,7 +82,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               data-slide-alt={item.alt}
               aria-hidden={idx === 0 ? 'false' : 'true'}
             >
-              <div class="carousel-card relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-xl border border-mocha-surface1/70 bg-mocha-mantle/80 p-1.5 shadow-2xl shadow-mocha-crust/70 ring-1 ring-mocha-text/[0.04]">
+              <div class="carousel-card relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-xl bg-mocha-mantle/90 p-1.5 shadow-2xl shadow-mocha-crust/80">
                 <img
                   src={item.src}
                   alt={item.alt}
@@ -95,14 +95,14 @@ const totalPadded = String(items.length).padStart(2, '0');
           ))}
         </div>
 
-        {/* Floating Glass Navigation Controls */}
+        {/* Floating Glass Navigation Controls (Borderless) */}
         {items.length > 1 && (
           <>
             <button
               type="button"
               data-carousel-prev
               aria-label="Previous slide"
-              class="group/btn absolute top-1/2 left-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1/90 bg-mocha-base/80 text-mocha-text shadow-lg shadow-mocha-crust/50 backdrop-blur-md transition duration-200 hover:border-mocha-lavender/60 hover:bg-mocha-surface0/90 active:scale-90 sm:left-4 sm:h-11 sm:w-11"
+              class="group/btn absolute top-1/2 left-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-text shadow-lg shadow-mocha-crust/60 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 active:scale-90 sm:left-4 sm:h-11 sm:w-11"
             >
               <svg
                 class="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-x-0.5"
@@ -119,7 +119,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               type="button"
               data-carousel-next
               aria-label="Next slide"
-              class="group/btn absolute top-1/2 right-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1/90 bg-mocha-base/80 text-mocha-text shadow-lg shadow-mocha-crust/50 backdrop-blur-md transition duration-200 hover:border-mocha-lavender/60 hover:bg-mocha-surface0/90 active:scale-90 sm:right-4 sm:h-11 sm:w-11"
+              class="group/btn absolute top-1/2 right-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-text shadow-lg shadow-mocha-crust/60 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 active:scale-90 sm:right-4 sm:h-11 sm:w-11"
             >
               <svg
                 class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
@@ -136,8 +136,8 @@ const totalPadded = String(items.length).padStart(2, '0');
         )}
       </div>
 
-      {/* Footer Caption + Morphing Pills + Filmstrip */}
-      <div class="border-t border-mocha-surface1/70 bg-mocha-mantle px-4 py-3.5 sm:px-5">
+      {/* Footer Caption + Morphing Pills + Filmstrip (Borderless) */}
+      <div class="bg-mocha-mantle/95 px-4 py-3.5 sm:px-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <p
             data-carousel-caption
@@ -165,7 +165,7 @@ const totalPadded = String(items.length).padStart(2, '0');
           )}
         </div>
 
-        {/* Interactive Thumbnail Filmstrip on larger screens */}
+        {/* Interactive Thumbnail Filmstrip on larger screens (Borderless) */}
         {items.length > 1 && items.length <= 10 && (
           <div class="mt-3 hidden items-center gap-2 overflow-x-auto pb-0.5 sm:flex">
             {items.map((item, idx) => (
@@ -174,10 +174,10 @@ const totalPadded = String(items.length).padStart(2, '0');
                 data-carousel-thumb={idx}
                 aria-label={`Jump to ${item.alt}`}
                 class:list={[
-                  'carousel-thumb relative h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg border bg-mocha-crust p-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
+                  'carousel-thumb relative h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-mocha-surface0/70 p-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
                   idx === 0
-                    ? 'is-active border-mocha-lavender opacity-100 ring-1 ring-mocha-lavender/50'
-                    : 'border-mocha-surface1/70 opacity-50 hover:border-mocha-surface2 hover:opacity-85',
+                    ? 'is-active opacity-100 ring-2 ring-mocha-lavender'
+                    : 'opacity-40 hover:opacity-80',
                 ]}
               >
                 <img
@@ -196,7 +196,7 @@ const totalPadded = String(items.length).padStart(2, '0');
       {/* Screen-reader live announcement */}
       <span class="sr-only" aria-live="polite" data-carousel-live />
 
-      {/* Fullscreen Lightbox Overlay */}
+      {/* Fullscreen Lightbox Overlay (Borderless) */}
       <div
         data-carousel-lightbox
         role="dialog"
@@ -210,7 +210,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             {items.length > 1 && (
               <span
                 data-lightbox-counter
-                class="rounded-full border border-mocha-surface1 bg-mocha-base/90 px-2.5 py-1 font-mono text-xs text-mocha-subtext1"
+                class="rounded-full bg-mocha-surface0/90 px-2.5 py-1 font-mono text-xs text-mocha-subtext1"
               >
                 01 / {totalPadded}
               </span>
@@ -223,7 +223,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             type="button"
             data-lightbox-close
             aria-label="Close fullscreen view"
-            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1 bg-mocha-base/90 text-mocha-subtext1 transition hover:border-mocha-lavender/60 hover:text-mocha-text"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-subtext1 transition hover:bg-mocha-surface1 hover:text-mocha-text"
           >
             <svg
               class="h-4 w-4"
@@ -243,7 +243,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             data-lightbox-img
             src={items[0].src}
             alt={items[0].alt}
-            class="max-h-[78vh] max-w-full rounded-xl border border-mocha-surface1/80 object-contain shadow-2xl"
+            class="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
           />
 
           {items.length > 1 && (
@@ -252,7 +252,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                 type="button"
                 data-lightbox-prev
                 aria-label="Previous image"
-                class="absolute left-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1 bg-mocha-base/85 text-mocha-text backdrop-blur-md transition hover:border-mocha-lavender/60 hover:bg-mocha-surface0 active:scale-95 sm:left-2"
+                class="absolute left-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-text backdrop-blur-md transition hover:bg-mocha-surface1 active:scale-95 sm:left-2"
               >
                 <svg
                   class="h-5 w-5"
@@ -269,7 +269,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                 type="button"
                 data-lightbox-next
                 aria-label="Next image"
-                class="absolute right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1 bg-mocha-base/85 text-mocha-text backdrop-blur-md transition hover:border-mocha-lavender/60 hover:bg-mocha-surface0 active:scale-95 sm:right-2"
+                class="absolute right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-text backdrop-blur-md transition hover:bg-mocha-surface1 active:scale-95 sm:right-2"
               >
                 <svg
                   class="h-5 w-5"
@@ -292,9 +292,7 @@ const totalPadded = String(items.length).padStart(2, '0');
 
 <style>
   .mocha-carousel {
-    box-shadow:
-      0 20px 44px -24px rgba(17, 17, 27, 0.85),
-      inset 0 1px 0 rgba(205, 214, 244, 0.06);
+    box-shadow: 0 20px 48px -24px rgba(17, 17, 27, 0.95);
   }
 
   .carousel-dot-grid {
@@ -433,12 +431,10 @@ const totalPadded = String(items.length).padStart(2, '0');
         thumbs.forEach((thumb, i) => {
           const isActive = i === activeIndex;
           thumb.classList.toggle('is-active', isActive);
-          thumb.classList.toggle('border-mocha-lavender', isActive);
           thumb.classList.toggle('opacity-100', isActive);
-          thumb.classList.toggle('ring-1', isActive);
-          thumb.classList.toggle('ring-mocha-lavender/50', isActive);
-          thumb.classList.toggle('border-mocha-surface1/70', !isActive);
-          thumb.classList.toggle('opacity-50', !isActive);
+          thumb.classList.toggle('ring-2', isActive);
+          thumb.classList.toggle('ring-mocha-lavender', isActive);
+          thumb.classList.toggle('opacity-40', !isActive);
         });
 
         if (lightbox && !lightbox.hidden) {

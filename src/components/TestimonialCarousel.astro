@@ -7,11 +7,11 @@ export interface TestimonialItem {
 }
 
 export interface Props {
-  items: TestimonialItem[];
+  items?: TestimonialItem[];
   id?: string;
 }
 
-const { items, id = 'testimonial-carousel' } = Astro.props;
+const { items = [], id = 'testimonial-carousel' } = Astro.props;
 const totalPadded = String(items.length).padStart(2, '0');
 ---
 
@@ -25,16 +25,8 @@ const totalPadded = String(items.length).padStart(2, '0');
       aria-roledescription="carousel"
       aria-label="Testimonials from leaders"
     >
-      {/* Subtle stacked depth card behind the active frame */}
-      {items.length > 1 && (
-        <div
-          class="pointer-events-none absolute inset-x-4 -bottom-2.5 h-8 rounded-b-2xl border border-mocha-surface1/50 bg-mocha-surface0/40"
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Main Gradient-Sheen Editorial Card */}
-      <div class="testimonial-frame relative overflow-hidden rounded-2xl shadow-xl shadow-mocha-crust/50">
+      {/* Main Borderless Editorial Card */}
+      <div class="testimonial-frame relative overflow-hidden rounded-2xl bg-mocha-mantle/75 shadow-2xl shadow-mocha-crust/60">
         {/* Subtle ambient radial glow */}
         <div
           class="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-radial from-mocha-lavender/[0.09] via-mocha-mauve/[0.03] to-transparent"
@@ -69,10 +61,10 @@ const totalPadded = String(items.length).padStart(2, '0');
                 ))}
               </blockquote>
 
-              <footer class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-mocha-surface1/60 pt-5">
+              <footer class="mt-7 flex flex-wrap items-center justify-between gap-3 pt-5">
                 <div class="flex items-center gap-3">
                   <div
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-mocha-lavender/30 bg-mocha-surface0/80 font-display text-sm font-semibold text-mocha-lavender"
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mocha-surface0/90 font-display text-sm font-semibold text-mocha-lavender"
                     aria-hidden="true"
                   >
                     {item.author.slice(0, 1)}
@@ -83,7 +75,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                   </div>
                 </div>
 
-                <span class="rounded-full border border-mocha-surface1 bg-mocha-base/80 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-mocha-lavender/90">
+                <span class="rounded-full bg-mocha-base/90 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-mocha-lavender/90">
                   {item.context}
                 </span>
               </footer>
@@ -91,9 +83,9 @@ const totalPadded = String(items.length).padStart(2, '0');
           ))}
         </div>
 
-        {/* Footer Controls Bar */}
+        {/* Footer Controls Bar (Borderless) */}
         {items.length > 1 && (
-          <div class="flex items-center justify-between gap-4 border-t border-mocha-surface1/60 bg-mocha-crust/45 px-6 py-3.5 sm:px-10">
+          <div class="flex items-center justify-between gap-4 bg-mocha-crust/50 px-6 py-3.5 sm:px-10">
             {/* Morphing Pill Indicators */}
             <div class="flex items-center gap-1.5" role="tablist" aria-label="Testimonial slides">
               {items.map((item, idx) => (
@@ -111,7 +103,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               ))}
             </div>
 
-            {/* Counter + Tactile Prev/Next */}
+            {/* Counter + Tactile Prev/Next (Borderless) */}
             <div class="flex items-center gap-2.5">
               <span
                 data-testimonial-counter
@@ -125,7 +117,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                   type="button"
                   data-testimonial-prev
                   aria-label="Previous testimonial"
-                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1 bg-mocha-base/80 text-mocha-subtext1 transition duration-200 hover:border-mocha-lavender/60 hover:bg-mocha-surface0 hover:text-mocha-text active:scale-90"
+                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/80 text-mocha-subtext1 transition duration-200 hover:bg-mocha-surface1 hover:text-mocha-text active:scale-90"
                 >
                   <svg
                     class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-x-0.5"
@@ -142,7 +134,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                   type="button"
                   data-testimonial-next
                   aria-label="Next testimonial"
-                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1 bg-mocha-base/80 text-mocha-subtext1 transition duration-200 hover:border-mocha-lavender/60 hover:bg-mocha-surface0 hover:text-mocha-text active:scale-90"
+                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/80 text-mocha-subtext1 transition duration-200 hover:bg-mocha-surface1 hover:text-mocha-text active:scale-90"
                 >
                   <svg
                     class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
@@ -169,20 +161,7 @@ const totalPadded = String(items.length).padStart(2, '0');
 
 <style>
   .testimonial-frame {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(155deg, rgba(24, 24, 37, 0.96), rgba(30, 30, 46, 0.92)) padding-box,
-      linear-gradient(
-          135deg,
-          rgba(180, 190, 254, 0.34) 0%,
-          rgba(69, 71, 90, 0.65) 38%,
-          rgba(69, 71, 90, 0.55) 70%,
-          rgba(148, 226, 213, 0.28) 100%
-        )
-        border-box;
-    box-shadow:
-      0 22px 48px -28px rgba(17, 17, 27, 0.9),
-      inset 0 1px 0 rgba(205, 214, 244, 0.07);
+    box-shadow: 0 20px 48px -24px rgba(17, 17, 27, 0.95);
   }
 
   .testimonial-stage {
