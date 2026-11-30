@@ -255,6 +255,27 @@ describe('production dist output (when built)', () => {
     expect(indexHtml).not.toMatch(/<footer[^>]*border-t/);
   });
 
+  it.skipIf(!hasDist)('verifies homepage sections order with track record at the bottom', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    const projectsIndex = indexHtml.indexOf('Projects');
+    const postsIndex = indexHtml.indexOf('Latest Posts');
+    const trackRecordIndex = indexHtml.indexOf('0→1 Delivery');
+
+    expect(projectsIndex).toBeGreaterThan(-1);
+    expect(postsIndex).toBeGreaterThan(projectsIndex);
+    expect(trackRecordIndex).toBeGreaterThan(postsIndex);
+  });
+
+  it.skipIf(!hasDist)('verifies horizontal rule lines are darkened to surface0', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    expect(indexHtml).toContain('border-mocha-surface0');
+
+    const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
+    const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    expect(combinedCss).toContain('--tw-prose-invert-hr:var(--color-mocha-surface0)');
+    expect(combinedCss).toContain('hr{border-color:var(--color-mocha-surface0)}');
+  });
+
   it.skipIf(!hasDist)('verifies backticks are removed from inline code in CSS', () => {
     const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
     const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
