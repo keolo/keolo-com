@@ -145,6 +145,15 @@
     opacity: 1;
     transform: none;
   }
+
+  [data-footer-reveal-opacity] {
+    opacity: 1 !important;
+  }
+
+  [data-footer-reveal-inner] {
+    transform: none !important;
+    filter: none !important;
+  }
 }
 
 .mermaid-diagram {

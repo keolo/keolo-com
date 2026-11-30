@@ -38,19 +38,37 @@ const {
     />
   </head>
   <body class="flex min-h-screen flex-col bg-mocha-base font-sans text-mocha-text antialiased">
-    {headerPlacement === 'top' && <Header />}
-    {
-      headerPlacement === 'below-hero' && (
-        <>
-          <slot name="hero" />
-          <Header />
-        </>
-      )
-    }
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-10 sm:px-6 lg:px-8">
-      <slot />
-    </main>
-    <Footer />
+    <div
+      class="relative isolate flex min-h-screen w-full flex-col overflow-visible"
+      data-footer-reveal-root
+    >
+      <div
+        class="relative z-[1] flex min-h-screen flex-1 flex-col bg-mocha-base"
+        data-footer-reveal-content
+      >
+        {headerPlacement === 'top' && <Header />}
+        {
+          headerPlacement === 'below-hero' && (
+            <>
+              <slot name="hero" />
+              <Header />
+            </>
+          )
+        }
+        <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-10 pb-24 sm:px-6 lg:px-8">
+          <slot />
+        </main>
+      </div>
+      <Footer />
+    </div>
+    <script>
+      import { initFooterReveal } from '../lib/footer-reveal';
+
+      initFooterReveal();
+      document.addEventListener('astro:page-load', () => {
+        initFooterReveal();
+      });
+    </script>
     <script is:inline>
       const revealEls = document.querySelectorAll('.reveal-on-scroll');
       if ('IntersectionObserver' in window && revealEls.length > 0) {

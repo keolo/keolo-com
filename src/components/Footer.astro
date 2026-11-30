@@ -2,48 +2,59 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 bg-mocha-surface0">
-  <div
-    class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
-  >
-    <div>
-      <div class="flex items-center gap-2 text-sm font-semibold text-mocha-text">
-        <img src="/k-mark.svg" alt="Keolo" class="h-5 w-5" width="20" height="20" />
-        <span class="font-display">Keolo</span>
-      </div>
-      <p class="mt-1.5 text-sm text-mocha-overlay1">
-        Partner &amp; Fractional CTO at{' '}
-        <a
-          href="https://aliveness.ventures"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-medium text-mocha-subtext1 underline decoration-mocha-surface1 underline-offset-4 hover:text-mocha-text"
-        >
-          Aliveness Ventures
-        </a>
-        . © {year}
-      </p>
-    </div>
+<footer
+  class="sticky bottom-0 z-[-1] w-full max-w-full bg-mocha-surface0"
+  data-footer-reveal-footer
+>
+  <div class="w-full max-w-full transition-none" data-footer-reveal-opacity>
+    <div class="w-full max-w-full origin-bottom" data-footer-reveal-inner>
+      <div
+        class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+      >
+        <div>
+          <div class="flex items-center gap-2 text-sm font-semibold text-mocha-text">
+            <img src="/k-mark.svg" alt="Keolo" class="h-5 w-5" width="20" height="20" />
+            <span class="font-display">Keolo</span>
+          </div>
+          <p class="mt-1.5 text-sm text-mocha-overlay1">
+            Partner &amp; Fractional CTO at{' '}
+            <a
+              href="https://aliveness.ventures"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-mocha-subtext1 underline decoration-mocha-surface1 underline-offset-4 hover:text-mocha-text"
+            >
+              Aliveness Ventures
+            </a>
+            . © {year}
+          </p>
+        </div>
 
-    <div class="flex flex-wrap items-center gap-5 text-sm text-mocha-subtext0">
-      <a
-        href="https://www.linkedin.com/in/keolo"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="transition-colors hover:text-mocha-text"
-      >
-        LinkedIn
-      </a>
-      <a
-        href="https://github.com/keolo"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="transition-colors hover:text-mocha-text"
-      >
-        GitHub
-      </a>
-      <a href="/rss.xml" class="transition-colors hover:text-mocha-text">RSS</a>
-      <a href="/llms.txt" class="transition-colors hover:text-mocha-text">llms.txt</a>
+        <div class="flex flex-wrap items-center gap-5 text-sm text-mocha-subtext0">
+          <a
+            href="https://www.linkedin.com/in/keolo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-mocha-text"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/keolo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-mocha-text"
+          >
+            GitHub
+          </a>
+          <a href="/rss.xml" class="text-mocha-overlay1 transition-colors hover:text-mocha-text">
+            RSS
+          </a>
+          <a href="/llms.txt" class="text-mocha-overlay1 transition-colors hover:text-mocha-text">
+            llms.txt
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </footer>
