@@ -109,7 +109,7 @@ const highlights = [
 
       <div class="relative z-10 mx-auto w-full max-w-5xl">
         <div
-          class="hero-card-enter w-full max-w-5xl rounded-2xl bg-mocha-surface0/50 p-6 sm:rounded-3xl sm:p-8 md:p-10 backdrop-blur-xs"
+          class="hero-card-enter w-full max-w-5xl min-h-[440px] sm:min-h-[360px] md:min-h-[320px] rounded-2xl bg-mocha-surface0/50 p-6 sm:rounded-3xl sm:p-8 md:p-10 backdrop-blur-xs"
         >
           <p
             class="hero-badge-enter hero-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-mocha-subtext1 backdrop-blur-md"
@@ -139,7 +139,9 @@ const highlights = [
               Keolo
             </span>
           </h1>
-          <DecipherText class="mt-6 text-lg leading-relaxed text-mocha-overlay1" />
+          <DecipherText
+            class="mt-6 text-lg leading-relaxed text-mocha-overlay1 min-h-[8.5rem] sm:min-h-[6rem] lg:min-h-[3.5rem]"
+          />
 
           <div class="hero-cta-enter mt-8 flex flex-wrap items-center gap-3">
             <a
@@ -226,6 +228,11 @@ const highlights = [
                           : `/${project.data.cover.image}`
                       }
                       alt={project.data.title}
+                      loading="lazy"
+                      decoding="async"
+                      fetchpriority="low"
+                      width="640"
+                      height="400"
                       class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -316,12 +323,10 @@ const highlights = [
     0% {
       opacity: 0;
       transform: translateY(14px);
-      filter: blur(6px);
     }
     100% {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
   }
 
@@ -329,12 +334,10 @@ const highlights = [
     0% {
       opacity: 0;
       transform: translateY(10px);
-      filter: blur(4px);
     }
     100% {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
   }
 
@@ -370,19 +373,6 @@ const highlights = [
     }
   }
 
-  @keyframes heroBadgeBorderShift {
-    0% {
-      background-position:
-        0% 50%,
-        0% 50%;
-    }
-    100% {
-      background-position:
-        0% 50%,
-        100% 50%;
-    }
-  }
-
   .hero-glow-enter {
     animation: heroGlowFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
   }
@@ -405,7 +395,7 @@ const highlights = [
         border-box;
     background-size:
       100% 100%,
-      200% 200%;
+      100% 100%;
     box-shadow:
       0 0 18px -6px rgba(180, 190, 254, 0.18),
       inset 0 1px 0 rgba(205, 214, 244, 0.08);
@@ -421,9 +411,7 @@ const highlights = [
   }
 
   .hero-badge-enter {
-    animation:
-      heroBadgeFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both,
-      heroBadgeBorderShift 8s ease-in-out 0.8s infinite alternate;
+    animation: heroBadgeFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
   }
 
   .hero-title-enter {

@@ -5,7 +5,7 @@ tags: ['healthcare', 'system-design']
 weight: 30
 hiddenInHomeList: true
 cover:
-  image: 'images/covers/ehr.png'
+  image: 'images/covers/ehr.webp'
 ---
 
 This is an in-depth series on how to build an Electronic Health Records (EHR) System MVP.

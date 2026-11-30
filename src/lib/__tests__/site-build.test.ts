@@ -271,14 +271,15 @@ describe('production dist output (when built)', () => {
     expect(indexHtml).toContain('border-mocha-surface0');
 
     const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
-    const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    const combinedCss = [...cssFiles.map((f) => fs.readFileSync(f, 'utf8')), indexHtml].join('\n');
     expect(combinedCss).toContain('--tw-prose-invert-hr:var(--color-mocha-surface0)');
     expect(combinedCss).toContain('hr{border-color:var(--color-mocha-surface0)}');
   });
 
   it.skipIf(!hasDist)('verifies backticks are removed from inline code in CSS', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
-    const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    const combinedCss = [...cssFiles.map((f) => fs.readFileSync(f, 'utf8')), indexHtml].join('\n');
     expect(combinedCss).toContain('content:none!important');
   });
 

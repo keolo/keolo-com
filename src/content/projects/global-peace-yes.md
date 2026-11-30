@@ -5,7 +5,7 @@ draft: false
 weight: 20
 showtoc: false
 cover:
-  image: 'images/covers/global-peace-yes.png'
+  image: 'images/covers/global-peace-yes.webp'
 gallery:
   - src: '/images/projects/gpy/home.png'
     alt: 'Global Peace Yes Homepage'

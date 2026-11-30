@@ -4,7 +4,7 @@ draft: false
 hiddenInHomeList: true
 weight: 31
 cover:
-  image: 'images/covers/ehr.png'
+  image: 'images/covers/ehr.webp'
 ---
 
 Welcome to this series on How to Build an Electronic Health Record (EHR) system. This tutorial is designed to guide you through the entire process of developing a robust, scalable, and secure EHR system, leveraging modern methodologies and best practices.

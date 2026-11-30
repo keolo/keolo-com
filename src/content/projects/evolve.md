@@ -5,7 +5,7 @@ draft: false
 weight: 15
 showtoc: false
 cover:
-  image: 'images/covers/evolve.png'
+  image: 'images/covers/evolve.webp'
 tags:
   - 'Technical Diagnostic'
   - 'Executive Advisory'

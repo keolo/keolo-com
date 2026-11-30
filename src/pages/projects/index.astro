@@ -35,6 +35,11 @@ const projects = await getPublishedProjects();
                       : `/${project.data.cover.image}`
                   }
                   alt={project.data.title}
+                  loading="lazy"
+                  decoding="async"
+                  fetchpriority="low"
+                  width="640"
+                  height="400"
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
