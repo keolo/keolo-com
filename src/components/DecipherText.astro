@@ -61,15 +61,7 @@ const line2Segments: Segment[] = [
 ---
 
 <p class:list={['decipher-text font-mono relative leading-relaxed', className]} data-decipher-text>
-  <span class="sr-only">
-    Partner &amp; CTO at <a
-      href="https://aliveness.ventures"
-      target="_blank"
-      rel="noopener noreferrer">Aliveness Ventures</a
-    >, turning <strong>ideas</strong> into <strong>revenue-generating products</strong>. 20+ years
-    building products and startups.
-  </span>
-  <span class="decipher-visual" aria-hidden="true">
+  <span class="decipher-visual">
     <span class="decipher-cursor is-initial" aria-hidden="true"></span>
     <span class="inline lg:whitespace-nowrap">
       {
@@ -83,32 +75,41 @@ const line2Segments: Segment[] = [
                 rel={segment.rel}
                 class={segment.class}
               >
-                {chars.map((char) => (
-                  <span class="decipher-char is-hidden" data-char={char}>
-                    {char}
-                  </span>
-                ))}
+                <span class="sr-only">{segment.content}</span>
+                <span aria-hidden="true">
+                  {chars.map((char) => (
+                    <span class="decipher-char is-hidden" data-char={char}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
               </a>
             );
           }
           if (segment.type === 'strong') {
             return (
               <strong class={segment.class}>
-                {chars.map((char) => (
-                  <span class="decipher-char is-hidden" data-char={char}>
-                    {char}
-                  </span>
-                ))}
+                <span class="sr-only">{segment.content}</span>
+                <span aria-hidden="true">
+                  {chars.map((char) => (
+                    <span class="decipher-char is-hidden" data-char={char}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
               </strong>
             );
           }
           return (
             <span class={segment.class}>
-              {chars.map((char) => (
-                <span class="decipher-char is-hidden" data-char={char}>
-                  {char}
-                </span>
-              ))}
+              <span class="sr-only">{segment.content}</span>
+              <span aria-hidden="true">
+                {chars.map((char) => (
+                  <span class="decipher-char is-hidden" data-char={char}>
+                    {char}
+                  </span>
+                ))}
+              </span>
             </span>
           );
         })
@@ -121,11 +122,14 @@ const line2Segments: Segment[] = [
           const chars = segment.content.split('');
           return (
             <span class={segment.class}>
-              {chars.map((char) => (
-                <span class="decipher-char is-hidden" data-char={char}>
-                  {char}
-                </span>
-              ))}
+              <span class="sr-only">{segment.content}</span>
+              <span aria-hidden="true">
+                {chars.map((char) => (
+                  <span class="decipher-char is-hidden" data-char={char}>
+                    {char}
+                  </span>
+                ))}
+              </span>
             </span>
           );
         })
