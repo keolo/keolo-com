@@ -43,7 +43,7 @@
   --tw-prose-invert-bold: var(--color-mocha-text);
   --tw-prose-invert-counters: var(--color-mocha-surface2);
   --tw-prose-invert-bullets: var(--color-mocha-surface2);
-  --tw-prose-invert-hr: var(--color-mocha-surface1);
+  --tw-prose-invert-hr: var(--color-mocha-surface0);
   --tw-prose-invert-quotes: var(--color-mocha-text);
   --tw-prose-invert-quote-borders: var(--color-mocha-surface2);
   --tw-prose-invert-captions: var(--color-mocha-subtext0);
@@ -67,6 +67,10 @@
     background-color: var(--color-mocha-base);
     color: var(--color-mocha-text);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  hr {
+    border-color: var(--color-mocha-surface0);
   }
 
   h1,
@@ -140,6 +144,15 @@
   .reveal-on-scroll {
     opacity: 1;
     transform: none;
+  }
+
+  [data-footer-reveal-opacity] {
+    opacity: 1 !important;
+  }
+
+  [data-footer-reveal-inner] {
+    transform: none !important;
+    filter: none !important;
   }
 }
 

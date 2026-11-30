@@ -7,6 +7,9 @@ import remarkPeleDiagrams from './src/lib/pele-diagrams';
 
 export default defineConfig({
   site: 'https://keolo.com',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [mdx(), sitemap()],
   markdown: {
     processor: unified({

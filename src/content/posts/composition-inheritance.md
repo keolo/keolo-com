@@ -5,7 +5,7 @@ description: 'Audience: Technical'
 weight: 40
 hiddenInHomeList: true
 cover:
-  image: 'images/covers/composition.png'
+  image: 'images/covers/composition.webp'
 ---
 
 ## Composition over inheritance in Go: building clear & flexible code

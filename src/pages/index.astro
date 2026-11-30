@@ -15,18 +15,22 @@ const highlights = [
   {
     label: '0→1 Delivery',
     detail: '25+ MVPs, Agentic AI; 4M+ OSS; 4x velocity',
+    colorClass: 'text-mocha-blue',
   },
   {
     label: 'Hyper Scaling',
     detail: '0→30 team, <1% attrition; Pre-seed–Series C',
+    colorClass: 'text-mocha-teal',
   },
   {
     label: 'Strategic Impact',
     detail: 'Tech behind 5 startup exits (and counting)',
+    colorClass: 'text-mocha-mauve',
   },
   {
     label: 'Compliance',
     detail: 'SOC 2, HIPAA, HITRUST & GDPR; audit-ready',
+    colorClass: 'text-mocha-peach',
   },
 ];
 ---
@@ -109,7 +113,7 @@ const highlights = [
 
       <div class="relative z-10 mx-auto w-full max-w-5xl">
         <div
-          class="hero-card-enter w-full max-w-5xl rounded-2xl bg-mocha-surface0/50 p-6 sm:rounded-3xl sm:p-8 md:p-10 backdrop-blur-xs"
+          class="hero-card-enter w-full max-w-5xl min-h-[440px] sm:min-h-[360px] md:min-h-[320px] rounded-2xl bg-mocha-surface0/50 p-6 sm:rounded-3xl sm:p-8 md:p-10 backdrop-blur-xs"
         >
           <p
             class="hero-badge-enter hero-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-mocha-subtext1 backdrop-blur-md"
@@ -139,7 +143,9 @@ const highlights = [
               Keolo
             </span>
           </h1>
-          <DecipherText class="mt-6 text-lg leading-relaxed text-mocha-overlay1" />
+          <DecipherText
+            class="mt-6 text-lg leading-relaxed text-mocha-overlay1 min-h-[8.5rem] sm:min-h-[6rem] lg:min-h-[3.5rem]"
+          />
 
           <div class="hero-cta-enter mt-8 flex flex-wrap items-center gap-3">
             <a
@@ -193,109 +199,136 @@ const highlights = [
   </Fragment>
 
   <div id="content" class="scroll-mt-16">
-    <section aria-label="Highlights">
-      <MotionReveal class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          highlights.map((item) => (
-            <div class="rounded-2xl border border-mocha-surface1 bg-mocha-surface0 p-6 shadow-xs transition hover:border-mocha-overlay0">
-              <h2 class="text-sm font-semibold tracking-tight text-mocha-text">{item.label}</h2>
-              <p class="mt-2 text-sm leading-relaxed text-mocha-subtext0">{item.detail}</p>
-            </div>
-          ))
-        }
+    <section aria-label="Selected Work">
+      <MotionReveal>
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">
+              Selected Work
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Projects</h2>
+          </div>
+          <a
+            href="/projects/"
+            class="text-sm font-medium text-mocha-subtext0 hover:text-mocha-text"
+          >
+            All projects →
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          {
+            projects.map((project) => (
+              <a
+                href={`/projects/${project.slug}/`}
+                class="group flex flex-col overflow-hidden rounded-2xl bg-mocha-surface0 transition"
+              >
+                {project.data.cover?.image ? (
+                  <div class="aspect-16/10 overflow-hidden bg-mocha-mantle">
+                    <img
+                      src={
+                        project.data.cover.image.startsWith('/')
+                          ? project.data.cover.image
+                          : `/${project.data.cover.image}`
+                      }
+                      alt={project.data.title}
+                      loading="lazy"
+                      decoding="async"
+                      fetchpriority="low"
+                      width="640"
+                      height="400"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                ) : (
+                  <div class="aspect-16/10 flex items-center justify-center bg-mocha-base border-b border-mocha-surface0">
+                    <span class="text-4xl font-bold text-mocha-overlay2 uppercase tracking-widest group-hover:text-mocha-overlay1 transition-colors">
+                      {project.data.title.slice(0, 2)}
+                    </span>
+                  </div>
+                )}
+                <div class="flex flex-1 flex-col p-5">
+                  <h3 class="text-lg font-semibold text-mocha-text group-hover:underline">
+                    {project.data.title}
+                  </h3>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-mocha-subtext0">
+                    {project.data.description}
+                  </p>
+                  <span class="mt-4 text-xs font-semibold text-mocha-text">Read case study →</span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
       </MotionReveal>
     </section>
 
-    <MotionReveal class="mt-16 border-t border-mocha-surface1 pt-14">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">
-            Selected Work
-          </p>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Projects</h2>
+    <section aria-label="Writing">
+      <MotionReveal class="mt-16 border-t border-mocha-surface0 pt-14">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">
+              Writing
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Latest Posts</h2>
+          </div>
+          <a href="/posts/" class="text-sm font-medium text-mocha-subtext0 hover:text-mocha-text">
+            All posts →
+          </a>
         </div>
-        <a href="/projects/" class="text-sm font-medium text-mocha-subtext0 hover:text-mocha-text">
-          All projects →
-        </a>
-      </div>
 
-      <div class="mt-8 grid gap-6 sm:grid-cols-2">
-        {
-          projects.map((project) => (
-            <a
-              href={`/projects/${project.slug}/`}
-              class="group flex flex-col overflow-hidden rounded-2xl bg-mocha-surface0 transition"
-            >
-              {project.data.cover?.image ? (
-                <div class="aspect-16/10 overflow-hidden bg-mocha-mantle">
-                  <img
-                    src={
-                      project.data.cover.image.startsWith('/')
-                        ? project.data.cover.image
-                        : `/${project.data.cover.image}`
-                    }
-                    alt={project.data.title}
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+        <div class="mt-8 divide-y divide-mocha-surface1 rounded-2xl bg-mocha-surface0">
+          {
+            featuredPosts.map((post) => (
+              <a
+                href={`/posts/${post.slug}/`}
+                class="group flex flex-col justify-between gap-2 p-6 transition hover:bg-mocha-base sm:flex-row sm:items-center"
+              >
+                <div>
+                  <h3 class="text-base font-semibold text-mocha-text group-hover:underline">
+                    {post.data.title}
+                  </h3>
+                  {post.data.description && (
+                    <p class="mt-1 line-clamp-2 text-sm text-mocha-subtext0">
+                      {post.data.description}
+                    </p>
+                  )}
                 </div>
-              ) : (
-                <div class="aspect-16/10 flex items-center justify-center bg-mocha-base border-b border-mocha-surface0">
-                  <span class="text-4xl font-bold text-mocha-overlay2 uppercase tracking-widest group-hover:text-mocha-overlay1 transition-colors">
-                    {project.data.title.slice(0, 2)}
-                  </span>
-                </div>
-              )}
-              <div class="flex flex-1 flex-col p-5">
-                <h3 class="text-lg font-semibold text-mocha-text group-hover:underline">
-                  {project.data.title}
-                </h3>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-mocha-subtext0">
-                  {project.data.description}
-                </p>
-                <span class="mt-4 text-xs font-semibold text-mocha-text">Read case study →</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </MotionReveal>
-
-    <MotionReveal class="mt-16 border-t border-mocha-surface1 pt-14">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">Writing</p>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Latest Posts</h2>
+                <span class="shrink-0 text-sm font-medium text-mocha-overlay1 group-hover:text-mocha-text">
+                  Read →
+                </span>
+              </a>
+            ))
+          }
         </div>
-        <a href="/posts/" class="text-sm font-medium text-mocha-subtext0 hover:text-mocha-text">
-          All posts →
-        </a>
-      </div>
+      </MotionReveal>
+    </section>
 
-      <div class="mt-8 divide-y divide-mocha-surface1 rounded-2xl bg-mocha-surface0">
-        {
-          featuredPosts.map((post) => (
-            <a
-              href={`/posts/${post.slug}/`}
-              class="group flex flex-col justify-between gap-2 p-6 transition hover:bg-mocha-base sm:flex-row sm:items-center"
-            >
-              <div>
-                <h3 class="text-base font-semibold text-mocha-text group-hover:underline">
-                  {post.data.title}
+    <section aria-label="Highlights">
+      <MotionReveal class="mt-16 border-t border-mocha-surface0 pt-14">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">
+              Track Record
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-mocha-text">Highlights</h2>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            highlights.map((item) => (
+              <div class="rounded-2xl border border-mocha-surface1 bg-mocha-surface0 p-6 shadow-xs transition hover:border-mocha-overlay0">
+                <h3 class={`text-sm font-semibold tracking-tight ${item.colorClass}`}>
+                  {item.label}
                 </h3>
-                {post.data.description && (
-                  <p class="mt-1 line-clamp-2 text-sm text-mocha-subtext0">
-                    {post.data.description}
-                  </p>
-                )}
+                <p class="mt-2 text-sm leading-relaxed text-mocha-subtext0">{item.detail}</p>
               </div>
-              <span class="shrink-0 text-sm font-medium text-mocha-overlay1 group-hover:text-mocha-text">
-                Read →
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </MotionReveal>
+            ))
+          }
+        </div>
+      </MotionReveal>
+    </section>
   </div>
 </BaseLayout>
 
@@ -305,12 +338,10 @@ const highlights = [
     0% {
       opacity: 0;
       transform: translateY(14px);
-      filter: blur(6px);
     }
     100% {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
   }
 
@@ -318,12 +349,10 @@ const highlights = [
     0% {
       opacity: 0;
       transform: translateY(10px);
-      filter: blur(4px);
     }
     100% {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
   }
 
@@ -359,19 +388,6 @@ const highlights = [
     }
   }
 
-  @keyframes heroBadgeBorderShift {
-    0% {
-      background-position:
-        0% 50%,
-        0% 50%;
-    }
-    100% {
-      background-position:
-        0% 50%,
-        100% 50%;
-    }
-  }
-
   .hero-glow-enter {
     animation: heroGlowFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
   }
@@ -394,7 +410,7 @@ const highlights = [
         border-box;
     background-size:
       100% 100%,
-      200% 200%;
+      100% 100%;
     box-shadow:
       0 0 18px -6px rgba(180, 190, 254, 0.18),
       inset 0 1px 0 rgba(205, 214, 244, 0.08);
@@ -410,9 +426,7 @@ const highlights = [
   }
 
   .hero-badge-enter {
-    animation:
-      heroBadgeFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both,
-      heroBadgeBorderShift 8s ease-in-out 0.8s infinite alternate;
+    animation: heroBadgeFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
   }
 
   .hero-title-enter {

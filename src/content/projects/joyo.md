@@ -5,7 +5,7 @@ draft: false
 weight: 15
 showtoc: false
 cover:
-  image: 'images/covers/joyo.png'
+  image: 'images/covers/joyo.webp'
 gallery:
   - src: '/images/projects/sign-in.png'
     alt: 'Sign In'

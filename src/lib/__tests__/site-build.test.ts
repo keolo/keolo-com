@@ -255,9 +255,37 @@ describe('production dist output (when built)', () => {
     expect(indexHtml).not.toMatch(/<footer[^>]*border-t/);
   });
 
-  it.skipIf(!hasDist)('verifies backticks are removed from inline code in CSS', () => {
+  it.skipIf(!hasDist)('verifies homepage sections order with track record at the bottom', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    const projectsIndex = indexHtml.indexOf('Projects');
+    const postsIndex = indexHtml.indexOf('Latest Posts');
+    const trackRecordHeadingIndex = indexHtml.indexOf('Track Record');
+    const trackRecordIndex = indexHtml.indexOf('0→1 Delivery');
+
+    expect(projectsIndex).toBeGreaterThan(-1);
+    expect(postsIndex).toBeGreaterThan(projectsIndex);
+    expect(trackRecordHeadingIndex).toBeGreaterThan(postsIndex);
+    expect(trackRecordIndex).toBeGreaterThan(trackRecordHeadingIndex);
+    expect(indexHtml).toContain('text-mocha-blue');
+    expect(indexHtml).toContain('text-mocha-teal');
+    expect(indexHtml).toContain('text-mocha-mauve');
+    expect(indexHtml).toContain('text-mocha-peach');
+  });
+
+  it.skipIf(!hasDist)('verifies horizontal rule lines are darkened to surface0', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    expect(indexHtml).toContain('border-mocha-surface0');
+
     const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
-    const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    const combinedCss = [...cssFiles.map((f) => fs.readFileSync(f, 'utf8')), indexHtml].join('\n');
+    expect(combinedCss).toContain('--tw-prose-invert-hr:var(--color-mocha-surface0)');
+    expect(combinedCss).toContain('hr{border-color:var(--color-mocha-surface0)}');
+  });
+
+  it.skipIf(!hasDist)('verifies backticks are removed from inline code in CSS', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
+    const combinedCss = [...cssFiles.map((f) => fs.readFileSync(f, 'utf8')), indexHtml].join('\n');
     expect(combinedCss).toContain('content:none!important');
   });
 
@@ -275,5 +303,38 @@ describe('production dist output (when built)', () => {
     expect(aboutHtml).toContain('Bhavish B.');
     expect(aboutHtml).not.toContain('#f9f9f9');
     expect(aboutHtml).not.toContain('changeTestimonialSlide');
+  });
+
+  it.skipIf(!hasDist)('verifies sticky reveal footer structure across pages', () => {
+    const pages = ['index.html', 'about/index.html', 'posts/index.html'];
+    for (const page of pages) {
+      const html = fs.readFileSync(path.join(distDir, page), 'utf8');
+      expect(html, `Missing data-footer-reveal-root in ${page}`).toContain(
+        'data-footer-reveal-root'
+      );
+      expect(html, `Missing data-footer-reveal-content in ${page}`).toContain(
+        'data-footer-reveal-content'
+      );
+      expect(html, `Missing data-footer-reveal-footer in ${page}`).toContain(
+        'data-footer-reveal-footer'
+      );
+      expect(html, `Missing data-footer-reveal-opacity in ${page}`).toContain(
+        'data-footer-reveal-opacity'
+      );
+      expect(html, `Missing data-footer-reveal-inner in ${page}`).toContain(
+        'data-footer-reveal-inner'
+      );
+      expect(html).toContain('sticky');
+      expect(html).toContain('bottom-0');
+      expect(html).toContain('z-[-1]');
+    }
+  });
+
+  it.skipIf(!hasDist)('verifies RSS and llms.txt links in footer have dimmed styling', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    expect(indexHtml).toMatch(/<a[^>]*href="\/rss\.xml"[^>]*class="[^"]*text-mocha-overlay1[^"]*"/);
+    expect(indexHtml).toMatch(
+      /<a[^>]*href="\/llms\.txt"[^>]*class="[^"]*text-mocha-overlay1[^"]*"/
+    );
   });
 });

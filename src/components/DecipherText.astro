@@ -61,15 +61,7 @@ const line2Segments: Segment[] = [
 ---
 
 <p class:list={['decipher-text font-mono relative leading-relaxed', className]} data-decipher-text>
-  <span class="sr-only">
-    Partner &amp; CTO at <a
-      href="https://aliveness.ventures"
-      target="_blank"
-      rel="noopener noreferrer">Aliveness Ventures</a
-    >, turning <strong>ideas</strong> into <strong>revenue-generating products</strong>. 20+ years
-    building products and startups.
-  </span>
-  <span class="decipher-visual" aria-hidden="true">
+  <span class="decipher-visual">
     <span class="decipher-cursor is-initial" aria-hidden="true"></span>
     <span class="inline lg:whitespace-nowrap">
       {
@@ -83,32 +75,41 @@ const line2Segments: Segment[] = [
                 rel={segment.rel}
                 class={segment.class}
               >
-                {chars.map((char) => (
-                  <span class="decipher-char is-hidden" data-char={char}>
-                    {char}
-                  </span>
-                ))}
+                <span class="sr-only">{segment.content}</span>
+                <span aria-hidden="true">
+                  {chars.map((char) => (
+                    <span class="decipher-char is-hidden" data-char={char}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
               </a>
             );
           }
           if (segment.type === 'strong') {
             return (
               <strong class={segment.class}>
-                {chars.map((char) => (
-                  <span class="decipher-char is-hidden" data-char={char}>
-                    {char}
-                  </span>
-                ))}
+                <span class="sr-only">{segment.content}</span>
+                <span aria-hidden="true">
+                  {chars.map((char) => (
+                    <span class="decipher-char is-hidden" data-char={char}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
               </strong>
             );
           }
           return (
             <span class={segment.class}>
-              {chars.map((char) => (
-                <span class="decipher-char is-hidden" data-char={char}>
-                  {char}
-                </span>
-              ))}
+              <span class="sr-only">{segment.content}</span>
+              <span aria-hidden="true">
+                {chars.map((char) => (
+                  <span class="decipher-char is-hidden" data-char={char}>
+                    {char}
+                  </span>
+                ))}
+              </span>
             </span>
           );
         })
@@ -121,11 +122,14 @@ const line2Segments: Segment[] = [
           const chars = segment.content.split('');
           return (
             <span class={segment.class}>
-              {chars.map((char) => (
-                <span class="decipher-char is-hidden" data-char={char}>
-                  {char}
-                </span>
-              ))}
+              <span class="sr-only">{segment.content}</span>
+              <span aria-hidden="true">
+                {chars.map((char) => (
+                  <span class="decipher-char is-hidden" data-char={char}>
+                    {char}
+                  </span>
+                ))}
+              </span>
             </span>
           );
         })
@@ -167,26 +171,22 @@ const line2Segments: Segment[] = [
 
   .decipher-char.is-scrambling {
     visibility: visible;
-    opacity: 0.75;
-    color: inherit;
-    text-shadow: 0 0 4px currentColor;
+    opacity: 0.85;
+    color: var(--color-mocha-sapphire, #74c7ec);
   }
 
   .decipher-char.is-resolved {
     visibility: visible;
     opacity: 1;
-    text-shadow: none;
-    transition:
-      color 0.2s ease,
-      opacity 0.2s ease;
   }
 
   .decipher-cursor {
     display: inline-block;
     width: 2px;
-    height: 1.15em;
-    margin-left: 2px;
-    vertical-align: -0.15em;
+    height: 1em;
+    margin-left: 1px;
+    margin-right: -3px;
+    vertical-align: -0.1em;
     background-color: #ffffff;
     box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
     animation: decipher-blink 0.75s steps(2, start) infinite;
@@ -242,12 +242,9 @@ const line2Segments: Segment[] = [
     // Subtle decrypt / scramble effect enabled
     const ENABLE_DECRYPT = true;
 
-    // Block characters from the hero ASCII background animation + alphanumeric and symbols:
-    const BLOCK_CHARS = '░▒▓█▖▗▘▝▀▄▌▐▞▚▛▜▙▟';
+    // Standard alphanumeric and symbols matching Spline Sans Mono glyph metrics:
     const SCRAMBLE_CHARS =
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?/_-~:;' +
-      BLOCK_CHARS +
-      BLOCK_CHARS;
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?/_-~:;<>*#$+=';
 
     const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
