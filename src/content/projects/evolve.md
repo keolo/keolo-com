@@ -16,7 +16,7 @@ tags:
 
 ## Multimodal closed-loop biosensing and spatial computing
 
-**Evolve** is a deep-tech human performance startup uniting multimodal hardware biosensors (EEG, PPG, eye tracking) with real-time Unity virtual reality (VR) to deliver adaptive biofeedback training environments for enterprise and research pilots.
+[Evolve](https://evolvetoyou.com/) is a deep-tech human performance startup uniting multimodal hardware biosensors (EEG, PPG, eye tracking) with real-time Unity virtual reality (VR) to deliver adaptive biofeedback training environments for enterprise and research pilots.
 
 I performed a **Platform Engineering & Pilot Readiness Diagnostic**, working directly with the **C-Suite** to bridge alignment gaps with **Engineering** and advise on technical strategy ahead of a high-stakes pilot launch.
 
