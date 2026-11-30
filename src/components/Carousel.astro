@@ -10,115 +10,543 @@ export interface Props {
 }
 
 const { items, id = 'project-carousel' } = Astro.props;
+const totalPadded = String(items.length).padStart(2, '0');
 ---
 
 {
   items.length > 0 && (
     <div
-      class="mocha-carousel my-8 overflow-hidden rounded-2xl border border-mocha-surface1 bg-mocha-surface0 shadow-xs"
+      class="mocha-carousel group/carousel my-10 overflow-hidden rounded-2xl bg-mocha-mantle/85 shadow-2xl shadow-mocha-crust/70 focus:outline-none"
       data-carousel={id}
       tabindex="0"
       role="region"
       aria-roledescription="carousel"
       aria-label="Project gallery"
     >
-      <div class="relative bg-mocha-mantle">
-        <div class="relative flex h-[320px] items-center justify-center sm:h-[460px] md:h-[540px]">
+      {/* Interactive Stage */}
+      <div
+        class="carousel-stage relative overflow-hidden bg-mocha-crust select-none touch-pan-y"
+        data-carousel-stage
+      >
+        {/* Subtle Motion-style dot grid + ambient radial spotlight */}
+        <div class="carousel-dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div
+          class="pointer-events-none absolute inset-0 bg-radial from-mocha-lavender/[0.08] via-mocha-mauve/[0.025] to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Top-right HUD: counter + lightbox expand */}
+        <div class="pointer-events-none absolute top-3.5 right-3.5 z-30 flex items-center gap-2">
+          {items.length > 1 && (
+            <span
+              data-carousel-counter
+              class="rounded-full bg-mocha-surface0/85 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-mocha-subtext1 backdrop-blur-md"
+            >
+              01 / {totalPadded}
+            </span>
+          )}
+          <button
+            type="button"
+            data-carousel-expand
+            aria-label="Inspect image fullscreen"
+            title="Inspect fullscreen"
+            class="pointer-events-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-subtext1 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 hover:text-mocha-text active:scale-95"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 8V4h4m12 4V4h-4M4 16v4h4m12-4v4h-4"
+              />
+            </svg>
+          </button>
+        </div>
+
+        {/* 3D Perspective Track */}
+        <div
+          class="carousel-track relative flex h-[320px] items-center justify-center sm:h-[460px] md:h-[540px]"
+          data-carousel-track
+        >
           {items.map((item, idx) => (
             <div
-              class:list={[
-                'carousel-slide absolute inset-0 flex items-center justify-center p-4 transition-opacity duration-300',
-                idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0',
-              ]}
+              class="carousel-slide absolute inset-0 flex items-center justify-center px-6 py-8 sm:px-14 sm:py-10"
               data-slide-index={idx}
+              data-slide-src={item.src}
+              data-slide-alt={item.alt}
+              aria-hidden={idx === 0 ? 'false' : 'true'}
             >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                class="max-h-full max-w-full rounded-lg object-contain shadow-xs"
-              />
+              <div class="carousel-card relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-xl bg-mocha-mantle/90 p-1.5 shadow-2xl shadow-mocha-crust/80">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  draggable="false"
+                  class="max-h-[256px] w-auto max-w-full rounded-lg object-contain sm:max-h-[380px] md:max-h-[460px]"
+                />
+              </div>
             </div>
           ))}
         </div>
 
+        {/* Floating Glass Navigation Controls (Borderless) */}
         {items.length > 1 && (
           <>
             <button
               type="button"
               data-carousel-prev
               aria-label="Previous slide"
-              class="absolute top-1/2 left-3 z-20 -translate-y-1/2 rounded-full border border-mocha-surface1 bg-mocha-surface0/90 px-3 py-2 text-sm font-medium text-mocha-text shadow-xs backdrop-blur-xs transition hover:bg-mocha-surface0"
+              class="group/btn absolute top-1/2 left-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-text shadow-lg shadow-mocha-crust/60 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 active:scale-90 sm:left-4 sm:h-11 sm:w-11"
             >
-              ←
+              <svg
+                class="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-x-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
             </button>
             <button
               type="button"
               data-carousel-next
               aria-label="Next slide"
-              class="absolute top-1/2 right-3 z-20 -translate-y-1/2 rounded-full border border-mocha-surface1 bg-mocha-surface0/90 px-3 py-2 text-sm font-medium text-mocha-text shadow-xs backdrop-blur-xs transition hover:bg-mocha-surface0"
+              class="group/btn absolute top-1/2 right-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-text shadow-lg shadow-mocha-crust/60 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 active:scale-90 sm:right-4 sm:h-11 sm:w-11"
             >
-              →
+              <svg
+                class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
             </button>
           </>
         )}
       </div>
 
-      {items.length > 1 && (
-        <div class="flex items-center justify-center gap-2 border-t border-mocha-surface1 bg-mocha-surface0 px-4 py-3">
-          {items.map((item, idx) => (
-            <button
-              type="button"
-              data-carousel-dot={idx}
-              aria-label={`View slide ${idx + 1}: ${item.alt}`}
-              class:list={[
-                'h-2.5 w-2.5 rounded-full transition-colors',
-                idx === 0 ? 'bg-mocha-surface1' : 'bg-mocha-surface2 hover:bg-mocha-base0',
-              ]}
-            />
-          ))}
+      {/* Footer Caption + Morphing Pills + Filmstrip (Borderless) */}
+      <div class="bg-mocha-mantle/95 px-4 py-3.5 sm:px-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p
+            data-carousel-caption
+            class="min-w-0 truncate text-sm font-medium text-mocha-subtext1 transition-opacity duration-200"
+          >
+            {items[0].alt}
+          </p>
+
+          {items.length > 1 && (
+            <div class="flex items-center gap-1.5" role="tablist" aria-label="Slide navigation">
+              {items.map((item, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-carousel-dot={idx}
+                  aria-label={`View slide ${idx + 1}: ${item.alt}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'carousel-pill h-2 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
+                    idx === 0 ? 'is-active w-7' : 'w-2 bg-mocha-surface2 hover:bg-mocha-overlay1',
+                  ]}
+                />
+              ))}
+            </div>
+          )}
         </div>
-      )}
+
+        {/* Interactive Thumbnail Filmstrip on larger screens (Borderless) */}
+        {items.length > 1 && items.length <= 10 && (
+          <div class="mt-3 hidden items-center gap-2 overflow-x-auto pb-0.5 sm:flex">
+            {items.map((item, idx) => (
+              <button
+                type="button"
+                data-carousel-thumb={idx}
+                aria-label={`Jump to ${item.alt}`}
+                class:list={[
+                  'carousel-thumb relative h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-mocha-surface0/70 p-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
+                  idx === 0
+                    ? 'is-active opacity-100 ring-2 ring-mocha-lavender'
+                    : 'opacity-40 hover:opacity-80',
+                ]}
+              >
+                <img
+                  src={item.src}
+                  alt=""
+                  loading="lazy"
+                  draggable="false"
+                  class="h-full w-full rounded-md object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Screen-reader live announcement */}
+      <span class="sr-only" aria-live="polite" data-carousel-live />
+
+      {/* Fullscreen Lightbox Overlay (Borderless) */}
+      <div
+        data-carousel-lightbox
+        role="dialog"
+        aria-modal="true"
+        aria-label="Expanded gallery view"
+        hidden
+        class="carousel-lightbox fixed inset-0 z-50 flex flex-col items-center justify-center bg-mocha-crust/92 p-4 backdrop-blur-xl sm:p-8"
+      >
+        <div class="flex w-full max-w-5xl items-center justify-between pb-4">
+          <div class="flex items-center gap-3">
+            {items.length > 1 && (
+              <span
+                data-lightbox-counter
+                class="rounded-full bg-mocha-surface0/90 px-2.5 py-1 font-mono text-xs text-mocha-subtext1"
+              >
+                01 / {totalPadded}
+              </span>
+            )}
+            <span data-lightbox-caption class="text-sm font-medium text-mocha-text">
+              {items[0].alt}
+            </span>
+          </div>
+          <button
+            type="button"
+            data-lightbox-close
+            aria-label="Close fullscreen view"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-subtext1 transition hover:bg-mocha-surface1 hover:text-mocha-text"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative flex w-full max-w-5xl flex-1 items-center justify-center overflow-hidden">
+          <img
+            data-lightbox-img
+            src={items[0].src}
+            alt={items[0].alt}
+            class="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
+          />
+
+          {items.length > 1 && (
+            <>
+              <button
+                type="button"
+                data-lightbox-prev
+                aria-label="Previous image"
+                class="absolute left-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-text backdrop-blur-md transition hover:bg-mocha-surface1 active:scale-95 sm:left-2"
+              >
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-lightbox-next
+                aria-label="Next image"
+                class="absolute right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-text backdrop-blur-md transition hover:bg-mocha-surface1 active:scale-95 sm:right-2"
+              >
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   )
 }
 
-<script is:inline>
-  document.querySelectorAll('[data-carousel]').forEach((root) => {
-    const slides = Array.from(root.querySelectorAll('[data-slide-index]'));
-    const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
-    if (slides.length <= 1) return;
+<style>
+  .mocha-carousel {
+    box-shadow: 0 20px 48px -24px rgba(17, 17, 27, 0.95);
+  }
 
-    let current = 0;
+  .carousel-dot-grid {
+    background-image: radial-gradient(rgba(180, 190, 254, 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 40%, transparent 100%);
+  }
 
-    function show(index) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        if (i === current) {
-          slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
-          slide.classList.add('opacity-100', 'z-10');
-        } else {
-          slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
-          slide.classList.remove('opacity-100', 'z-10');
-        }
-      });
-      dots.forEach((dot, i) => {
-        if (i === current) {
-          dot.classList.add('bg-mocha-surface1');
-          dot.classList.remove('bg-mocha-surface2');
-        } else {
-          dot.classList.remove('bg-mocha-surface1');
-          dot.classList.add('bg-mocha-surface2');
-        }
-      });
+  .carousel-stage {
+    cursor: grab;
+  }
+
+  .carousel-stage[data-dragging='true'] {
+    cursor: grabbing;
+  }
+
+  .carousel-track {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
+  .carousel-slide {
+    will-change: transform, opacity;
+  }
+
+  .carousel-pill.is-active {
+    background: linear-gradient(90deg, var(--color-mocha-lavender), var(--color-mocha-mauve));
+    box-shadow: 0 0 12px -2px rgba(180, 190, 254, 0.55);
+  }
+
+  .carousel-lightbox:not([hidden]) {
+    animation: lightboxFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes lightboxFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
     }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 
-    root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => show(current - 1));
-    root.querySelector('[data-carousel-next]')?.addEventListener('click', () => show(current + 1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
-    root.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') show(current - 1);
-      if (event.key === 'ArrowRight') show(current + 1);
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-lightbox:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import {
+    circularDistance,
+    createSpringCarousel,
+    formatSlideCounter,
+    wrapIndex,
+  } from '../lib/carousel-motion';
+
+  function initGalleryCarousels() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-carousel]');
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    roots.forEach((root) => {
+      if (root.dataset.carouselReady === 'true') return;
+      root.dataset.carouselReady = 'true';
+
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide-index]'));
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
+      const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-carousel-thumb]'));
+      const stage = root.querySelector<HTMLElement>('[data-carousel-stage]');
+      const captionEl = root.querySelector<HTMLElement>('[data-carousel-caption]');
+      const counterEl = root.querySelector<HTMLElement>('[data-carousel-counter]');
+      const liveEl = root.querySelector<HTMLElement>('[data-carousel-live]');
+
+      const lightbox = root.querySelector<HTMLElement>('[data-carousel-lightbox]');
+      const lightboxImg = root.querySelector<HTMLImageElement>('[data-lightbox-img]');
+      const lightboxCaption = root.querySelector<HTMLElement>('[data-lightbox-caption]');
+      const lightboxCounter = root.querySelector<HTMLElement>('[data-lightbox-counter]');
+
+      const total = slides.length;
+      if (total === 0) return;
+
+      const items = slides.map((s) => ({
+        src: s.dataset.slideSrc ?? '',
+        alt: s.dataset.slideAlt ?? '',
+      }));
+
+      function syncLightbox(index: number) {
+        const idx = wrapIndex(index, total);
+        const item = items[idx];
+        if (lightboxImg) {
+          lightboxImg.src = item.src;
+          lightboxImg.alt = item.alt;
+        }
+        if (lightboxCaption) lightboxCaption.textContent = item.alt;
+        if (lightboxCounter) lightboxCounter.textContent = formatSlideCounter(idx, total);
+      }
+
+      function openLightbox(index: number) {
+        if (!lightbox) return;
+        syncLightbox(index);
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      function updateMetadata(activeIndex: number) {
+        const item = items[activeIndex];
+        if (captionEl && item) {
+          captionEl.textContent = item.alt;
+        }
+        if (counterEl) {
+          counterEl.textContent = formatSlideCounter(activeIndex, total);
+        }
+        if (liveEl && item) {
+          liveEl.textContent = `Slide ${activeIndex + 1} of ${total}: ${item.alt}`;
+        }
+
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIndex;
+          dot.setAttribute('aria-selected', String(isActive));
+          dot.classList.toggle('is-active', isActive);
+          dot.classList.toggle('w-7', isActive);
+          dot.classList.toggle('w-2', !isActive);
+          dot.classList.toggle('bg-mocha-surface2', !isActive);
+          dot.classList.toggle('hover:bg-mocha-overlay1', !isActive);
+        });
+
+        thumbs.forEach((thumb, i) => {
+          const isActive = i === activeIndex;
+          thumb.classList.toggle('is-active', isActive);
+          thumb.classList.toggle('opacity-100', isActive);
+          thumb.classList.toggle('ring-2', isActive);
+          thumb.classList.toggle('ring-mocha-lavender', isActive);
+          thumb.classList.toggle('opacity-40', !isActive);
+        });
+
+        if (lightbox && !lightbox.hidden) {
+          syncLightbox(activeIndex);
+        }
+      }
+
+      const controller = createSpringCarousel({
+        total,
+        spring: { stiffness: 280, damping: 28, mass: 1 },
+        reducedMotion,
+        onRender: (position, activeIndex) => {
+          slides.forEach((slide, idx) => {
+            const dist = circularDistance(idx, position, total);
+            const absDist = Math.abs(dist);
+            const visible = absDist < 1.75;
+
+            if (!visible) {
+              slide.style.opacity = '0';
+              slide.style.pointerEvents = 'none';
+              slide.style.zIndex = '0';
+              slide.style.transform = `translate3d(${dist > 0 ? 110 : -110}%, 0, 0) scale(0.84)`;
+              slide.setAttribute('aria-hidden', 'true');
+              return;
+            }
+
+            const translateX = dist * 84;
+            const scale = Math.max(0.84, 1 - absDist * 0.13);
+            const rotateY = reducedMotion ? 0 : Math.max(-14, Math.min(14, dist * -9));
+            const opacity = Math.max(0, 1 - absDist * 0.62);
+            const zIndex = Math.round(20 - absDist * 10);
+
+            slide.style.transform = `translate3d(${translateX}%, 0, 0) scale(${scale.toFixed(4)}) rotateY(${rotateY.toFixed(2)}deg)`;
+            slide.style.opacity = opacity.toFixed(3);
+            slide.style.zIndex = String(zIndex);
+            slide.style.pointerEvents = absDist < 1.15 ? 'auto' : 'none';
+            slide.setAttribute('aria-hidden', idx === activeIndex ? 'false' : 'true');
+          });
+        },
+        onActiveChange: updateMetadata,
+      });
+
+      if (stage && total > 1) {
+        controller.attachDrag(stage);
+      }
+
+      // Clicking a peeking neighbor slide navigates to it; clicking active opens lightbox
+      slides.forEach((slide, idx) => {
+        slide.addEventListener('click', () => {
+          if (idx === controller.getActiveIndex()) {
+            openLightbox(idx);
+          } else {
+            controller.goTo(idx);
+          }
+        });
+      });
+
+      root
+        .querySelector('[data-carousel-prev]')
+        ?.addEventListener('click', () => controller.step(-1));
+      root
+        .querySelector('[data-carousel-next]')
+        ?.addEventListener('click', () => controller.step(1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => controller.goTo(i)));
+      thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => controller.goTo(i)));
+
+      root.querySelector('[data-carousel-expand]')?.addEventListener('click', () => {
+        openLightbox(controller.getActiveIndex());
+      });
+
+      root.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+      root
+        .querySelector('[data-lightbox-prev]')
+        ?.addEventListener('click', () => controller.step(-1));
+      root
+        .querySelector('[data-lightbox-next]')
+        ?.addEventListener('click', () => controller.step(1));
+
+      lightbox?.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      root.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          controller.step(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          controller.step(1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          controller.goTo(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          controller.goTo(total - 1);
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!lightbox || lightbox.hidden) return;
+        if (event.key === 'Escape') {
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          controller.step(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          controller.step(1);
+        }
+      });
     });
-  });
+  }
+
+  initGalleryCarousels();
 </script>
