@@ -260,4 +260,20 @@ describe('production dist output (when built)', () => {
     const combinedCss = cssFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
     expect(combinedCss).toContain('content:none!important');
   });
+
+  it.skipIf(!hasDist)('verifies modernized project gallery and testimonial carousels', () => {
+    const joyoHtml = fs.readFileSync(path.join(distDir, 'projects', 'joyo', 'index.html'), 'utf8');
+    expect(joyoHtml).toContain('data-carousel=');
+    expect(joyoHtml).toContain('data-carousel-stage');
+    expect(joyoHtml).toContain('data-carousel-lightbox');
+    expect(joyoHtml).toContain('data-carousel-thumb');
+
+    const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
+    expect(aboutHtml).toContain('data-testimonial-carousel');
+    expect(aboutHtml).toContain('data-testimonial-stage');
+    expect(aboutHtml).toContain('Stephanie K.');
+    expect(aboutHtml).toContain('Bhavish B.');
+    expect(aboutHtml).not.toContain('#f9f9f9');
+    expect(aboutHtml).not.toContain('changeTestimonialSlide');
+  });
 });

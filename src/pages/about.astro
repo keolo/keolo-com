@@ -5,7 +5,7 @@ import TextHighlighter from '../components/TextHighlighter.astro';
 
 const aboutEntry = await getEntry('pages', 'about');
 if (!aboutEntry) {
-  throw new Error('Missing src/content/pages/about.md');
+  throw new Error('Missing src/content/pages/about.mdx');
 }
 const { Content } = await render(aboutEntry);
 const coverImage = aboutEntry.data.cover?.image

@@ -1,0 +1,339 @@
+---
+export interface TestimonialItem {
+  paragraphs: string[];
+  author: string;
+  role: string;
+  context: string;
+}
+
+export interface Props {
+  items: TestimonialItem[];
+  id?: string;
+}
+
+const { items, id = 'testimonial-carousel' } = Astro.props;
+const totalPadded = String(items.length).padStart(2, '0');
+---
+
+{
+  items.length > 0 && (
+    <div
+      class="testimonial-carousel not-prose relative my-10 focus:outline-none"
+      data-testimonial-carousel={id}
+      tabindex="0"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Testimonials from leaders"
+    >
+      {/* Subtle stacked depth card behind the active frame */}
+      {items.length > 1 && (
+        <div
+          class="pointer-events-none absolute inset-x-4 -bottom-2.5 h-8 rounded-b-2xl border border-mocha-surface1/50 bg-mocha-surface0/40"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Main Gradient-Sheen Editorial Card */}
+      <div class="testimonial-frame relative overflow-hidden rounded-2xl shadow-xl shadow-mocha-crust/50">
+        {/* Subtle ambient radial glow */}
+        <div
+          class="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-radial from-mocha-lavender/[0.09] via-mocha-mauve/[0.03] to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Decorative Fraunces Quote Mark */}
+        <span
+          class="pointer-events-none absolute top-4 left-5 font-display text-7xl leading-none text-mocha-lavender/15 select-none sm:top-5 sm:left-7 sm:text-8xl"
+          aria-hidden="true"
+        >
+          &ldquo;
+        </span>
+
+        {/* Draggable Stage */}
+        <div
+          class="testimonial-stage relative overflow-hidden select-none touch-pan-y"
+          data-testimonial-stage
+        >
+          {items.map((item, idx) => (
+            <div
+              class="testimonial-slide absolute inset-x-0 top-0 px-6 pt-12 pb-8 sm:px-10 sm:pt-14 sm:pb-9"
+              data-testimonial-slide={idx}
+              aria-hidden={idx === 0 ? 'false' : 'true'}
+            >
+              <blockquote class="space-y-4">
+                {item.paragraphs.map((paragraph, pIdx) => (
+                  <p class="text-[0.98rem] leading-relaxed text-mocha-text/95 sm:text-[1.0625rem]">
+                    {pIdx === 0 ? `“${paragraph}` : paragraph}
+                    {pIdx === item.paragraphs.length - 1 ? '”' : ''}
+                  </p>
+                ))}
+              </blockquote>
+
+              <footer class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-mocha-surface1/60 pt-5">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-mocha-lavender/30 bg-mocha-surface0/80 font-display text-sm font-semibold text-mocha-lavender"
+                    aria-hidden="true"
+                  >
+                    {item.author.slice(0, 1)}
+                  </div>
+                  <div>
+                    <div class="text-sm font-semibold text-mocha-text">{item.author}</div>
+                    <div class="text-xs text-mocha-subtext0">{item.role}</div>
+                  </div>
+                </div>
+
+                <span class="rounded-full border border-mocha-surface1 bg-mocha-base/80 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-mocha-lavender/90">
+                  {item.context}
+                </span>
+              </footer>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer Controls Bar */}
+        {items.length > 1 && (
+          <div class="flex items-center justify-between gap-4 border-t border-mocha-surface1/60 bg-mocha-crust/45 px-6 py-3.5 sm:px-10">
+            {/* Morphing Pill Indicators */}
+            <div class="flex items-center gap-1.5" role="tablist" aria-label="Testimonial slides">
+              {items.map((item, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-testimonial-dot={idx}
+                  aria-label={`View testimonial ${idx + 1} from ${item.author}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'testimonial-pill h-2 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
+                    idx === 0 ? 'is-active w-7' : 'w-2 bg-mocha-surface2 hover:bg-mocha-overlay1',
+                  ]}
+                />
+              ))}
+            </div>
+
+            {/* Counter + Tactile Prev/Next */}
+            <div class="flex items-center gap-2.5">
+              <span
+                data-testimonial-counter
+                class="font-mono text-xs tracking-wider text-mocha-overlay1"
+              >
+                01 / {totalPadded}
+              </span>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-testimonial-prev
+                  aria-label="Previous testimonial"
+                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1 bg-mocha-base/80 text-mocha-subtext1 transition duration-200 hover:border-mocha-lavender/60 hover:bg-mocha-surface0 hover:text-mocha-text active:scale-90"
+                >
+                  <svg
+                    class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-x-0.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-testimonial-next
+                  aria-label="Next testimonial"
+                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-mocha-surface1 bg-mocha-base/80 text-mocha-subtext1 transition duration-200 hover:border-mocha-lavender/60 hover:bg-mocha-surface0 hover:text-mocha-text active:scale-90"
+                >
+                  <svg
+                    class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Screen-reader live region */}
+      <span class="sr-only" aria-live="polite" data-testimonial-live />
+    </div>
+  )
+}
+
+<style>
+  .testimonial-frame {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(155deg, rgba(24, 24, 37, 0.96), rgba(30, 30, 46, 0.92)) padding-box,
+      linear-gradient(
+          135deg,
+          rgba(180, 190, 254, 0.34) 0%,
+          rgba(69, 71, 90, 0.65) 38%,
+          rgba(69, 71, 90, 0.55) 70%,
+          rgba(148, 226, 213, 0.28) 100%
+        )
+        border-box;
+    box-shadow:
+      0 22px 48px -28px rgba(17, 17, 27, 0.9),
+      inset 0 1px 0 rgba(205, 214, 244, 0.07);
+  }
+
+  .testimonial-stage {
+    cursor: grab;
+    transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .testimonial-stage[data-dragging='true'] {
+    cursor: grabbing;
+  }
+
+  .testimonial-slide {
+    will-change: transform, opacity;
+  }
+
+  .testimonial-pill.is-active {
+    background: linear-gradient(90deg, var(--color-mocha-lavender), var(--color-mocha-mauve));
+    box-shadow: 0 0 12px -2px rgba(180, 190, 254, 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-stage {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import {
+    circularDistance,
+    createSpringCarousel,
+    formatSlideCounter,
+  } from '../lib/carousel-motion';
+
+  function initTestimonialCarousels() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-testimonial-carousel]');
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    roots.forEach((root) => {
+      if (root.dataset.carouselReady === 'true') return;
+      root.dataset.carouselReady = 'true';
+
+      const stage = root.querySelector<HTMLElement>('[data-testimonial-stage]');
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-testimonial-slide]'));
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-testimonial-dot]'));
+      const counterEl = root.querySelector<HTMLElement>('[data-testimonial-counter]');
+      const liveEl = root.querySelector<HTMLElement>('[data-testimonial-live]');
+
+      const total = slides.length;
+      if (!stage || total === 0) return;
+
+      function syncHeight(activeIndex: number) {
+        const activeSlide = slides[activeIndex];
+        if (!activeSlide || !stage) return;
+        const height = activeSlide.offsetHeight;
+        if (height > 0) {
+          stage.style.height = `${height}px`;
+        }
+      }
+
+      function updateMetadata(activeIndex: number) {
+        if (counterEl) {
+          counterEl.textContent = formatSlideCounter(activeIndex, total);
+        }
+        if (liveEl) {
+          liveEl.textContent = `Testimonial ${activeIndex + 1} of ${total}`;
+        }
+
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIndex;
+          dot.setAttribute('aria-selected', String(isActive));
+          dot.classList.toggle('is-active', isActive);
+          dot.classList.toggle('w-7', isActive);
+          dot.classList.toggle('w-2', !isActive);
+          dot.classList.toggle('bg-mocha-surface2', !isActive);
+          dot.classList.toggle('hover:bg-mocha-overlay1', !isActive);
+        });
+
+        syncHeight(activeIndex);
+      }
+
+      const controller = createSpringCarousel({
+        total,
+        spring: { stiffness: 260, damping: 27, mass: 1 },
+        reducedMotion,
+        onRender: (position, activeIndex) => {
+          slides.forEach((slide, idx) => {
+            const dist = circularDistance(idx, position, total);
+            const absDist = Math.abs(dist);
+            const visible = absDist < 1.35;
+
+            if (!visible) {
+              slide.style.opacity = '0';
+              slide.style.pointerEvents = 'none';
+              slide.style.transform = `translate3d(${dist > 0 ? 48 : -48}%, 0, 0) scale(0.95)`;
+              slide.style.filter = 'none';
+              slide.setAttribute('aria-hidden', 'true');
+              return;
+            }
+
+            const translateX = dist * 42;
+            const scale = Math.max(0.94, 1 - absDist * 0.05);
+            const opacity = Math.max(0, 1 - absDist * 1.18);
+            const blur = reducedMotion ? 0 : Math.min(4, absDist * 3.5);
+
+            slide.style.transform = `translate3d(${translateX}%, 0, 0) scale(${scale.toFixed(4)})`;
+            slide.style.opacity = opacity.toFixed(3);
+            slide.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+            slide.style.pointerEvents = absDist < 0.35 ? 'auto' : 'none';
+            slide.setAttribute('aria-hidden', idx === activeIndex ? 'false' : 'true');
+          });
+        },
+        onActiveChange: updateMetadata,
+      });
+
+      // Measure initial height and re-measure on resize
+      syncHeight(0);
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => syncHeight(controller.getActiveIndex()));
+        slides.forEach((slide) => ro.observe(slide));
+      }
+
+      if (total > 1) {
+        controller.attachDrag(stage);
+      }
+
+      root
+        .querySelector('[data-testimonial-prev]')
+        ?.addEventListener('click', () => controller.step(-1));
+      root
+        .querySelector('[data-testimonial-next]')
+        ?.addEventListener('click', () => controller.step(1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => controller.goTo(i)));
+
+      root.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          controller.step(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          controller.step(1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          controller.goTo(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          controller.goTo(total - 1);
+        }
+      });
+    });
+  }
+
+  initTestimonialCarousels();
+</script>
