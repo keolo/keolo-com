@@ -17,7 +17,32 @@ interface Segment {
 const line1Segments: Segment[] = [
   {
     type: 'text',
-    content: 'Partner & CTO at ',
+    content: 'Turn your ',
+  },
+  {
+    type: 'strong',
+    content: 'roadmap',
+    class: 'font-semibold text-ctp-yellow',
+  },
+  {
+    type: 'text',
+    content: ' into ',
+  },
+  {
+    type: 'strong',
+    content: 'reliable releases',
+    class: 'font-semibold text-ctp-green',
+  },
+  {
+    type: 'text',
+    content: '.',
+  },
+];
+
+const line2Segments: Segment[] = [
+  {
+    type: 'text',
+    content: 'Fractional CTO & Partner at ',
   },
   {
     type: 'link',
@@ -30,32 +55,7 @@ const line1Segments: Segment[] = [
   },
   {
     type: 'text',
-    content: ', turning ',
-  },
-  {
-    type: 'strong',
-    content: 'ideas',
-    class: 'font-semibold text-ctp-yellow',
-  },
-  {
-    type: 'text',
-    content: ' into ',
-  },
-  {
-    type: 'strong',
-    content: 'revenue-generating products',
-    class: 'font-semibold text-ctp-green',
-  },
-  {
-    type: 'text',
-    content: '.',
-  },
-];
-
-const line2Segments: Segment[] = [
-  {
-    type: 'text',
-    content: ' 20+ years building products and startups.',
+    content: ' — 20+ years shipping secure, scalable software.',
   },
 ];
 ---
@@ -115,11 +115,44 @@ const line2Segments: Segment[] = [
         })
       }
     </span>
-    <br class="hidden lg:inline" />
+    <br />
     <span>
       {
         line2Segments.map((segment) => {
           const chars = segment.content.split('');
+          if (segment.type === 'link') {
+            return (
+              <a
+                href={segment.href}
+                target={segment.target}
+                rel={segment.rel}
+                class={segment.class}
+              >
+                <span class="sr-only">{segment.content}</span>
+                <span aria-hidden="true">
+                  {chars.map((char) => (
+                    <span class="decipher-char is-hidden" data-char={char}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              </a>
+            );
+          }
+          if (segment.type === 'strong') {
+            return (
+              <strong class={segment.class}>
+                <span class="sr-only">{segment.content}</span>
+                <span aria-hidden="true">
+                  {chars.map((char) => (
+                    <span class="decipher-char is-hidden" data-char={char}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              </strong>
+            );
+          }
           return (
             <span class={segment.class}>
               <span class="sr-only">{segment.content}</span>

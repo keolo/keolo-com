@@ -209,7 +209,7 @@ describe('production dist output (when built)', () => {
       expect(indexHtml).toContain('decipher-char');
       expect(indexHtml).toContain('decipher-cursor');
       expect(indexHtml).toContain('Aliveness Ventures');
-      expect(indexHtml).toContain('revenue-generating products');
+      expect(indexHtml).toContain('reliable releases');
       expect(indexHtml).toContain('https://aliveness.ventures');
       expect(indexHtml).toContain('sr-only');
       expect(indexHtml).toContain('<noscript>');
@@ -258,12 +258,14 @@ describe('production dist output (when built)', () => {
   it.skipIf(!hasDist)('verifies homepage sections order with track record at the bottom', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     const projectsIndex = indexHtml.indexOf('Projects');
+    const triggersIndex = indexHtml.indexOf('When Teams Bring Me In');
     const postsIndex = indexHtml.indexOf('Latest Posts');
     const trackRecordHeadingIndex = indexHtml.indexOf('Track Record');
-    const trackRecordIndex = indexHtml.indexOf('0→1 Delivery');
+    const trackRecordIndex = indexHtml.indexOf('Delivery Velocity');
 
     expect(projectsIndex).toBeGreaterThan(-1);
-    expect(postsIndex).toBeGreaterThan(projectsIndex);
+    expect(triggersIndex).toBeGreaterThan(projectsIndex);
+    expect(postsIndex).toBeGreaterThan(triggersIndex);
     expect(trackRecordHeadingIndex).toBeGreaterThan(postsIndex);
     expect(trackRecordIndex).toBeGreaterThan(trackRecordHeadingIndex);
     expect(indexHtml).toContain('text-ctp-blue');
@@ -334,5 +336,127 @@ describe('production dist output (when built)', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     expect(indexHtml).toMatch(/<a[^>]*href="\/rss\.xml"[^>]*class="[^"]*text-ctp-overlay1[^"]*"/);
     expect(indexHtml).toMatch(/<a[^>]*href="\/llms\.txt"[^>]*class="[^"]*text-ctp-overlay1[^"]*"/);
+  });
+
+  it.skipIf(!hasDist)(
+    'enforces canonical executive title and removes legacy conflicting titles across dist',
+    () => {
+      const filesToCheck = [
+        ...walkFiles(distDir, '.html'),
+        path.join(distDir, 'llms.txt'),
+        path.join(distDir, 'llms-full.txt'),
+        path.join(distDir, 'rss.xml'),
+      ].filter((f) => fs.existsSync(f));
+
+      const legacyTitles = [
+        'Partner & CTO',
+        'Partner &amp; CTO',
+        'Managing Partner & Fractional CTO',
+        'Managing Partner &amp; Fractional CTO',
+        'Partner & Fractional CTO',
+        'Partner &amp; Fractional CTO',
+      ];
+
+      for (const file of filesToCheck) {
+        const content = fs.readFileSync(file, 'utf8');
+        for (const legacy of legacyTitles) {
+          expect(content, `Legacy title "${legacy}" found in ${file}`).not.toContain(legacy);
+        }
+      }
+
+      const canonicalSurfaces = [
+        'index.html',
+        'about/index.html',
+        'llms.txt',
+        'llms-full.txt',
+        'rss.xml',
+      ];
+      for (const rel of canonicalSurfaces) {
+        const content = fs.readFileSync(path.join(distDir, rel), 'utf8');
+        expect(
+          content.includes('Fractional CTO & Partner') ||
+            content.includes('Fractional CTO &amp; Partner'),
+          `Canonical title missing in dist/${rel}`
+        ).toBe(true);
+      }
+    }
+  );
+
+  it.skipIf(!hasDist)('verifies homepage grounded proof points and subtle ICP bridge', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    expect(indexHtml).toContain('Turn your ');
+    expect(indexHtml).toContain('reliable releases');
+    expect(indexHtml).toContain('When Teams Bring Me In');
+    expect(indexHtml).toContain('/about/#engagement-models');
+    expect(indexHtml).toContain('Talk Through Your Priorities');
+    for (const proof of ['SMBX', 'Cylinder Health', 'mixpanel_client', 'I.AM+', 'JOYO']) {
+      expect(indexHtml, `Missing attributed proof "${proof}" on homepage`).toContain(proof);
+    }
+  });
+
+  it.skipIf(!hasDist)(
+    'verifies structured engagement models on /about/ without public dollar pricing',
+    () => {
+      const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
+      expect(aboutHtml).toContain('Verified Track Record');
+      expect(aboutHtml).toContain('id="engagement-models"');
+      expect(aboutHtml).toMatch(/Platform (&|&amp;) Delivery Diagnostic/);
+      expect(aboutHtml).toContain('Fractional CTO Retainer');
+      expect(aboutHtml).toContain('Interim CTO');
+      expect(aboutHtml).toContain('Executive Technical Advisor');
+
+      const engagementMatch = aboutHtml.match(
+        /id="engagement-models"[\s\S]*?(?=<h2\b|<section\b|$)/
+      );
+      expect(engagementMatch).not.toBeNull();
+      expect(engagementMatch?.[0]).not.toContain('$');
+    }
+  );
+
+  it.skipIf(!hasDist)('verifies executive metadata and contextual CTA on project pages', () => {
+    const projectsIndexHtml = fs.readFileSync(path.join(distDir, 'projects', 'index.html'), 'utf8');
+    expect(projectsIndexHtml).toContain('Outcome:');
+    expect(projectsIndexHtml).toContain('Fractional CTO');
+    expect(projectsIndexHtml).toContain('Executive Technical Advisor');
+
+    for (const slug of ['joyo', 'evolve', 'global-peace-yes', 'riiu']) {
+      const html = fs.readFileSync(path.join(distDir, 'projects', slug, 'index.html'), 'utf8');
+      expect(html, `Missing executive summary on /projects/${slug}/`).toContain(
+        'Executive project summary'
+      );
+      expect(html, `Missing Role metadata on /projects/${slug}/`).toContain('Role');
+      expect(html, `Missing Timeline metadata on /projects/${slug}/`).toContain('Timeline');
+      expect(html, `Missing Key Outcome metadata on /projects/${slug}/`).toContain('Key Outcome');
+      expect(html, `Missing updated CTA heading on /projects/${slug}/`).toContain(
+        'Navigating a similar technical inflection point?'
+      );
+      expect(html, `Missing updated CTA button on /projects/${slug}/`).toContain(
+        'Talk Through Your Priorities'
+      );
+    }
+  });
+
+  it.skipIf(!hasDist)('enforces strict confidentiality boundary across entire dist output', () => {
+    const builtFiles = [
+      ...walkFiles(distDir, '.html'),
+      ...walkFiles(distDir, '.txt'),
+      ...walkFiles(distDir, '.xml'),
+    ];
+    const forbiddenPatterns = [
+      /whisperguide/i,
+      /manifest\s+movies/i,
+      /circles-love/i,
+      /\bwillow\b/i,
+      /\bcircles\b/i,
+    ];
+
+    for (const file of builtFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      for (const pattern of forbiddenPatterns) {
+        expect(content, `Confidential identifier ${pattern} leaked in ${file}`).not.toMatch(
+          pattern
+        );
+      }
+    }
   });
 });
