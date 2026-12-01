@@ -4,6 +4,10 @@ description: 'How we built and launched JOYO from scratch in 6 months as the fir
 draft: false
 weight: 15
 showtoc: false
+role: 'Fractional CTO'
+stage: '0→1 Venture Studio · AI Coaching'
+timeline: '6 Months'
+outcome: 'Launched AI leadership coaching platform from scratch, trusted by MIT'
 cover:
   image: 'images/covers/joyo.webp'
 gallery:

@@ -4,6 +4,10 @@ description: 'Low-code livestream commerce platform delivering off-price luxury 
 draft: false
 weight: 30
 showtoc: false
+role: 'Technical Architect & Lead'
+stage: '0→1 Startup · Livestream Commerce'
+timeline: '2 Months'
+outcome: 'Shipped end-to-end live shopping, payments, and same-day courier dispatch platform'
 cover:
   image: 'images/covers/riiu.webp'
 gallery:

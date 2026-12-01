@@ -4,6 +4,10 @@ description: 'Building the technical infrastructure for a modern peace movement 
 draft: false
 weight: 20
 showtoc: false
+role: 'Fractional CTO'
+stage: 'Global NGO · Civic Tech'
+timeline: '0→1 Launch'
+outcome: 'Delivered privacy-first, fraud-resistant global voting infrastructure on a nonprofit budget'
 cover:
   image: 'images/covers/global-peace-yes.webp'
 gallery:

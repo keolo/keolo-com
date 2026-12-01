@@ -13,31 +13,58 @@ const projects = await getPublishedProjects();
 
 const highlights = [
   {
-    label: '0→1 Delivery',
-    detail: '25+ MVPs, Agentic AI; 4M+ OSS; 4x velocity',
+    label: 'Delivery Velocity',
+    detail:
+      '4× release velocity & −30% defects at SMBX (1×→4×/mo); 25+ MVPs & 4M+ OSS downloads (mixpanel_client)',
     colorClass: 'text-ctp-blue',
   },
   {
-    label: 'Hyper Scaling',
-    detail: '0→30 team, <1% attrition; Pre-seed–Series C',
+    label: 'Team Scaling',
+    detail:
+      'Scaled engineering orgs 0→30 (<1% attrition) across Seed–Series C (Cylinder Health 10→30, SMBX 5→20)',
     colorClass: 'text-ctp-teal',
   },
   {
-    label: 'Strategic Impact',
-    detail: 'Tech behind 5 startup exits (and counting)',
+    label: 'First-Audit Compliance',
+    detail:
+      'Passed HITRUST, SOC 2 Type II, HIPAA & WCAG 2.1 AA on first audit at Cylinder Health, unlocking $MM pipeline',
     colorClass: 'text-ctp-mauve',
   },
   {
-    label: 'Compliance',
-    detail: 'SOC 2, HIPAA, HITRUST & GDPR; audit-ready',
+    label: 'AI & Exit-Grade Systems',
+    detail:
+      'Tech behind 5 startup exits (incl. I.AM+ AI pipelines at millions of records/day) & 6-month 0→1 AI launch for JOYO',
     colorClass: 'text-ctp-peach',
+  },
+];
+
+const buyerTriggers = [
+  {
+    title: 'Roadmaps slipping or releases unpredictable',
+    detail:
+      'Establish weekly release cadences, architecture guardrails, and clear technical ownership.',
+  },
+  {
+    title: 'Enterprise security & compliance pressure',
+    detail:
+      'Prepare platforms and teams for first-audit SOC 2, HIPAA, HITRUST, and GDPR readiness without freezing product velocity.',
+  },
+  {
+    title: 'Scaling past the founding team',
+    detail:
+      'Grow remote engineering orgs from 5 to 30+ with strong hiring bars, pragmatic team topologies, and <1% attrition.',
+  },
+  {
+    title: 'Shipping 0→1 or AI-enabled products',
+    detail:
+      'Move from slide deck or prototype to production-ready architecture and lean senior pods without burning runway.',
   },
 ];
 ---
 
 <BaseLayout
   title="Keolo"
-  description="Tech leadership for high-stakes startups. Fractional CTO for AI, HealthTech & FinTech startups at Aliveness Ventures."
+  description="Fractional CTO & Partner at Aliveness Ventures. Helping growth-stage software teams turn ambitious product roadmaps into secure, reliable releases."
   headerPlacement="below-hero"
 >
   <Fragment slot="hero">
@@ -129,9 +156,9 @@ const highlights = [
               ></path>
             </svg>
             <span>
-              <span class="text-ctp-subtext1">Fractional CTO</span>
+              <span class="text-ctp-subtext1">Fractional CTO &amp; Partner</span>
               <span class="mx-1.5 text-ctp-lavender/70" aria-hidden="true">&bull;</span>
-              <span class="text-ctp-subtext0">AI, HealthTech &amp; FinTech</span>
+              <span class="text-ctp-subtext0">Delivery, Architecture &amp; Compliance</span>
             </span>
           </p>
           <h1
@@ -154,17 +181,17 @@ const highlights = [
               rel="noopener noreferrer"
               class="group inline-flex items-center gap-2 rounded-lg bg-ctp-lavender px-5 py-3 text-sm font-medium text-ctp-crust shadow-[0_0_20px_-3px_rgba(202,158,230,0.2)] transition duration-200 hover:bg-ctp-mauve hover:shadow-[0_0_25px_0px_rgba(202,158,230,0.3)] active:scale-[0.98]"
             >
-              <span>Book a Call</span>
+              <span>Talk Through Your Priorities</span>
               <span
                 class="transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true">&rarr;</span
               >
             </a>
             <a
-              href="/about/"
+              href="/about/#engagement-models"
               class="inline-flex items-center gap-2 rounded-lg border border-ctp-surface2 bg-ctp-surface0/60 px-5 py-3 text-sm font-medium text-ctp-text backdrop-blur-sm transition duration-200 hover:border-ctp-surface1 hover:bg-ctp-surface1 active:scale-[0.98]"
             >
-              About &amp; Engagement Models
+              How I Work &amp; Engagement Models
             </a>
           </div>
         </div>
@@ -256,6 +283,57 @@ const highlights = [
               </a>
             ))
           }
+        </div>
+      </MotionReveal>
+    </section>
+
+    <section aria-label="When Teams Bring Me In">
+      <MotionReveal class="mt-16 border-t border-ctp-surface0 pt-14">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">
+              Engagement Fit
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-ctp-text">
+              When Teams Bring Me In
+            </h2>
+          </div>
+          <a
+            href="/about/#engagement-models"
+            class="text-sm font-medium text-ctp-subtext0 hover:text-ctp-text"
+          >
+            Explore engagement models on About →
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            buyerTriggers.map((trigger) => (
+              <div class="rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0">
+                <h3 class="text-base font-semibold tracking-tight text-ctp-text">
+                  {trigger.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{trigger.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <a
+            href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Egyi1WiHd5jvKcIoI3B6T9NnGpeIssIZd7vGybBS6Sl_JyUBMjMk7Lp3YL2GCfb_GjyVjbDMI?gv=true"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-ctp-lavender transition-colors hover:text-ctp-mauve"
+          >
+            Talk Through Your Priorities →
+          </a>
+          <a
+            href="/about/#engagement-models"
+            class="font-medium text-ctp-subtext0 transition-colors hover:text-ctp-text"
+          >
+            How I Work &amp; Engagement Models →
+          </a>
         </div>
       </MotionReveal>
     </section>

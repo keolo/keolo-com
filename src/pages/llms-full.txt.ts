@@ -11,6 +11,8 @@ export async function GET(context: APIContext) {
   const sections: string[] = [
     '# Keolo — Full Published Site Content',
     '',
+    '> Fractional CTO & Partner at Aliveness Ventures. Helping growth-stage software teams turn ambitious product roadmaps into secure, reliable releases.',
+    '',
     `Source: ${baseUrl}`,
     '',
     '---',

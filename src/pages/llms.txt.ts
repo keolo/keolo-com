@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
   const lines: string[] = [
     '# Keolo',
     '',
-    '> Tech leadership for high-stakes startups. Managing Partner & Fractional CTO at Aliveness Ventures (AI, HealthTech & FinTech).',
+    '> Fractional CTO & Partner at Aliveness Ventures. Helping growth-stage software teams turn ambitious product roadmaps into secure, reliable releases (HealthTech, FinTech, SaaS & AI).',
     '',
     '## Core Pages',
     `- [Home](${baseUrl}/): Overview, leadership highlights, projects, and latest writing.`,

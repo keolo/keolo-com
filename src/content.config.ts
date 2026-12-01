@@ -42,6 +42,10 @@ const projects = defineCollection({
     cover: coverSchema,
     gallery: z.array(galleryItemSchema).default([]),
     showtoc: z.boolean().optional(),
+    role: z.string().optional(),
+    stage: z.string().optional(),
+    timeline: z.string().optional(),
+    outcome: z.string().optional(),
   }),
 });
 

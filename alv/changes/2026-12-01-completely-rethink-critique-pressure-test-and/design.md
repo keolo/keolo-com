@@ -25,7 +25,7 @@ flowchart TD
     Triggers["Subtle ICP Bridge:\nWhen Teams Bring Me In (4 Triggers)"]
     ProjectsIdx["/projects/ & Selected Work\nExecutive Metadata + Outcomes"]
     ProjectDetail["/projects/[slug]/ (ProjectLayout.astro)\nRole | Stage | Timeline | Outcome + CTA"]
-    About["/about/ (about.mdx + about.astro)\nVerified Track Record + 4 Engagement Models"]
+    About["/about/ (about.mdx + about.astro)\nTrack Record + 4 Engagement Models"]
     Machine["/llms.txt, /llms-full.txt, Footer, SEOHead\nCanonical Title & Positioning Sync"]
     External["external-profiles-copy.md\nLinkedIn & GitHub Ready-to-Paste Playbook"]
 

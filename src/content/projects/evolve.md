@@ -4,6 +4,10 @@ description: 'Led a Platform & Pilot Diagnostic for a biosensing/VR startup, ali
 draft: false
 weight: 15
 showtoc: false
+role: 'Executive Technical Advisor'
+stage: 'Deep-Tech · Biosensing & VR'
+timeline: '4 Weeks'
+outcome: 'Aligned C-Suite & Engineering with a prioritized pilot-readiness remediation roadmap'
 cover:
   image: 'images/covers/evolve.webp'
 tags:

@@ -51,12 +51,25 @@ const projects = await getPublishedProjects();
               </div>
             )}
             <div class="flex flex-1 flex-col p-6">
-              <h2 class="text-xl font-semibold text-ctp-text group-hover:underline">
-                {project.data.title}
-              </h2>
-              <p class="mt-2 flex-1 text-sm leading-relaxed text-ctp-subtext0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl font-semibold text-ctp-text group-hover:underline">
+                  {project.data.title}
+                </h2>
+                {project.data.role && (
+                  <span class="rounded-full border border-ctp-surface2 bg-ctp-surface1/60 px-2.5 py-0.5 text-xs font-medium text-ctp-subtext1">
+                    {project.data.role}
+                  </span>
+                )}
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">
                 {project.data.description}
               </p>
+              {project.data.outcome && (
+                <p class="mt-3 flex-1 border-t border-ctp-surface1 pt-3 text-xs leading-relaxed text-ctp-subtext1">
+                  <span class="font-semibold text-ctp-lavender">Outcome:</span>{' '}
+                  {project.data.outcome}
+                </p>
+              )}
               <span class="mt-5 text-sm font-medium text-ctp-text">View case study →</span>
             </div>
           </a>
