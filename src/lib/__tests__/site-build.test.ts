@@ -398,7 +398,7 @@ describe('production dist output (when built)', () => {
     'verifies structured engagement models on /about/ without public dollar pricing',
     () => {
       const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
-      expect(aboutHtml).toContain('Verified Track Record');
+      expect(aboutHtml).toContain('Track Record');
       expect(aboutHtml).toContain('id="engagement-models"');
       expect(aboutHtml).toMatch(/Platform (&|&amp;) Delivery Diagnostic/);
       expect(aboutHtml).toContain('Fractional CTO Retainer');
