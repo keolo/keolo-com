@@ -85,9 +85,9 @@ flowchart TD
     Check -- Yes --> Breaker["<b>🚨 Circuit Breaker Trips</b><br/>Automated Tier Promotion"]
     Breaker --> Escalate["<b>Promote to Standard Tier</b><br/>Pre-fill proposal & design from diff<br/>Ask 2–3 architectural questions<br/>Require review before coding"]
 
-    style Breaker fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
-    style Escalate fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
-    style LiteNode fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style Breaker fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+    style Escalate fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+    style LiteNode fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
 A circuit breaker only works if it feels like a guardrail, not bureaucratic punishment. In practice, tripping it should be almost frictionless:

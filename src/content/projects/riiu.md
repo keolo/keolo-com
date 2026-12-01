@@ -39,9 +39,9 @@ graph TB
     F[No Full-time Engineers]
     G[Zero Downtime]
   end
-  style E fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
-  style F fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
-  style G fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
+  style E fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style F fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style G fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
 ```
 
 ## Approach
@@ -82,14 +82,14 @@ graph LR
   T --> CIO[Customer.io]
   SH --> F[Front Support]
   SH --> WF[Webflow Landing]
-  style IG fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
-  style LS fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
-  style SH fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
-  style SS fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
-  style T fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
-  style CIO fill:#363a4f,stroke:#c6a0f6,stroke-width:2px,color:#cad3f5
-  style F fill:#363a4f,stroke:#939ab7,stroke-width:2px,color:#cad3f5
-  style WF fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
+  style IG fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+  style LS fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
+  style SH fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+  style SS fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+  style T fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style CIO fill:#414559,stroke:#ca9ee6,stroke-width:2px,color:#c6d0f5
+  style F fill:#414559,stroke:#949cbb,stroke-width:2px,color:#c6d0f5
+  style WF fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
 ```
 
 ## Want similar impact?

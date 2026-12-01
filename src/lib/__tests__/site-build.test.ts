@@ -175,7 +175,7 @@ describe('production dist output (when built)', () => {
     expect(indexHtml).toContain('bg-ctp-mantle');
     expect(indexHtml).not.toContain('bg-graphite-950');
     expect(indexHtml).not.toContain('#09090b');
-    expect(indexHtml).toContain('<meta name="theme-color" content="#24273a"');
+    expect(indexHtml).toContain('<meta name="theme-color" content="#303446"');
 
     // Verifying header is below hero
     const heroIndex = indexHtml.indexOf('min-h-[100dvh]');

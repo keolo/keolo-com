@@ -21,19 +21,19 @@ const fontB64 = loadFontBase64();
 const DEFAULT_TAGLINE_HTML =
   'Turn your <span class="hl-ideas">roadmap</span> into <span class="hl-products">reliable releases</span>.';
 
-// Spectral Catppuccin Macchiato order for smooth water-like color blending
+// Spectral Catppuccin Frappé order for smooth water-like color blending
 const SPECTRAL_PALETTE = [
-  [198, 160, 246], // Mauve (#c6a0f6)
-  [183, 189, 248], // Lavender (#b7bdf8)
-  [138, 173, 244], // Blue (#8aadf4)
-  [125, 196, 228], // Sapphire (#7dc4e4)
-  [145, 215, 227], // Sky (#91d7e3)
-  [139, 213, 202], // Teal (#8bd5ca)
-  [166, 218, 149], // Green (#a6da95)
-  [238, 212, 159], // Yellow (#eed49f)
-  [245, 169, 127], // Peach (#f5a97f)
-  [237, 135, 150], // Red (#ed8796)
-  [245, 189, 230], // Pink (#f5bde6)
+  [202, 158, 230], // Mauve (#ca9ee6)
+  [186, 187, 241], // Lavender (#babbf1)
+  [140, 170, 238], // Blue (#8caaee)
+  [133, 193, 220], // Sapphire (#85c1dc)
+  [153, 209, 219], // Sky (#99d1db)
+  [129, 200, 190], // Teal (#81c8be)
+  [166, 209, 137], // Green (#a6d189)
+  [229, 200, 144], // Yellow (#e5c890)
+  [239, 159, 118], // Peach (#ef9f76)
+  [231, 130, 132], // Red (#e78284)
+  [244, 184, 228], // Pink (#f4b8e4)
 ];
 
 const variants = [
@@ -108,7 +108,7 @@ function buildHtml(v) {
     width: 1584px;
     height: 396px;
     overflow: hidden;
-    background-color: #1e2030;
+    background-color: #292c3c;
     position: relative;
     font-family: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     -webkit-font-smoothing: antialiased;
@@ -122,7 +122,7 @@ function buildHtml(v) {
     width: 680px;
     height: 460px;
     border-radius: 9999px;
-    background: radial-gradient(ellipse at center, rgba(183, 189, 248, 0.13) 0%, rgba(125, 196, 228, 0.05) 45%, transparent 72%);
+    background: radial-gradient(ellipse at center, rgba(186, 187, 241, 0.13) 0%, rgba(133, 193, 220, 0.05) 45%, transparent 72%);
     pointer-events: none;
     z-index: 3;
     filter: blur(45px);
@@ -135,7 +135,7 @@ function buildHtml(v) {
     width: 700px;
     height: 400px;
     border-radius: 9999px;
-    background: radial-gradient(ellipse at center, rgba(139, 213, 202, 0.055) 0%, rgba(198, 160, 246, 0.025) 50%, transparent 75%);
+    background: radial-gradient(ellipse at center, rgba(129, 200, 190, 0.055) 0%, rgba(202, 158, 230, 0.025) 50%, transparent 75%);
     pointer-events: none;
     z-index: 3;
     filter: blur(55px);
@@ -162,33 +162,33 @@ function buildHtml(v) {
   }
 
   .tagline-card {
-    background: rgba(30, 32, 48, 0.78);
-    border: 1px solid rgba(110, 115, 141, 0.42);
+    background: rgba(41, 44, 60, 0.78);
+    border: 1px solid rgba(115, 121, 148, 0.42);
     border-radius: 20px;
     padding: 24px 40px;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 18px 44px -8px rgba(24, 25, 38, 0.85), 0 0 28px 0 rgba(198, 160, 246, 0.12);
+    box-shadow: 0 18px 44px -8px rgba(35, 38, 52, 0.85), 0 0 28px 0 rgba(202, 158, 230, 0.12);
   }
 
   .tagline-text {
     font-size: 30px;
     line-height: 1.35;
     letter-spacing: -0.015em;
-    color: #cad3f5;
+    color: #c6d0f5;
     white-space: nowrap;
   }
 
   .hl-ideas {
     font-weight: 700;
-    color: #eed49f;
-    text-shadow: 0 0 20px rgba(238, 212, 159, 0.4);
+    color: #e5c890;
+    text-shadow: 0 0 20px rgba(229, 200, 144, 0.4);
   }
 
   .hl-products {
     font-weight: 700;
-    color: #a6da95;
-    text-shadow: 0 0 20px rgba(166, 218, 149, 0.4);
+    color: #a6d189;
+    text-shadow: 0 0 20px rgba(166, 209, 137, 0.4);
   }
 </style>
 </head>
@@ -209,7 +209,7 @@ function buildHtml(v) {
     cellW: 9,
     cellH: 10,
     fontSize: 10,
-    bgColor: '#1e2030',
+    bgColor: '#292c3c',
   };
 
   const CHARS_LIGHT = ['░', '▖', '▗', '▘', '▝'];
@@ -219,8 +219,8 @@ function buildHtml(v) {
   const CONTOUR_CHARS = ['~', '≈', '≡', '·', '░', '▒'];
 
   const PALETTE = ${JSON.stringify(v.palette)};
-  const WHITE_HIGHLIGHT = [244, 219, 214];
-  const BG_TEXT_BASE = [54, 58, 79];
+  const WHITE_HIGHLIGHT = [242, 213, 207];
+  const BG_TEXT_BASE = [65, 69, 89];
   const SIM = ${JSON.stringify(v.simConfig)};
 
   const canvas = document.getElementById('ascii-canvas');

@@ -62,20 +62,20 @@ flowchart TD
     RISKS --> ROADMAP
     HYBRID --> ROADMAP
 
-    style AUDIT fill:#24273a,stroke:#8aadf4,stroke-width:1.5px,color:#8aadf4
-    style FINDINGS fill:#24273a,stroke:#eed49f,stroke-width:1.5px,color:#eed49f
-    style STRATEGY fill:#24273a,stroke:#c6a0f6,stroke-width:1.5px,color:#c6a0f6
+    style AUDIT fill:#303446,stroke:#8caaee,stroke-width:1.5px,color:#8caaee
+    style FINDINGS fill:#303446,stroke:#e5c890,stroke-width:1.5px,color:#e5c890
+    style STRATEGY fill:#303446,stroke:#ca9ee6,stroke-width:1.5px,color:#ca9ee6
 
-    style CODE fill:#34486b,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
-    style FLOW fill:#2d5254,stroke:#8bd5ca,stroke-width:2px,color:#cad3f5
-    style CAP fill:#2b4b63,stroke:#7dc4e4,stroke-width:2px,color:#cad3f5
+    style CODE fill:#444e6b,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+    style FLOW fill:#425560,stroke:#81c8be,stroke-width:2px,color:#c6d0f5
+    style CAP fill:#435367,stroke:#85c1dc,stroke-width:2px,color:#c6d0f5
 
-    style CORE fill:#335241,stroke:#a6da95,stroke-width:2px,color:#cad3f5
-    style RISKS fill:#5c3445,stroke:#ed8796,stroke-width:2px,color:#cad3f5
+    style CORE fill:#4a5755,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
+    style RISKS fill:#584554,stroke:#e78284,stroke-width:2px,color:#c6d0f5
 
-    style HYBRID fill:#5e3f35,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
-    style ROADMAP fill:#4b3b68,stroke:#c6a0f6,stroke-width:2px,color:#cad3f5
-    style ORG fill:#5c3e58,stroke:#f5bde6,stroke-width:2px,color:#cad3f5
+    style HYBRID fill:#5a4b51,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+    style ROADMAP fill:#524b69,stroke:#ca9ee6,stroke-width:2px,color:#c6d0f5
+    style ORG fill:#5b5169,stroke:#f4b8e4,stroke-width:2px,color:#c6d0f5
 ```
 
 ## Strategic Recommendations

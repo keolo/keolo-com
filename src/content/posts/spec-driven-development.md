@@ -26,9 +26,9 @@ flowchart LR
     BUILD --> LEARN["Learn<br/>Measure, capture knowledge"]
     LEARN -.->|Telemetry & learnings| PLAN
 
-    style PLAN fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
-    style BUILD fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
-    style LEARN fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style PLAN fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+    style BUILD fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+    style LEARN fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
 Each stage produces a clear contract for the next, separated by gates that catch misunderstandings before code gets written or merged into your codebase.
@@ -47,12 +47,12 @@ flowchart TD
     DoR --> Tasks["3. Vertical Task Decomposition<br/><code>tasks.md</code> (DAG)"]
     Tasks --> Ready(["🏁 Ready for Build"])
 
-    style Idea fill:#363a4f,stroke:#eed49f,stroke-width:2px,color:#cad3f5
-    style Intent fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
-    style Specs fill:#363a4f,stroke:#7dc4e4,stroke-width:2px,color:#cad3f5
-    style DoR fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
-    style Tasks fill:#363a4f,stroke:#c6a0f6,stroke-width:2px,color:#cad3f5
-    style Ready fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style Idea fill:#414559,stroke:#e5c890,stroke-width:2px,color:#c6d0f5
+    style Intent fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+    style Specs fill:#414559,stroke:#85c1dc,stroke-width:2px,color:#c6d0f5
+    style DoR fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+    style Tasks fill:#414559,stroke:#ca9ee6,stroke-width:2px,color:#c6d0f5
+    style Ready fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
 ### Clarify Intent & Scope (Proposal / PRD)
@@ -140,12 +140,12 @@ flowchart TD
     Maintain --> DoD{"Definition of Done (DoD)<br/>Gate Pass"}
     DoD --> PR["Merge PR to Main Trunk<br/>(Feature Flagged)"]
 
-    style Start fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
-    style Worktree fill:#363a4f,stroke:#7dc4e4,stroke-width:2px,color:#cad3f5
-    style TDD fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
-    style Maintain fill:#363a4f,stroke:#c6a0f6,stroke-width:2px,color:#cad3f5
-    style DoD fill:#363a4f,stroke:#eed49f,stroke-width:2px,color:#cad3f5
-    style PR fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style Start fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+    style Worktree fill:#414559,stroke:#85c1dc,stroke-width:2px,color:#c6d0f5
+    style TDD fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+    style Maintain fill:#414559,stroke:#ca9ee6,stroke-width:2px,color:#c6d0f5
+    style DoD fill:#414559,stroke:#e5c890,stroke-width:2px,color:#c6d0f5
+    style PR fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
 ### Isolated Worktrees & Topological Ordering
@@ -168,9 +168,9 @@ flowchart TD
     GREEN --> REFACTOR
     REFACTOR -.->|Next cycle| RED
 
-    style RED fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
-    style GREEN fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
-    style REFACTOR fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
+    style RED fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+    style GREEN fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
+    style REFACTOR fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
 ```
 
 When you tell an LLM "build feature X," it gives you code that compiles and looks right at a glance. But when you hand it a failing test based on a Given/When/Then scenario:
@@ -203,12 +203,12 @@ flowchart TD
     Knowledge --> Archive["Atomic Spec Archival<br/><code>specs/archive/</code>"]
     Archive -.->|Feed Insights| NextPlan(["Next Plan Cycle"])
 
-    style Deploy fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
-    style FlagRollout fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
-    style Telemetry fill:#363a4f,stroke:#91d7e3,stroke-width:2px,color:#cad3f5
-    style Knowledge fill:#363a4f,stroke:#c6a0f6,stroke-width:2px,color:#cad3f5
-    style Archive fill:#363a4f,stroke:#b7bdf8,stroke-width:2px,color:#cad3f5
-    style NextPlan fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style Deploy fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+    style FlagRollout fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+    style Telemetry fill:#414559,stroke:#99d1db,stroke-width:2px,color:#c6d0f5
+    style Knowledge fill:#414559,stroke:#ca9ee6,stroke-width:2px,color:#c6d0f5
+    style Archive fill:#414559,stroke:#babbf1,stroke-width:2px,color:#c6d0f5
+    style NextPlan fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
 ### Measure Against the Original Hypothesis

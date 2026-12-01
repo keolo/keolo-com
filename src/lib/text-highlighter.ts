@@ -9,32 +9,32 @@ export const DEFAULT_HIGHLIGHT_COLORS: HighlightColor[] = [
   {
     id: 'keolo-hl-yellow',
     label: 'Yellow',
-    background: '#eed49f',
-    swatch: '#eed49f',
+    background: '#e5c890',
+    swatch: '#e5c890',
   },
   {
     id: 'keolo-hl-green',
     label: 'Green',
-    background: '#a6da95',
-    swatch: '#a6da95',
+    background: '#a6d189',
+    swatch: '#a6d189',
   },
   {
     id: 'keolo-hl-sapphire',
     label: 'Sapphire',
-    background: '#7dc4e4',
-    swatch: '#7dc4e4',
+    background: '#85c1dc',
+    swatch: '#85c1dc',
   },
   {
     id: 'keolo-hl-pink',
     label: 'Pink',
-    background: '#f5bde6',
-    swatch: '#f5bde6',
+    background: '#f4b8e4',
+    swatch: '#f4b8e4',
   },
   {
     id: 'keolo-hl-mauve',
     label: 'Mauve',
-    background: '#c6a0f6',
-    swatch: '#c6a0f6',
+    background: '#ca9ee6',
+    swatch: '#ca9ee6',
   },
 ];
 
