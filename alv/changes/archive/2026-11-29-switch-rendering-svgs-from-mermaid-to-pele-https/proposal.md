@@ -1,7 +1,7 @@
 ---
 id: "proposal:2026-11-29-switch-rendering-svgs-from-mermaid-to-pele-https"
 title: "Switch Build-Time Diagram SVG Rendering from Mermaid v13 Alpha to Pele"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-11-29"
 owner: "keolo"
@@ -10,6 +10,7 @@ related:
   - "spec:2026-11-29-switch-rendering-svgs-from-mermaid-to-pele-https"
   - "design:2026-11-29-switch-rendering-svgs-from-mermaid-to-pele-https"
   - "tasks:2026-11-29-switch-rendering-svgs-from-mermaid-to-pele-https"
+archived_at: "2026-12-01"
 ---
 
 # Proposal: Switch Build-Time Diagram SVG Rendering from Mermaid v13 Alpha to Pele
