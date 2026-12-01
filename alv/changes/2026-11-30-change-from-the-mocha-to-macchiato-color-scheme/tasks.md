@@ -37,10 +37,13 @@ status: COMPLETED
 - **Description**:
   Replace all `*-mocha-*` Tailwind utility classes with `*-ctp-*` across `src/layouts/BaseLayout.astro`, `src/layouts/PostLayout.astro`, `src/layouts/ProjectLayout.astro`, `src/pages/index.astro`, `src/pages/about.astro`, `src/pages/posts/index.astro`, `src/pages/projects/index.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/SeriesNav.astro`, `src/components/Carousel.astro`, `src/components/TestimonialCarousel.astro`, `src/components/DecipherText.astro`, and `src/components/TextHighlighter.astro`. Update `src/components/HeroAsciiBackground.astro` to use Macchiato `Mantle` (`#1e2030`) for `CONFIG.bgColor`, Macchiato `Surface 0` (`[54, 58, 79]`) for `BG_TEXT_BASE`, Macchiato `Rosewater` (`[244, 219, 214]`) for `WHITE_HIGHLIGHT`, and the 11 Catppuccin Macchiato RGB accent tuples for `PALETTE`. Update `DEFAULT_HIGHLIGHT_COLORS` in `src/lib/text-highlighter.ts` to Macchiato pastel hex values (`#eed49f`, `#a6da95`, `#7dc4e4`, `#f5bde6`, `#c6a0f6`).
 ### Acceptance Criteria
-  - [ ] Zero `mocha` class names, CSS variables, or Mocha hex/RGB literals remain in `src/layouts/`, `src/pages/`, `src/components/`, or `src/lib/text-highlighter.ts`.
-  - [ ] `HeroAsciiBackground.astro` renders all 6 animation modes and `prefers-reduced-motion: reduce` using Macchiato Mantle, Surface 0, Rosewater, and pastel accent RGB values.
-  - [ ] `src/lib/text-highlighter.ts` defines all 5 `DEFAULT_HIGHLIGHT_COLORS` swatches with exact Catppuccin Macchiato hex codes.
+  - [x] Zero `mocha` class names, CSS variables, or Mocha hex/RGB literals remain in `src/layouts/`, `src/pages/`, `src/components/`, or `src/lib/text-highlighter.ts`.
+  - [x] `HeroAsciiBackground.astro` renders all 6 animation modes and `prefers-reduced-motion: reduce` using Macchiato Mantle, Surface 0, Rosewater, and pastel accent RGB values.
+  - [x] `src/lib/text-highlighter.ts` defines all 5 `DEFAULT_HIGHLIGHT_COLORS` swatches with exact Catppuccin Macchiato hex codes.
 
+```yaml
+status: COMPLETED
+```
 ## Task T3: Update Inline Pele Diagram Styles in Content & Banner Generation Script to Macchiato
 - status: PENDING
 - blocked_by: [T1]
