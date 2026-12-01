@@ -255,28 +255,44 @@ describe('production dist output (when built)', () => {
     expect(indexHtml).not.toMatch(/<footer[^>]*border-t/);
   });
 
-  it.skipIf(!hasDist)('renders BrandLogo in hero h1 and hides nav logo until scroll', () => {
-    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  it.skipIf(!hasDist)(
+    'renders BrandLogo in hero h1, fades nav logo only on homepage, and loads Outfit for headings',
+    () => {
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
-    const h1Match = indexHtml.match(
-      /<h1[^>]*class="[^"]*hero-title-enter[^"]*"[^>]*>[\s\S]*?<\/h1>/
-    );
-    expect(h1Match).not.toBeNull();
-    expect(h1Match?.[0]).toContain('viewBox="0 0 88 32"');
-    expect(h1Match?.[0]).toContain('sr-only');
-    expect(h1Match?.[0]).toContain('Keolo');
+      const h1Match = indexHtml.match(
+        /<h1[^>]*class="[^"]*hero-title-enter[^"]*"[^>]*>[\s\S]*?<\/h1>/
+      );
+      expect(h1Match).not.toBeNull();
+      expect(h1Match?.[0]).toContain('viewBox="0 0 88 32"');
+      expect(h1Match?.[0]).toContain('sr-only');
+      expect(h1Match?.[0]).toContain('Keolo');
 
-    const sentinelIndex = indexHtml.indexOf('id="header-scroll-sentinel"');
-    const headerIndex = indexHtml.indexOf('<header');
-    expect(sentinelIndex).toBeGreaterThan(-1);
-    expect(sentinelIndex).toBeLessThan(headerIndex);
+      const sentinelIndex = indexHtml.indexOf('id="header-scroll-sentinel"');
+      const headerIndex = indexHtml.indexOf('<header');
+      expect(sentinelIndex).toBeGreaterThan(-1);
+      expect(sentinelIndex).toBeLessThan(headerIndex);
 
-    const navLogoMatch = indexHtml.match(/<a[^>]*id="header-brand-logo"[^>]*>/);
-    expect(navLogoMatch).not.toBeNull();
-    expect(navLogoMatch?.[0]).toContain('data-visible="false"');
-    expect(navLogoMatch?.[0]).toContain('opacity-0');
-    expect(navLogoMatch?.[0]).toContain('data-[visible=true]:opacity-100');
-  });
+      const navLogoMatch = indexHtml.match(/<a[^>]*id="header-brand-logo"[^>]*>/);
+      expect(navLogoMatch).not.toBeNull();
+      expect(navLogoMatch?.[0]).toContain('data-visible="false"');
+      expect(navLogoMatch?.[0]).toContain('opacity-0');
+      expect(navLogoMatch?.[0]).toContain('data-[visible=true]:opacity-100');
+
+      // Subpages keep the nav logo visible without scroll fade
+      for (const subpage of ['about/index.html', 'projects/index.html', 'posts/index.html']) {
+        const html = fs.readFileSync(path.join(distDir, subpage), 'utf8');
+        expect(html).not.toContain('id="header-scroll-sentinel"');
+        const subpageLogoMatch = html.match(/<a[^>]*id="header-brand-logo"[^>]*>/);
+        expect(subpageLogoMatch).not.toBeNull();
+        expect(subpageLogoMatch?.[0]).not.toContain('data-visible="false"');
+        expect(subpageLogoMatch?.[0]).not.toContain('opacity-0');
+      }
+
+      // Outfit Google Font loaded for headings
+      expect(indexHtml).toContain('family=Outfit');
+    }
+  );
 
   it.skipIf(!hasDist)('verifies homepage sections order with track record at the bottom', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');

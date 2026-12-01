@@ -2,7 +2,7 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-display: 'Outfit', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans:
     'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     sans-serif;
@@ -81,9 +81,6 @@
   h6,
   .font-display {
     font-family: var(--font-display);
-    font-variation-settings:
-      'SOFT' 40,
-      'WONK' 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
