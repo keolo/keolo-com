@@ -122,7 +122,7 @@ function buildHtml(v) {
     width: 680px;
     height: 460px;
     border-radius: 9999px;
-    background: radial-gradient(ellipse at center, rgba(180, 190, 254, 0.13) 0%, rgba(116, 199, 236, 0.05) 45%, transparent 72%);
+    background: radial-gradient(ellipse at center, rgba(183, 189, 248, 0.13) 0%, rgba(125, 196, 228, 0.05) 45%, transparent 72%);
     pointer-events: none;
     z-index: 3;
     filter: blur(45px);
@@ -135,7 +135,7 @@ function buildHtml(v) {
     width: 700px;
     height: 400px;
     border-radius: 9999px;
-    background: radial-gradient(ellipse at center, rgba(148, 226, 213, 0.055) 0%, rgba(203, 166, 247, 0.025) 50%, transparent 75%);
+    background: radial-gradient(ellipse at center, rgba(139, 213, 202, 0.055) 0%, rgba(198, 160, 246, 0.025) 50%, transparent 75%);
     pointer-events: none;
     z-index: 3;
     filter: blur(55px);
@@ -162,13 +162,13 @@ function buildHtml(v) {
   }
 
   .tagline-card {
-    background: rgba(24, 24, 37, 0.78);
-    border: 1px solid rgba(108, 112, 134, 0.42);
+    background: rgba(30, 32, 48, 0.78);
+    border: 1px solid rgba(110, 115, 141, 0.42);
     border-radius: 20px;
     padding: 24px 40px;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 18px 44px -8px rgba(17, 17, 27, 0.85), 0 0 28px 0 rgba(203, 166, 247, 0.12);
+    box-shadow: 0 18px 44px -8px rgba(24, 25, 38, 0.85), 0 0 28px 0 rgba(198, 160, 246, 0.12);
   }
 
   .tagline-text {
@@ -182,13 +182,13 @@ function buildHtml(v) {
   .hl-ideas {
     font-weight: 700;
     color: #eed49f;
-    text-shadow: 0 0 20px rgba(249, 226, 175, 0.4);
+    text-shadow: 0 0 20px rgba(238, 212, 159, 0.4);
   }
 
   .hl-products {
     font-weight: 700;
     color: #a6da95;
-    text-shadow: 0 0 20px rgba(166, 227, 161, 0.4);
+    text-shadow: 0 0 20px rgba(166, 218, 149, 0.4);
   }
 </style>
 </head>
@@ -209,7 +209,7 @@ function buildHtml(v) {
     cellW: 9,
     cellH: 10,
     fontSize: 10,
-    bgColor: '#181825',
+    bgColor: '#1e2030',
   };
 
   const CHARS_LIGHT = ['░', '▖', '▗', '▘', '▝'];

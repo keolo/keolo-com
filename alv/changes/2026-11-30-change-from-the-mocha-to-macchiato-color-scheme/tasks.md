@@ -52,10 +52,13 @@ status: COMPLETED
 - **Description**:
   Replace all hardcoded Catppuccin Mocha hex literals in Mermaid `style` directives with their Catppuccin Macchiato equivalents across the 8 content files (`src/content/pages/about.mdx`, `src/content/posts/ai-harness-vs-guardrails.md`, `src/content/posts/planned-vs-unplanned-work-in-agentic-development.md`, `src/content/posts/spec-driven-development.md`, `src/content/projects/evolve.md`, `src/content/projects/global-peace-yes.md`, `src/content/projects/joyo.md`, `src/content/projects/riiu.md`). Update `scripts/generate-banners.mjs` to use the Catppuccin Macchiato spectral RGB palette, `Mantle` (`#1e2030`) background, `Text` (`#cad3f5`), `Yellow` (`#eed49f`), and `Green` (`#a6da95`). Leave existing cover images under `public/images/covers/` untouched.
 ### Acceptance Criteria
-  - [ ] All 8 content files use Catppuccin Macchiato hex values in every Mermaid `style` directive with zero Mocha hex literals remaining in `src/content/`.
-  - [ ] `scripts/generate-banners.mjs` uses Catppuccin Macchiato RGB/hex values and updated comments.
-  - [ ] Existing cover images in `public/images/covers/` remain unmodified.
+  - [x] All 8 content files use Catppuccin Macchiato hex values in every Mermaid `style` directive with zero Mocha hex literals remaining in `src/content/`.
+  - [x] `scripts/generate-banners.mjs` uses Catppuccin Macchiato RGB/hex values and updated comments.
+  - [x] Existing cover images in `public/images/covers/` remain unmodified.
 
+```yaml
+status: COMPLETED
+```
 ## Task T4: Update Automated Tests & Verify Full Build and Mocha Removal
 - status: PENDING
 - blocked_by: [T1, T2, T3]
