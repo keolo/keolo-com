@@ -387,7 +387,12 @@ describe('production dist output (when built)', () => {
     expect(indexHtml).toContain('Turn your ');
     expect(indexHtml).toContain('reliable releases');
     expect(indexHtml).toContain('When Teams Bring Me In');
-    expect(indexHtml).toContain('/about/#engagement-models');
+    expect(indexHtml).toContain('href="#engagement-models"');
+    expect(indexHtml).toContain('id="engagement-models"');
+    expect(indexHtml).toMatch(/Platform (&|&amp;) Delivery Diagnostic/);
+    expect(indexHtml).toContain('Fractional CTO Retainer');
+    expect(indexHtml).toContain('Interim CTO');
+    expect(indexHtml).toContain('Executive Technical Advisor');
     expect(indexHtml).toContain('Talk Through Your Priorities');
     for (const proof of ['SMBX', 'Cylinder Health', 'mixpanel_client', 'I.AM+', 'JOYO']) {
       expect(indexHtml, `Missing attributed proof "${proof}" on homepage`).toContain(proof);
