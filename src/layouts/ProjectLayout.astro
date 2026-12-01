@@ -27,14 +27,14 @@ const normalizedCover = coverImage
   tags={tags}
 >
   <article class="mx-auto max-w-4xl">
-    <header class="mb-10 border-b border-mocha-surface0 pb-8">
-      <div class="mb-4 flex items-center gap-2 text-sm text-mocha-overlay1">
-        <a href="/projects/" class="transition-colors hover:text-mocha-text">Projects</a>
+    <header class="mb-10 border-b border-ctp-surface0 pb-8">
+      <div class="mb-4 flex items-center gap-2 text-sm text-ctp-overlay1">
+        <a href="/projects/" class="transition-colors hover:text-ctp-text">Projects</a>
         <span>/</span>
-        <span class="text-mocha-subtext1">{title}</span>
+        <span class="text-ctp-subtext1">{title}</span>
       </div>
-      <h1 class="text-3xl font-bold tracking-tight text-mocha-text sm:text-5xl">{title}</h1>
-      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-mocha-subtext0">{description}</p>
+      <h1 class="text-3xl font-bold tracking-tight text-ctp-text sm:text-5xl">{title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ctp-subtext0">{description}</p>
 
       {
         normalizedCover && (
@@ -50,26 +50,24 @@ const normalizedCover = coverImage
     {gallery.length > 0 && <Carousel items={gallery} id={`carousel-${title.toLowerCase()}`} />}
 
     <div
-      class="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-mocha-text prose-a:underline-offset-4"
+      class="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-ctp-text prose-a:underline-offset-4"
       data-highlight-root
     >
       <slot />
     </div>
 
-    <section
-      class="mt-16 rounded-2xl border border-mocha-surface1 bg-mocha-surface0 p-8 text-center"
-    >
-      <h2 class="text-2xl font-semibold tracking-tight text-mocha-text">
+    <section class="mt-16 rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-8 text-center">
+      <h2 class="text-2xl font-semibold tracking-tight text-ctp-text">
         Building something ambitious?
       </h2>
-      <p class="mx-auto mt-3 max-w-xl text-mocha-subtext0">
+      <p class="mx-auto mt-3 max-w-xl text-ctp-subtext0">
         I partner with founders to take high-stakes products from 0 → 1 and beyond.
       </p>
       <a
         href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Egyi1WiHd5jvKcIoI3B6T9NnGpeIssIZd7vGybBS6Sl_JyUBMjMk7Lp3YL2GCfb_GjyVjbDMI?gv=true"
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-mocha-lavender px-5 py-3 text-sm font-medium text-mocha-crust transition hover:bg-mocha-mauve"
+        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-ctp-lavender px-5 py-3 text-sm font-medium text-ctp-crust transition hover:bg-ctp-mauve"
       >
         Book a Call
         <span aria-hidden="true">→</span>

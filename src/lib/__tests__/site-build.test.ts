@@ -172,10 +172,10 @@ describe('production dist output (when built)', () => {
 
     // Verifying hero tokens
     expect(indexHtml).toContain('min-h-[100dvh]');
-    expect(indexHtml).toContain('bg-mocha-mantle');
+    expect(indexHtml).toContain('bg-ctp-mantle');
     expect(indexHtml).not.toContain('bg-graphite-950');
     expect(indexHtml).not.toContain('#09090b');
-    expect(indexHtml).toContain('<meta name="theme-color" content="#1e1e2e"');
+    expect(indexHtml).toContain('<meta name="theme-color" content="#24273a"');
 
     // Verifying header is below hero
     const heroIndex = indexHtml.indexOf('min-h-[100dvh]');
@@ -266,20 +266,20 @@ describe('production dist output (when built)', () => {
     expect(postsIndex).toBeGreaterThan(projectsIndex);
     expect(trackRecordHeadingIndex).toBeGreaterThan(postsIndex);
     expect(trackRecordIndex).toBeGreaterThan(trackRecordHeadingIndex);
-    expect(indexHtml).toContain('text-mocha-blue');
-    expect(indexHtml).toContain('text-mocha-teal');
-    expect(indexHtml).toContain('text-mocha-mauve');
-    expect(indexHtml).toContain('text-mocha-peach');
+    expect(indexHtml).toContain('text-ctp-blue');
+    expect(indexHtml).toContain('text-ctp-teal');
+    expect(indexHtml).toContain('text-ctp-mauve');
+    expect(indexHtml).toContain('text-ctp-peach');
   });
 
   it.skipIf(!hasDist)('verifies horizontal rule lines are darkened to surface0', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-    expect(indexHtml).toContain('border-mocha-surface0');
+    expect(indexHtml).toContain('border-ctp-surface0');
 
     const cssFiles = walkFiles(path.join(distDir, '_astro'), '.css');
     const combinedCss = [...cssFiles.map((f) => fs.readFileSync(f, 'utf8')), indexHtml].join('\n');
-    expect(combinedCss).toContain('--tw-prose-invert-hr:var(--color-mocha-surface0)');
-    expect(combinedCss).toContain('hr{border-color:var(--color-mocha-surface0)}');
+    expect(combinedCss).toContain('--tw-prose-invert-hr:var(--color-ctp-surface0)');
+    expect(combinedCss).toContain('hr{border-color:var(--color-ctp-surface0)}');
   });
 
   it.skipIf(!hasDist)('verifies backticks are removed from inline code in CSS', () => {
@@ -332,9 +332,7 @@ describe('production dist output (when built)', () => {
 
   it.skipIf(!hasDist)('verifies RSS and llms.txt links in footer have dimmed styling', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-    expect(indexHtml).toMatch(/<a[^>]*href="\/rss\.xml"[^>]*class="[^"]*text-mocha-overlay1[^"]*"/);
-    expect(indexHtml).toMatch(
-      /<a[^>]*href="\/llms\.txt"[^>]*class="[^"]*text-mocha-overlay1[^"]*"/
-    );
+    expect(indexHtml).toMatch(/<a[^>]*href="\/rss\.xml"[^>]*class="[^"]*text-ctp-overlay1[^"]*"/);
+    expect(indexHtml).toMatch(/<a[^>]*href="\/llms\.txt"[^>]*class="[^"]*text-ctp-overlay1[^"]*"/);
   });
 });

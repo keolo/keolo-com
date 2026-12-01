@@ -20,12 +20,15 @@ related:
 - **Description**:
   Refactor `src/styles/global.css` to replace all 26 `--color-mocha-*` `@theme` custom properties with flavor-agnostic `--color-ctp-*` tokens set to official Catppuccin Macchiato hex values (`--color-ctp-crust: #181926`, `--color-ctp-mantle: #1e2030`, `--color-ctp-base: #24273a`, `--color-ctp-surface0: #363a4f`, `--color-ctp-text: #cad3f5`, and all 14 Macchiato accents). Update `--tw-prose-invert-*`, `html`, `hr`, `::selection`, `::highlight(keolo-hl-*)`, and `.mermaid-diagram` Pele CSS variables (`--pele-*` and timeline overrides) to reference `--color-ctp-*`. Update `astro.config.mjs` to set `markdown.shikiConfig.theme = 'catppuccin-macchiato'`, update `src/components/SEOHead.astro` to emit `<meta name="theme-color" content="#24273a" />`, and update `public/k-mark.svg` fill from `#cdd6f4` to `#cad3f5`.
 ### Acceptance Criteria
-  - [ ] `src/styles/global.css` defines all 26 official Catppuccin Macchiato colors under `--color-ctp-*` with zero `--color-mocha-*` references remaining.
-  - [ ] `.mermaid-diagram` and `::highlight(keolo-hl-*)` rules in `src/styles/global.css` reference `--color-ctp-*` tokens.
-  - [ ] `astro.config.mjs` configures Shiki with `theme: 'catppuccin-macchiato'`.
-  - [ ] `src/components/SEOHead.astro` emits `<meta name="theme-color" content="#24273a" />`.
-  - [ ] `public/k-mark.svg` uses `fill="#cad3f5"`.
+  - [x] `src/styles/global.css` defines all 26 official Catppuccin Macchiato colors under `--color-ctp-*` with zero `--color-mocha-*` references remaining.
+  - [x] `.mermaid-diagram` and `::highlight(keolo-hl-*)` rules in `src/styles/global.css` reference `--color-ctp-*` tokens.
+  - [x] `astro.config.mjs` configures Shiki with `theme: 'catppuccin-macchiato'`.
+  - [x] `src/components/SEOHead.astro` emits `<meta name="theme-color" content="#24273a" />`.
+  - [x] `public/k-mark.svg` uses `fill="#cad3f5"`.
 
+```yaml
+status: COMPLETED
+```
 ## Task T2: Migrate Layouts, Pages, UI Components, Hero ASCII Canvas & Text Highlighter to `--color-ctp-*` & Macchiato
 - status: PENDING
 - blocked_by: [T1]

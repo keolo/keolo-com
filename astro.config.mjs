@@ -16,7 +16,7 @@ export default defineConfig({
       remarkPlugins: [remarkPeleDiagrams],
     }),
     shikiConfig: {
-      theme: 'catppuccin-mocha',
+      theme: 'catppuccin-macchiato',
       wrap: true,
     },
   },

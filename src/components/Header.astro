@@ -17,11 +17,11 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 bg-mocha-base/85 backdrop-blur-md">
+<header class="sticky top-0 z-40 bg-ctp-base/85 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <a
       href="/"
-      class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-mocha-text transition-opacity hover:opacity-80"
+      class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ctp-text transition-opacity hover:opacity-80"
     >
       <img src="/k-mark.svg" alt="Keolo mark" class="h-6 w-6" width="24" height="24" />
       <span class="font-display">Keolo</span>
@@ -35,8 +35,8 @@ function isActive(href: string): boolean {
             class:list={[
               'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
               isActive(link.href)
-                ? 'bg-mocha-surface1 text-mocha-text'
-                : 'text-mocha-subtext0 hover:bg-mocha-surface1/60 hover:text-mocha-text',
+                ? 'bg-ctp-surface1 text-ctp-text'
+                : 'text-ctp-subtext0 hover:bg-ctp-surface1/60 hover:text-ctp-text',
             ]}
           >
             {link.label}
@@ -47,7 +47,7 @@ function isActive(href: string): boolean {
         href={bookingUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-mocha-mantle px-4 py-2 text-sm font-medium text-mocha-text shadow-xs transition-all hover:bg-mocha-surface2"
+        class="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-ctp-mantle px-4 py-2 text-sm font-medium text-ctp-text shadow-xs transition-all hover:bg-ctp-surface2"
       >
         Book a Call
         <span aria-hidden="true">→</span>
@@ -60,7 +60,7 @@ function isActive(href: string): boolean {
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Toggle navigation menu"
-      class="inline-flex items-center justify-center rounded-lg border border-mocha-surface1 p-2 text-mocha-subtext1 transition-colors hover:bg-mocha-mantle md:hidden"
+      class="inline-flex items-center justify-center rounded-lg border border-ctp-surface1 p-2 text-ctp-subtext1 transition-colors hover:bg-ctp-mantle md:hidden"
     >
       <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -70,7 +70,7 @@ function isActive(href: string): boolean {
 
   <div
     id="mobile-menu"
-    class="hidden border-t border-mocha-surface1 bg-mocha-surface0 px-4 py-4 md:hidden"
+    class="hidden border-t border-ctp-surface1 bg-ctp-surface0 px-4 py-4 md:hidden"
   >
     <div class="flex flex-col gap-1">
       {
@@ -80,8 +80,8 @@ function isActive(href: string): boolean {
             class:list={[
               'rounded-lg px-3 py-2 text-sm font-medium',
               isActive(link.href)
-                ? 'bg-mocha-surface1 text-mocha-text'
-                : 'text-mocha-subtext1 hover:bg-mocha-mantle',
+                ? 'bg-ctp-surface1 text-ctp-text'
+                : 'text-ctp-subtext1 hover:bg-ctp-mantle',
             ]}
           >
             {link.label}
@@ -92,7 +92,7 @@ function isActive(href: string): boolean {
         href={bookingUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-mocha-mantle px-4 py-2.5 text-sm font-medium text-mocha-text"
+        class="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-ctp-mantle px-4 py-2.5 text-sm font-medium text-ctp-text"
       >
         Book a Call
         <span aria-hidden="true">→</span>

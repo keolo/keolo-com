@@ -14,20 +14,20 @@ const ehrChapters = ehrPosts.filter((p) => p.slug !== 'how-to-build-an-ehr');
   description="Articles on agentic AI engineering, spec-driven development, system architecture, and building compliant HealthTech products."
 >
   <section class="mx-auto max-w-3xl">
-    <header class="mb-10 border-b border-mocha-surface0 pb-8">
-      <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">Writing</p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-mocha-text sm:text-4xl">Posts</h1>
-      <p class="mt-3 text-base text-mocha-subtext0">
+    <header class="mb-10 border-b border-ctp-surface0 pb-8">
+      <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">Writing</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-ctp-text sm:text-4xl">Posts</h1>
+      <p class="mt-3 text-base text-ctp-subtext0">
         Essays on engineering leadership, AI systems, architecture, and shipping regulated products.
       </p>
     </header>
 
-    <div class="divide-y divide-mocha-surface1 rounded-2xl bg-mocha-surface0">
+    <div class="divide-y divide-ctp-surface1 rounded-2xl bg-ctp-surface0">
       {
         standalonePosts.map((post) => (
-          <a href={`/posts/${post.slug}/`} class="group block p-6 transition hover:bg-mocha-base">
+          <a href={`/posts/${post.slug}/`} class="group block p-6 transition hover:bg-ctp-base">
             <div class="flex items-center gap-2">
-              <h2 class="text-lg font-semibold text-mocha-text group-hover:underline">
+              <h2 class="text-lg font-semibold text-ctp-text group-hover:underline">
                 {post.data.title}
               </h2>
               {post.data.draft && (
@@ -37,14 +37,12 @@ const ehrChapters = ehrPosts.filter((p) => p.slug !== 'how-to-build-an-ehr');
               )}
             </div>
             {post.data.description && (
-              <p class="mt-2 text-sm leading-relaxed text-mocha-subtext0">
-                {post.data.description}
-              </p>
+              <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{post.data.description}</p>
             )}
             {post.data.tags.length > 0 && (
               <div class="mt-3 flex flex-wrap gap-1.5">
                 {post.data.tags.map((tag) => (
-                  <span class="rounded-full bg-mocha-mantle px-2.5 py-0.5 text-xs text-mocha-subtext0">
+                  <span class="rounded-full bg-ctp-mantle px-2.5 py-0.5 text-xs text-ctp-subtext0">
                     {tag}
                   </span>
                 ))}
@@ -57,16 +55,16 @@ const ehrChapters = ehrPosts.filter((p) => p.slug !== 'how-to-build-an-ehr');
 
     {
       ehrIndex && (
-        <section class="mt-14 rounded-2xl border border-mocha-surface1 bg-mocha-surface0 p-6 sm:p-8">
-          <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">
+        <section class="mt-14 rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 sm:p-8">
+          <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">
             Multi-Part Tutorial Series
           </p>
           <a href={`/posts/${ehrIndex.slug}/`} class="group mt-2 block">
-            <h2 class="text-2xl font-bold tracking-tight text-mocha-text group-hover:underline">
+            <h2 class="text-2xl font-bold tracking-tight text-ctp-text group-hover:underline">
               {ehrIndex.data.title}
             </h2>
           </a>
-          <p class="mt-2 text-sm text-mocha-subtext0">
+          <p class="mt-2 text-sm text-ctp-subtext0">
             End-to-end architectural and implementation guide for building a compliant Electronic
             Health Record (EHR) platform.
           </p>
@@ -76,10 +74,10 @@ const ehrChapters = ehrPosts.filter((p) => p.slug !== 'how-to-build-an-ehr');
               <li>
                 <a
                   href={`/posts/${chapter.slug}/`}
-                  class="flex items-center justify-between rounded-lg border border-mocha-surface0 px-4 py-2.5 text-sm transition hover:border-mocha-surface2 hover:bg-mocha-base"
+                  class="flex items-center justify-between rounded-lg border border-ctp-surface0 px-4 py-2.5 text-sm transition hover:border-ctp-surface2 hover:bg-ctp-base"
                 >
-                  <span class="flex items-center gap-3 font-medium text-mocha-text">
-                    <span class="font-mono text-xs text-mocha-overlay0">
+                  <span class="flex items-center gap-3 font-medium text-ctp-text">
+                    <span class="font-mono text-xs text-ctp-overlay0">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     {chapter.data.title}
@@ -89,7 +87,7 @@ const ehrChapters = ehrPosts.filter((p) => p.slug !== 'how-to-build-an-ehr');
                       </span>
                     )}
                   </span>
-                  <span class="text-mocha-overlay0">→</span>
+                  <span class="text-ctp-overlay0">→</span>
                 </a>
               </li>
             ))}

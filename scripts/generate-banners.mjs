@@ -21,19 +21,19 @@ const fontB64 = loadFontBase64();
 const DEFAULT_TAGLINE_HTML =
   'Turn your <span class="hl-ideas">roadmap</span> into <span class="hl-products">reliable releases</span>.';
 
-// Spectral Catppuccin Mocha order for smooth water-like color blending
+// Spectral Catppuccin Macchiato order for smooth water-like color blending
 const SPECTRAL_PALETTE = [
-  [203, 166, 247], // Mauve (#cba6f7)
-  [180, 190, 254], // Lavender (#b4befe)
-  [137, 180, 250], // Blue (#89b4fa)
-  [116, 199, 236], // Sapphire (#74c7ec)
-  [137, 220, 235], // Sky (#89dceb)
-  [148, 226, 213], // Teal (#94e2d5)
-  [166, 227, 161], // Green (#a6e3a1)
-  [249, 226, 175], // Yellow (#f9e2af)
-  [250, 179, 135], // Peach (#fab387)
-  [243, 139, 168], // Red (#f38ba8)
-  [245, 194, 231], // Pink (#f5c2e7)
+  [198, 160, 246], // Mauve (#c6a0f6)
+  [183, 189, 248], // Lavender (#b7bdf8)
+  [138, 173, 244], // Blue (#8aadf4)
+  [125, 196, 228], // Sapphire (#7dc4e4)
+  [145, 215, 227], // Sky (#91d7e3)
+  [139, 213, 202], // Teal (#8bd5ca)
+  [166, 218, 149], // Green (#a6da95)
+  [238, 212, 159], // Yellow (#eed49f)
+  [245, 169, 127], // Peach (#f5a97f)
+  [237, 135, 150], // Red (#ed8796)
+  [245, 189, 230], // Pink (#f5bde6)
 ];
 
 const variants = [
@@ -48,7 +48,7 @@ const variants = [
       totalFrames: 420,
       mode: 'lower-left-water',
       baseDecay: 0.58,
-      colorBlend: 0.50,
+      colorBlend: 0.5,
       minEnergyFloor: 0.22,
       dropCount: 44,
     },
@@ -64,7 +64,7 @@ const variants = [
       mode: 'pond-raindrops',
       baseDecay: 0.64,
       colorBlend: 0.55,
-      minEnergyFloor: 0.20,
+      minEnergyFloor: 0.2,
       dropCount: 54,
     },
   },
@@ -108,7 +108,7 @@ function buildHtml(v) {
     width: 1584px;
     height: 396px;
     overflow: hidden;
-    background-color: #181825;
+    background-color: #1e2030;
     position: relative;
     font-family: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     -webkit-font-smoothing: antialiased;
@@ -175,19 +175,19 @@ function buildHtml(v) {
     font-size: 30px;
     line-height: 1.35;
     letter-spacing: -0.015em;
-    color: #cdd6f4;
+    color: #cad3f5;
     white-space: nowrap;
   }
 
   .hl-ideas {
     font-weight: 700;
-    color: #f9e2af;
+    color: #eed49f;
     text-shadow: 0 0 20px rgba(249, 226, 175, 0.4);
   }
 
   .hl-products {
     font-weight: 700;
-    color: #a6e3a1;
+    color: #a6da95;
     text-shadow: 0 0 20px rgba(166, 227, 161, 0.4);
   }
 </style>
@@ -219,8 +219,8 @@ function buildHtml(v) {
   const CONTOUR_CHARS = ['~', '≈', '≡', '·', '░', '▒'];
 
   const PALETTE = ${JSON.stringify(v.palette)};
-  const WHITE_HIGHLIGHT = [245, 224, 220];
-  const BG_TEXT_BASE = [49, 50, 68];
+  const WHITE_HIGHLIGHT = [244, 219, 214];
+  const BG_TEXT_BASE = [54, 58, 79];
   const SIM = ${JSON.stringify(v.simConfig)};
 
   const canvas = document.getElementById('ascii-canvas');

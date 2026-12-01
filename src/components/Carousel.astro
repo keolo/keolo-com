@@ -16,7 +16,7 @@ const totalPadded = String(items.length).padStart(2, '0');
 {
   items.length > 0 && (
     <div
-      class="mocha-carousel group/carousel my-10 overflow-hidden rounded-2xl bg-mocha-mantle/85 shadow-2xl shadow-mocha-crust/70 focus:outline-none"
+      class="ctp-carousel group/carousel my-10 overflow-hidden rounded-2xl bg-ctp-mantle/85 shadow-2xl shadow-ctp-crust/70 focus:outline-none"
       data-carousel={id}
       tabindex="0"
       role="region"
@@ -25,13 +25,13 @@ const totalPadded = String(items.length).padStart(2, '0');
     >
       {/* Interactive Stage */}
       <div
-        class="carousel-stage relative overflow-hidden bg-mocha-crust select-none touch-pan-y"
+        class="carousel-stage relative overflow-hidden bg-ctp-crust select-none touch-pan-y"
         data-carousel-stage
       >
         {/* Subtle Motion-style dot grid + ambient radial spotlight */}
         <div class="carousel-dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
-          class="pointer-events-none absolute inset-0 bg-radial from-mocha-lavender/[0.08] via-mocha-mauve/[0.025] to-transparent"
+          class="pointer-events-none absolute inset-0 bg-radial from-ctp-lavender/[0.08] via-ctp-mauve/[0.025] to-transparent"
           aria-hidden="true"
         />
 
@@ -40,7 +40,7 @@ const totalPadded = String(items.length).padStart(2, '0');
           {items.length > 1 && (
             <span
               data-carousel-counter
-              class="rounded-full bg-mocha-surface0/85 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-mocha-subtext1 backdrop-blur-md"
+              class="rounded-full bg-ctp-surface0/85 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-ctp-subtext1 backdrop-blur-md"
             >
               01 / {totalPadded}
             </span>
@@ -50,7 +50,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             data-carousel-expand
             aria-label="Inspect image fullscreen"
             title="Inspect fullscreen"
-            class="pointer-events-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-subtext1 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 hover:text-mocha-text active:scale-95"
+            class="pointer-events-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/85 text-ctp-subtext1 backdrop-blur-md transition duration-200 hover:bg-ctp-surface1 hover:text-ctp-text active:scale-95"
           >
             <svg
               class="h-3.5 w-3.5"
@@ -82,7 +82,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               data-slide-alt={item.alt}
               aria-hidden={idx === 0 ? 'false' : 'true'}
             >
-              <div class="carousel-card relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-xl bg-mocha-mantle/90 p-1.5 shadow-2xl shadow-mocha-crust/80">
+              <div class="carousel-card relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-xl bg-ctp-mantle/90 p-1.5 shadow-2xl shadow-ctp-crust/80">
                 <img
                   src={item.src}
                   alt={item.alt}
@@ -102,7 +102,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               type="button"
               data-carousel-prev
               aria-label="Previous slide"
-              class="group/btn absolute top-1/2 left-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-text shadow-lg shadow-mocha-crust/60 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 active:scale-90 sm:left-4 sm:h-11 sm:w-11"
+              class="group/btn absolute top-1/2 left-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/85 text-ctp-text shadow-lg shadow-ctp-crust/60 backdrop-blur-md transition duration-200 hover:bg-ctp-surface1 active:scale-90 sm:left-4 sm:h-11 sm:w-11"
             >
               <svg
                 class="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-x-0.5"
@@ -119,7 +119,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               type="button"
               data-carousel-next
               aria-label="Next slide"
-              class="group/btn absolute top-1/2 right-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/85 text-mocha-text shadow-lg shadow-mocha-crust/60 backdrop-blur-md transition duration-200 hover:bg-mocha-surface1 active:scale-90 sm:right-4 sm:h-11 sm:w-11"
+              class="group/btn absolute top-1/2 right-3 z-30 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/85 text-ctp-text shadow-lg shadow-ctp-crust/60 backdrop-blur-md transition duration-200 hover:bg-ctp-surface1 active:scale-90 sm:right-4 sm:h-11 sm:w-11"
             >
               <svg
                 class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
@@ -137,11 +137,11 @@ const totalPadded = String(items.length).padStart(2, '0');
       </div>
 
       {/* Footer Caption + Morphing Pills + Filmstrip (Borderless) */}
-      <div class="bg-mocha-mantle/95 px-4 py-3.5 sm:px-5">
+      <div class="bg-ctp-mantle/95 px-4 py-3.5 sm:px-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <p
             data-carousel-caption
-            class="min-w-0 truncate text-sm font-medium text-mocha-subtext1 transition-opacity duration-200"
+            class="min-w-0 truncate text-sm font-medium text-ctp-subtext1 transition-opacity duration-200"
           >
             {items[0].alt}
           </p>
@@ -156,8 +156,8 @@ const totalPadded = String(items.length).padStart(2, '0');
                   aria-label={`View slide ${idx + 1}: ${item.alt}`}
                   aria-selected={idx === 0 ? 'true' : 'false'}
                   class:list={[
-                    'carousel-pill h-2 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
-                    idx === 0 ? 'is-active w-7' : 'w-2 bg-mocha-surface2 hover:bg-mocha-overlay1',
+                    'carousel-pill h-2 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-lavender',
+                    idx === 0 ? 'is-active w-7' : 'w-2 bg-ctp-surface2 hover:bg-ctp-overlay1',
                   ]}
                 />
               ))}
@@ -174,9 +174,9 @@ const totalPadded = String(items.length).padStart(2, '0');
                 data-carousel-thumb={idx}
                 aria-label={`Jump to ${item.alt}`}
                 class:list={[
-                  'carousel-thumb relative h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-mocha-surface0/70 p-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
+                  'carousel-thumb relative h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-ctp-surface0/70 p-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-lavender',
                   idx === 0
-                    ? 'is-active opacity-100 ring-2 ring-mocha-lavender'
+                    ? 'is-active opacity-100 ring-2 ring-ctp-lavender'
                     : 'opacity-40 hover:opacity-80',
                 ]}
               >
@@ -203,19 +203,19 @@ const totalPadded = String(items.length).padStart(2, '0');
         aria-modal="true"
         aria-label="Expanded gallery view"
         hidden
-        class="carousel-lightbox fixed inset-0 z-50 flex flex-col items-center justify-center bg-mocha-crust/92 p-4 backdrop-blur-xl sm:p-8"
+        class="carousel-lightbox fixed inset-0 z-50 flex flex-col items-center justify-center bg-ctp-crust/92 p-4 backdrop-blur-xl sm:p-8"
       >
         <div class="flex w-full max-w-5xl items-center justify-between pb-4">
           <div class="flex items-center gap-3">
             {items.length > 1 && (
               <span
                 data-lightbox-counter
-                class="rounded-full bg-mocha-surface0/90 px-2.5 py-1 font-mono text-xs text-mocha-subtext1"
+                class="rounded-full bg-ctp-surface0/90 px-2.5 py-1 font-mono text-xs text-ctp-subtext1"
               >
                 01 / {totalPadded}
               </span>
             )}
-            <span data-lightbox-caption class="text-sm font-medium text-mocha-text">
+            <span data-lightbox-caption class="text-sm font-medium text-ctp-text">
               {items[0].alt}
             </span>
           </div>
@@ -223,7 +223,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             type="button"
             data-lightbox-close
             aria-label="Close fullscreen view"
-            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-subtext1 transition hover:bg-mocha-surface1 hover:text-mocha-text"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/90 text-ctp-subtext1 transition hover:bg-ctp-surface1 hover:text-ctp-text"
           >
             <svg
               class="h-4 w-4"
@@ -252,7 +252,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                 type="button"
                 data-lightbox-prev
                 aria-label="Previous image"
-                class="absolute left-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-text backdrop-blur-md transition hover:bg-mocha-surface1 active:scale-95 sm:left-2"
+                class="absolute left-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/90 text-ctp-text backdrop-blur-md transition hover:bg-ctp-surface1 active:scale-95 sm:left-2"
               >
                 <svg
                   class="h-5 w-5"
@@ -269,7 +269,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                 type="button"
                 data-lightbox-next
                 aria-label="Next image"
-                class="absolute right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/90 text-mocha-text backdrop-blur-md transition hover:bg-mocha-surface1 active:scale-95 sm:right-2"
+                class="absolute right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/90 text-ctp-text backdrop-blur-md transition hover:bg-ctp-surface1 active:scale-95 sm:right-2"
               >
                 <svg
                   class="h-5 w-5"
@@ -291,7 +291,7 @@ const totalPadded = String(items.length).padStart(2, '0');
 }
 
 <style>
-  .mocha-carousel {
+  .ctp-carousel {
     box-shadow: 0 20px 48px -24px rgba(17, 17, 27, 0.95);
   }
 
@@ -319,7 +319,7 @@ const totalPadded = String(items.length).padStart(2, '0');
   }
 
   .carousel-pill.is-active {
-    background: linear-gradient(90deg, var(--color-mocha-lavender), var(--color-mocha-mauve));
+    background: linear-gradient(90deg, var(--color-ctp-lavender), var(--color-ctp-mauve));
     box-shadow: 0 0 12px -2px rgba(180, 190, 254, 0.55);
   }
 
@@ -424,8 +424,8 @@ const totalPadded = String(items.length).padStart(2, '0');
           dot.classList.toggle('is-active', isActive);
           dot.classList.toggle('w-7', isActive);
           dot.classList.toggle('w-2', !isActive);
-          dot.classList.toggle('bg-mocha-surface2', !isActive);
-          dot.classList.toggle('hover:bg-mocha-overlay1', !isActive);
+          dot.classList.toggle('bg-ctp-surface2', !isActive);
+          dot.classList.toggle('hover:bg-ctp-overlay1', !isActive);
         });
 
         thumbs.forEach((thumb, i) => {
@@ -433,7 +433,7 @@ const totalPadded = String(items.length).padStart(2, '0');
           thumb.classList.toggle('is-active', isActive);
           thumb.classList.toggle('opacity-100', isActive);
           thumb.classList.toggle('ring-2', isActive);
-          thumb.classList.toggle('ring-mocha-lavender', isActive);
+          thumb.classList.toggle('ring-ctp-lavender', isActive);
           thumb.classList.toggle('opacity-40', !isActive);
         });
 

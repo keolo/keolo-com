@@ -51,14 +51,14 @@ flowchart TD
         Engine --> Telemetry
     end
 
-    style Harness fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style Engine fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-    style Upstream fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style Downstream fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style Guardrails fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
-    style Telemetry fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-    style Tools fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style State fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
+    style Harness fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style Engine fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
+    style Upstream fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style Downstream fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style Guardrails fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
+    style Telemetry fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style Tools fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style State fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
 ```
 
 The hierarchy matters: guardrails are a single component inside the harness.
@@ -98,10 +98,10 @@ flowchart TD
         Col2["Safety and Reliability<br><br>• Telemetry (Traces and Token Spend)<br>• Evals (Regression Benchmarks)<br>• Guardrails (Policy, Permissions, PII)"]
     end
 
-    style Agent fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-    style Harness fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style Col1 fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style Col2 fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style Agent fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
+    style Harness fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style Col1 fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style Col2 fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
 ```
 
 Without a harness, an LLM is a conversational prompt tool.
@@ -195,13 +195,13 @@ flowchart TB
         end
     end
 
-    style Matrix fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style HighGuardrails fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style LowGuardrails fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style Paperweight fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
-    style Production fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-    style ToyMVP fill:#181825,stroke:#585b70,stroke-width:2px,color:#cdd6f4
-    style Bulldozer fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
+    style Matrix fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style HighGuardrails fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style LowGuardrails fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style Paperweight fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
+    style Production fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style ToyMVP fill:#1e2030,stroke:#5b6078,stroke-width:2px,color:#cad3f5
+    style Bulldozer fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
 ```
 
 ### The over-guarded paperweight (High Guardrails, Low Harness)

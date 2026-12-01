@@ -8,50 +8,50 @@
     sans-serif;
   --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-mocha-crust: #11111b;
-  --color-mocha-mantle: #181825;
-  --color-mocha-base: #1e1e2e;
-  --color-mocha-surface0: #313244;
-  --color-mocha-surface1: #45475a;
-  --color-mocha-surface2: #585b70;
-  --color-mocha-overlay0: #6c7086;
-  --color-mocha-overlay1: #7f849c;
-  --color-mocha-overlay2: #9399b2;
-  --color-mocha-subtext0: #a6adc8;
-  --color-mocha-subtext1: #bac2de;
-  --color-mocha-text: #cdd6f4;
+  --color-ctp-crust: #181926;
+  --color-ctp-mantle: #1e2030;
+  --color-ctp-base: #24273a;
+  --color-ctp-surface0: #363a4f;
+  --color-ctp-surface1: #494d64;
+  --color-ctp-surface2: #5b6078;
+  --color-ctp-overlay0: #6e738d;
+  --color-ctp-overlay1: #8087a2;
+  --color-ctp-overlay2: #939ab7;
+  --color-ctp-subtext0: #a5adcb;
+  --color-ctp-subtext1: #b8c0e0;
+  --color-ctp-text: #cad3f5;
 
-  --color-mocha-rosewater: #f5e0dc;
-  --color-mocha-flamingo: #f2cdcd;
-  --color-mocha-pink: #f5c2e7;
-  --color-mocha-mauve: #cba6f7;
-  --color-mocha-red: #f38ba8;
-  --color-mocha-maroon: #eba0ac;
-  --color-mocha-peach: #fab387;
-  --color-mocha-yellow: #f9e2af;
-  --color-mocha-green: #a6e3a1;
-  --color-mocha-teal: #94e2d5;
-  --color-mocha-sky: #89dceb;
-  --color-mocha-sapphire: #74c7ec;
-  --color-mocha-blue: #89b4fa;
-  --color-mocha-lavender: #b4befe;
+  --color-ctp-rosewater: #f4dbd6;
+  --color-ctp-flamingo: #f0c6c6;
+  --color-ctp-pink: #f5bde6;
+  --color-ctp-mauve: #c6a0f6;
+  --color-ctp-red: #ed8796;
+  --color-ctp-maroon: #ee99a0;
+  --color-ctp-peach: #f5a97f;
+  --color-ctp-yellow: #eed49f;
+  --color-ctp-green: #a6da95;
+  --color-ctp-teal: #8bd5ca;
+  --color-ctp-sky: #91d7e3;
+  --color-ctp-sapphire: #7dc4e4;
+  --color-ctp-blue: #8aadf4;
+  --color-ctp-lavender: #b7bdf8;
 
-  --tw-prose-invert-body: var(--color-mocha-text);
-  --tw-prose-invert-headings: var(--color-mocha-text);
-  --tw-prose-invert-lead: var(--color-mocha-subtext1);
-  --tw-prose-invert-links: var(--color-mocha-blue);
-  --tw-prose-invert-bold: var(--color-mocha-text);
-  --tw-prose-invert-counters: var(--color-mocha-surface2);
-  --tw-prose-invert-bullets: var(--color-mocha-surface2);
-  --tw-prose-invert-hr: var(--color-mocha-surface0);
-  --tw-prose-invert-quotes: var(--color-mocha-text);
-  --tw-prose-invert-quote-borders: var(--color-mocha-surface2);
-  --tw-prose-invert-captions: var(--color-mocha-subtext0);
-  --tw-prose-invert-code: var(--color-mocha-text);
-  --tw-prose-invert-pre-code: var(--color-mocha-text);
-  --tw-prose-invert-pre-bg: var(--color-mocha-mantle);
-  --tw-prose-invert-th-borders: var(--color-mocha-surface2);
-  --tw-prose-invert-td-borders: var(--color-mocha-surface1);
+  --tw-prose-invert-body: var(--color-ctp-text);
+  --tw-prose-invert-headings: var(--color-ctp-text);
+  --tw-prose-invert-lead: var(--color-ctp-subtext1);
+  --tw-prose-invert-links: var(--color-ctp-blue);
+  --tw-prose-invert-bold: var(--color-ctp-text);
+  --tw-prose-invert-counters: var(--color-ctp-surface2);
+  --tw-prose-invert-bullets: var(--color-ctp-surface2);
+  --tw-prose-invert-hr: var(--color-ctp-surface0);
+  --tw-prose-invert-quotes: var(--color-ctp-text);
+  --tw-prose-invert-quote-borders: var(--color-ctp-surface2);
+  --tw-prose-invert-captions: var(--color-ctp-subtext0);
+  --tw-prose-invert-code: var(--color-ctp-text);
+  --tw-prose-invert-pre-code: var(--color-ctp-text);
+  --tw-prose-invert-pre-bg: var(--color-ctp-mantle);
+  --tw-prose-invert-th-borders: var(--color-ctp-surface2);
+  --tw-prose-invert-td-borders: var(--color-ctp-surface1);
 }
 
 @layer base {
@@ -64,13 +64,13 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    background-color: var(--color-mocha-base);
-    color: var(--color-mocha-text);
+    background-color: var(--color-ctp-base);
+    color: var(--color-ctp-text);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   hr {
-    border-color: var(--color-mocha-surface0);
+    border-color: var(--color-ctp-surface0);
   }
 
   h1,
@@ -102,29 +102,29 @@
 
 [data-highlight-root]::selection,
 [data-highlight-root] *::selection {
-  background-color: var(--keolo-hl-active-bg, var(--color-mocha-yellow));
-  color: var(--color-mocha-crust);
+  background-color: var(--keolo-hl-active-bg, var(--color-ctp-yellow));
+  color: var(--color-ctp-crust);
 }
 
 ::highlight(keolo-hl-yellow) {
-  background-color: var(--color-mocha-yellow);
-  color: var(--color-mocha-crust);
+  background-color: var(--color-ctp-yellow);
+  color: var(--color-ctp-crust);
 }
 ::highlight(keolo-hl-green) {
-  background-color: var(--color-mocha-green);
-  color: var(--color-mocha-crust);
+  background-color: var(--color-ctp-green);
+  color: var(--color-ctp-crust);
 }
 ::highlight(keolo-hl-sapphire) {
-  background-color: var(--color-mocha-sapphire);
-  color: var(--color-mocha-crust);
+  background-color: var(--color-ctp-sapphire);
+  color: var(--color-ctp-crust);
 }
 ::highlight(keolo-hl-pink) {
-  background-color: var(--color-mocha-pink);
-  color: var(--color-mocha-crust);
+  background-color: var(--color-ctp-pink);
+  color: var(--color-ctp-crust);
 }
 ::highlight(keolo-hl-mauve) {
-  background-color: var(--color-mocha-mauve);
-  color: var(--color-mocha-crust);
+  background-color: var(--color-ctp-mauve);
+  color: var(--color-ctp-crust);
 }
 
 .reveal-on-scroll {
@@ -160,32 +160,32 @@
   margin: 2rem 0;
   padding: 1.5rem;
   border-radius: 0.75rem;
-  background-color: var(--color-mocha-mantle);
+  background-color: var(--color-ctp-mantle);
   overflow-x: auto;
   display: flex;
   justify-content: center;
 
-  /* Pele native CSS theming — Catppuccin Mocha */
-  --pele-bg: var(--color-mocha-mantle);
-  --pele-fg: var(--color-mocha-text);
-  --pele-muted: var(--color-mocha-subtext0);
-  --pele-line: var(--color-mocha-overlay2);
-  --pele-surface: var(--color-mocha-surface0);
-  --pele-surface-alt: var(--color-mocha-surface1);
-  --pele-border: var(--color-mocha-surface2);
-  --pele-accent: var(--color-mocha-blue);
-  --pele-error: var(--color-mocha-red);
+  /* Pele native CSS theming — Catppuccin Macchiato */
+  --pele-bg: var(--color-ctp-mantle);
+  --pele-fg: var(--color-ctp-text);
+  --pele-muted: var(--color-ctp-subtext0);
+  --pele-line: var(--color-ctp-overlay2);
+  --pele-surface: var(--color-ctp-surface0);
+  --pele-surface-alt: var(--color-ctp-surface1);
+  --pele-border: var(--color-ctp-surface2);
+  --pele-accent: var(--color-ctp-blue);
+  --pele-error: var(--color-ctp-red);
   --pele-font: var(--font-sans);
   --pele-font-mono: var(--font-mono);
   --pele-radius: 0.5rem;
-  --pele-series-1: var(--color-mocha-blue);
-  --pele-series-2: var(--color-mocha-teal);
-  --pele-series-3: var(--color-mocha-mauve);
-  --pele-series-4: var(--color-mocha-peach);
-  --pele-series-5: var(--color-mocha-green);
-  --pele-series-6: var(--color-mocha-pink);
-  --pele-series-7: var(--color-mocha-sapphire);
-  --pele-series-8: var(--color-mocha-yellow);
+  --pele-series-1: var(--color-ctp-blue);
+  --pele-series-2: var(--color-ctp-teal);
+  --pele-series-3: var(--color-ctp-mauve);
+  --pele-series-4: var(--color-ctp-peach);
+  --pele-series-5: var(--color-ctp-green);
+  --pele-series-6: var(--color-ctp-pink);
+  --pele-series-7: var(--color-ctp-sapphire);
+  --pele-series-8: var(--color-ctp-yellow);
 }
 
 .mermaid-diagram svg {
@@ -200,25 +200,25 @@
 .mermaid-diagram .pele-timeline .pele-section text tspan,
 .mermaid-diagram .pele-gitGraph .pele-branch text.pele-label,
 .mermaid-diagram .pele-pie .pele-slice-labels text {
-  fill: var(--color-mocha-crust);
+  fill: var(--color-ctp-crust);
   font-weight: 600;
 }
 
 /* Pele timeline event elements below headings */
 .mermaid-diagram .pele-timeline .pele-edge {
-  stroke: var(--color-mocha-overlay2);
+  stroke: var(--color-ctp-overlay2);
   stroke-width: 1.5px;
 }
 
 .mermaid-diagram .pele-timeline .pele-event rect {
   fill-opacity: 0.3;
-  stroke: var(--color-mocha-surface2);
+  stroke: var(--color-ctp-surface2);
   stroke-width: 1px;
 }
 
 .mermaid-diagram .pele-timeline .pele-event text,
 .mermaid-diagram .pele-timeline .pele-event text tspan {
-  fill: var(--color-mocha-text);
+  fill: var(--color-ctp-text);
   font-weight: 500;
 }
 

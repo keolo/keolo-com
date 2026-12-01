@@ -43,12 +43,12 @@ graph TB
     E[❌ 6-Month Deadline]
     F[❌ Lean Budget]
 
-    style D fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-    style E fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-    style F fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-    style G fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-    style H fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-    style I fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+    style D fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
+    style E fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
+    style F fill:#363a4f,stroke:#ed8796,stroke-width:2px,color:#cad3f5
+    style G fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style H fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style I fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
   end
 ```
 
@@ -90,12 +90,12 @@ graph LR
   I[OpenTofu] --> J[Infrastructure as Code]
   K[CI/CD] --> L[Automated Deploys]
 
-    style A fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-    style C fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
-    style E fill:#313244,stroke:#9399b2,stroke-width:2px,color:#cdd6f4
-    style G fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-    style I fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-    style K fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+    style A fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
+    style C fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
+    style E fill:#363a4f,stroke:#939ab7,stroke-width:2px,color:#cad3f5
+    style G fill:#363a4f,stroke:#a6da95,stroke-width:2px,color:#cad3f5
+    style I fill:#363a4f,stroke:#8aadf4,stroke-width:2px,color:#cad3f5
+    style K fill:#363a4f,stroke:#f5a97f,stroke-width:2px,color:#cad3f5
 ```
 
 ## Ready to accelerate?
