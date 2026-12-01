@@ -1,4 +1,6 @@
 ---
+import BrandMark from './BrandMark.astro';
+
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
@@ -23,7 +25,7 @@ function isActive(href: string): boolean {
       href="/"
       class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ctp-text transition-opacity hover:opacity-80"
     >
-      <img src="/k-mark.svg" alt="Keolo mark" class="h-6 w-6" width="24" height="24" />
+      <BrandMark size={24} class="h-6 w-6 shrink-0" />
       <span class="font-display">Keolo</span>
     </a>
 

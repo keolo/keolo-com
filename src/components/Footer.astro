@@ -1,4 +1,6 @@
 ---
+import BrandMark from './BrandMark.astro';
+
 const year = new Date().getFullYear();
 ---
 
@@ -10,7 +12,7 @@ const year = new Date().getFullYear();
       >
         <div>
           <div class="flex items-center gap-2 text-sm font-semibold text-ctp-text">
-            <img src="/k-mark.svg" alt="Keolo" class="h-5 w-5" width="20" height="20" />
+            <BrandMark size={20} class="h-5 w-5 shrink-0" />
             <span class="font-display">Keolo</span>
           </div>
           <p class="mt-1.5 text-sm text-ctp-overlay1">
