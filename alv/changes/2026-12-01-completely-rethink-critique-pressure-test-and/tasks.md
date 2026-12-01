@@ -47,10 +47,13 @@ related:
 - **Description**:
   Refactor `src/content/pages/about.mdx` to align opening narrative and title (`Fractional CTO & Partner at Aliveness Ventures`), add a concise **Verified Track Record** summary table (Cylinder Health, SMBX, I.AM+, Aliveness Ventures / JOYO, Feriati, THRONE, McKinsey/MIT), preserve the `TestimonialCarousel` intact, and replace the Mermaid-only `## Engagement models` section with 4 structured, non-pricing engagement scopes (**Platform & Delivery Diagnostic**, **Fractional CTO Retainer**, **Interim CTO**, **Executive Technical Advisor**) anchored at `#engagement-models` with clear ideal stage, focus areas, cadence, and a problem-oriented CTA.
 ### Acceptance Criteria
-  - [ ] `/about/` uses the canonical title and grounds claims in verified career outcomes.
-  - [ ] `## Engagement models` (`#engagement-models`) clearly defines all 4 engagement models with ideal stage, scope, and cadence—and zero public dollar pricing.
-  - [ ] Existing `TestimonialCarousel` and Catppuccin styling remain intact with zero MDX or Pele diagram regressions.
+  - [x] `/about/` uses the canonical title and grounds claims in verified career outcomes.
+  - [x] `## Engagement models` (`#engagement-models`) clearly defines all 4 engagement models with ideal stage, scope, and cadence—and zero public dollar pricing.
+  - [x] Existing `TestimonialCarousel` and Catppuccin styling remain intact with zero MDX or Pele diagram regressions.
 
+```yaml
+status: COMPLETED
+```
 ## Task T4: Add Executive Metadata & Contextual CTAs to Project Case Studies
 - status: PENDING
 - blocked_by: []
