@@ -26,16 +26,16 @@ const totalPadded = String(items.length).padStart(2, '0');
       aria-label="Testimonials from leaders"
     >
       {/* Main Borderless Editorial Card */}
-      <div class="testimonial-frame relative overflow-hidden rounded-2xl bg-mocha-mantle/75 shadow-2xl shadow-mocha-crust/60">
+      <div class="testimonial-frame relative overflow-hidden rounded-2xl bg-ctp-mantle/75 shadow-2xl shadow-ctp-crust/60">
         {/* Subtle ambient radial glow */}
         <div
-          class="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-radial from-mocha-lavender/[0.09] via-mocha-mauve/[0.03] to-transparent"
+          class="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-radial from-ctp-lavender/[0.09] via-ctp-mauve/[0.03] to-transparent"
           aria-hidden="true"
         />
 
         {/* Decorative Fraunces Quote Mark */}
         <span
-          class="pointer-events-none absolute top-4 left-5 font-display text-7xl leading-none text-mocha-lavender/15 select-none sm:top-5 sm:left-7 sm:text-8xl"
+          class="pointer-events-none absolute top-4 left-5 font-display text-7xl leading-none text-ctp-lavender/15 select-none sm:top-5 sm:left-7 sm:text-8xl"
           aria-hidden="true"
         >
           &ldquo;
@@ -54,7 +54,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             >
               <blockquote class="space-y-4">
                 {item.paragraphs.map((paragraph, pIdx) => (
-                  <p class="text-[0.98rem] leading-relaxed text-mocha-text/95 sm:text-[1.0625rem]">
+                  <p class="text-[0.98rem] leading-relaxed text-ctp-text/95 sm:text-[1.0625rem]">
                     {pIdx === 0 ? `“${paragraph}` : paragraph}
                     {pIdx === item.paragraphs.length - 1 ? '”' : ''}
                   </p>
@@ -64,18 +64,18 @@ const totalPadded = String(items.length).padStart(2, '0');
               <footer class="mt-7 flex flex-wrap items-center justify-between gap-3 pt-5">
                 <div class="flex items-center gap-3">
                   <div
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mocha-surface0/90 font-display text-sm font-semibold text-mocha-lavender"
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ctp-surface0/90 font-display text-sm font-semibold text-ctp-lavender"
                     aria-hidden="true"
                   >
                     {item.author.slice(0, 1)}
                   </div>
                   <div>
-                    <div class="text-sm font-semibold text-mocha-text">{item.author}</div>
-                    <div class="text-xs text-mocha-subtext0">{item.role}</div>
+                    <div class="text-sm font-semibold text-ctp-text">{item.author}</div>
+                    <div class="text-xs text-ctp-subtext0">{item.role}</div>
                   </div>
                 </div>
 
-                <span class="rounded-full bg-mocha-base/90 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-mocha-lavender/90">
+                <span class="rounded-full bg-ctp-base/90 px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-ctp-lavender/90">
                   {item.context}
                 </span>
               </footer>
@@ -85,7 +85,7 @@ const totalPadded = String(items.length).padStart(2, '0');
 
         {/* Footer Controls Bar (Borderless) */}
         {items.length > 1 && (
-          <div class="flex items-center justify-between gap-4 bg-mocha-crust/50 px-6 py-3.5 sm:px-10">
+          <div class="flex items-center justify-between gap-4 bg-ctp-crust/50 px-6 py-3.5 sm:px-10">
             {/* Morphing Pill Indicators */}
             <div class="flex items-center gap-1.5" role="tablist" aria-label="Testimonial slides">
               {items.map((item, idx) => (
@@ -96,8 +96,8 @@ const totalPadded = String(items.length).padStart(2, '0');
                   aria-label={`View testimonial ${idx + 1} from ${item.author}`}
                   aria-selected={idx === 0 ? 'true' : 'false'}
                   class:list={[
-                    'testimonial-pill h-2 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mocha-lavender',
-                    idx === 0 ? 'is-active w-7' : 'w-2 bg-mocha-surface2 hover:bg-mocha-overlay1',
+                    'testimonial-pill h-2 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-lavender',
+                    idx === 0 ? 'is-active w-7' : 'w-2 bg-ctp-surface2 hover:bg-ctp-overlay1',
                   ]}
                 />
               ))}
@@ -107,7 +107,7 @@ const totalPadded = String(items.length).padStart(2, '0');
             <div class="flex items-center gap-2.5">
               <span
                 data-testimonial-counter
-                class="font-mono text-xs tracking-wider text-mocha-overlay1"
+                class="font-mono text-xs tracking-wider text-ctp-overlay1"
               >
                 01 / {totalPadded}
               </span>
@@ -117,7 +117,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                   type="button"
                   data-testimonial-prev
                   aria-label="Previous testimonial"
-                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/80 text-mocha-subtext1 transition duration-200 hover:bg-mocha-surface1 hover:text-mocha-text active:scale-90"
+                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/80 text-ctp-subtext1 transition duration-200 hover:bg-ctp-surface1 hover:text-ctp-text active:scale-90"
                 >
                   <svg
                     class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-x-0.5"
@@ -134,7 +134,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                   type="button"
                   data-testimonial-next
                   aria-label="Next testimonial"
-                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-mocha-surface0/80 text-mocha-subtext1 transition duration-200 hover:bg-mocha-surface1 hover:text-mocha-text active:scale-90"
+                  class="group/btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0/80 text-ctp-subtext1 transition duration-200 hover:bg-ctp-surface1 hover:text-ctp-text active:scale-90"
                 >
                   <svg
                     class="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
@@ -161,7 +161,7 @@ const totalPadded = String(items.length).padStart(2, '0');
 
 <style>
   .testimonial-frame {
-    box-shadow: 0 20px 48px -24px rgba(17, 17, 27, 0.95);
+    box-shadow: 0 20px 48px -24px rgba(35, 38, 52, 0.95);
   }
 
   .testimonial-stage {
@@ -178,8 +178,8 @@ const totalPadded = String(items.length).padStart(2, '0');
   }
 
   .testimonial-pill.is-active {
-    background: linear-gradient(90deg, var(--color-mocha-lavender), var(--color-mocha-mauve));
-    box-shadow: 0 0 12px -2px rgba(180, 190, 254, 0.55);
+    background: linear-gradient(90deg, var(--color-ctp-lavender), var(--color-ctp-mauve));
+    box-shadow: 0 0 12px -2px rgba(186, 187, 241, 0.55);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -236,8 +236,8 @@ const totalPadded = String(items.length).padStart(2, '0');
           dot.classList.toggle('is-active', isActive);
           dot.classList.toggle('w-7', isActive);
           dot.classList.toggle('w-2', !isActive);
-          dot.classList.toggle('bg-mocha-surface2', !isActive);
-          dot.classList.toggle('hover:bg-mocha-overlay1', !isActive);
+          dot.classList.toggle('bg-ctp-surface2', !isActive);
+          dot.classList.toggle('hover:bg-ctp-overlay1', !isActive);
         });
 
         syncHeight(activeIndex);

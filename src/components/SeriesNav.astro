@@ -17,9 +17,9 @@ const nextChapter =
   currentIndex >= 0 && currentIndex < chapters.length - 1 ? chapters[currentIndex + 1] : null;
 ---
 
-<aside class="my-10 rounded-2xl border border-mocha-surface1 bg-mocha-surface0 p-6">
-  <p class="text-xs font-semibold tracking-wider text-mocha-overlay1 uppercase">Series</p>
-  <h2 class="mt-1 text-lg font-semibold text-mocha-text">{seriesTitle}</h2>
+<aside class="my-10 rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6">
+  <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">Series</p>
+  <h2 class="mt-1 text-lg font-semibold text-ctp-text">{seriesTitle}</h2>
   <ol class="mt-4 space-y-1.5 text-sm">
     {
       chapters.map((chapter, idx) => (
@@ -29,8 +29,8 @@ const nextChapter =
             class:list={[
               'flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition-colors',
               chapter.slug === currentSlug
-                ? 'bg-mocha-surface1 font-medium text-mocha-text'
-                : 'text-mocha-subtext1 hover:bg-mocha-mantle hover:text-mocha-text',
+                ? 'bg-ctp-surface1 font-medium text-ctp-text'
+                : 'text-ctp-subtext1 hover:bg-ctp-mantle hover:text-ctp-text',
             ]}
           >
             <span class="font-mono text-xs opacity-60">{String(idx + 1).padStart(2, '0')}</span>
@@ -43,11 +43,11 @@ const nextChapter =
 
   {
     (prevChapter || nextChapter) && (
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-mocha-surface1 pt-4 text-sm">
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-ctp-surface1 pt-4 text-sm">
         {prevChapter ? (
           <a
             href={`/posts/${prevChapter.slug}/`}
-            class="font-medium text-mocha-subtext1 hover:text-mocha-text"
+            class="font-medium text-ctp-subtext1 hover:text-ctp-text"
           >
             ← {prevChapter.title}
           </a>
@@ -57,7 +57,7 @@ const nextChapter =
         {nextChapter && (
           <a
             href={`/posts/${nextChapter.slug}/`}
-            class="font-medium text-mocha-subtext1 hover:text-mocha-text"
+            class="font-medium text-ctp-subtext1 hover:text-ctp-text"
           >
             {nextChapter.title} →
           </a>

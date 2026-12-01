@@ -21,19 +21,19 @@ const fontB64 = loadFontBase64();
 const DEFAULT_TAGLINE_HTML =
   'Turn your <span class="hl-ideas">roadmap</span> into <span class="hl-products">reliable releases</span>.';
 
-// Spectral Catppuccin Mocha order for smooth water-like color blending
+// Spectral Catppuccin Frappé order for smooth water-like color blending
 const SPECTRAL_PALETTE = [
-  [203, 166, 247], // Mauve (#cba6f7)
-  [180, 190, 254], // Lavender (#b4befe)
-  [137, 180, 250], // Blue (#89b4fa)
-  [116, 199, 236], // Sapphire (#74c7ec)
-  [137, 220, 235], // Sky (#89dceb)
-  [148, 226, 213], // Teal (#94e2d5)
-  [166, 227, 161], // Green (#a6e3a1)
-  [249, 226, 175], // Yellow (#f9e2af)
-  [250, 179, 135], // Peach (#fab387)
-  [243, 139, 168], // Red (#f38ba8)
-  [245, 194, 231], // Pink (#f5c2e7)
+  [202, 158, 230], // Mauve (#ca9ee6)
+  [186, 187, 241], // Lavender (#babbf1)
+  [140, 170, 238], // Blue (#8caaee)
+  [133, 193, 220], // Sapphire (#85c1dc)
+  [153, 209, 219], // Sky (#99d1db)
+  [129, 200, 190], // Teal (#81c8be)
+  [166, 209, 137], // Green (#a6d189)
+  [229, 200, 144], // Yellow (#e5c890)
+  [239, 159, 118], // Peach (#ef9f76)
+  [231, 130, 132], // Red (#e78284)
+  [244, 184, 228], // Pink (#f4b8e4)
 ];
 
 const variants = [
@@ -48,7 +48,7 @@ const variants = [
       totalFrames: 420,
       mode: 'lower-left-water',
       baseDecay: 0.58,
-      colorBlend: 0.50,
+      colorBlend: 0.5,
       minEnergyFloor: 0.22,
       dropCount: 44,
     },
@@ -64,7 +64,7 @@ const variants = [
       mode: 'pond-raindrops',
       baseDecay: 0.64,
       colorBlend: 0.55,
-      minEnergyFloor: 0.20,
+      minEnergyFloor: 0.2,
       dropCount: 54,
     },
   },
@@ -108,7 +108,7 @@ function buildHtml(v) {
     width: 1584px;
     height: 396px;
     overflow: hidden;
-    background-color: #181825;
+    background-color: #292c3c;
     position: relative;
     font-family: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     -webkit-font-smoothing: antialiased;
@@ -122,7 +122,7 @@ function buildHtml(v) {
     width: 680px;
     height: 460px;
     border-radius: 9999px;
-    background: radial-gradient(ellipse at center, rgba(180, 190, 254, 0.13) 0%, rgba(116, 199, 236, 0.05) 45%, transparent 72%);
+    background: radial-gradient(ellipse at center, rgba(186, 187, 241, 0.13) 0%, rgba(133, 193, 220, 0.05) 45%, transparent 72%);
     pointer-events: none;
     z-index: 3;
     filter: blur(45px);
@@ -135,7 +135,7 @@ function buildHtml(v) {
     width: 700px;
     height: 400px;
     border-radius: 9999px;
-    background: radial-gradient(ellipse at center, rgba(148, 226, 213, 0.055) 0%, rgba(203, 166, 247, 0.025) 50%, transparent 75%);
+    background: radial-gradient(ellipse at center, rgba(129, 200, 190, 0.055) 0%, rgba(202, 158, 230, 0.025) 50%, transparent 75%);
     pointer-events: none;
     z-index: 3;
     filter: blur(55px);
@@ -162,33 +162,33 @@ function buildHtml(v) {
   }
 
   .tagline-card {
-    background: rgba(24, 24, 37, 0.78);
-    border: 1px solid rgba(108, 112, 134, 0.42);
+    background: rgba(41, 44, 60, 0.78);
+    border: 1px solid rgba(115, 121, 148, 0.42);
     border-radius: 20px;
     padding: 24px 40px;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 18px 44px -8px rgba(17, 17, 27, 0.85), 0 0 28px 0 rgba(203, 166, 247, 0.12);
+    box-shadow: 0 18px 44px -8px rgba(35, 38, 52, 0.85), 0 0 28px 0 rgba(202, 158, 230, 0.12);
   }
 
   .tagline-text {
     font-size: 30px;
     line-height: 1.35;
     letter-spacing: -0.015em;
-    color: #cdd6f4;
+    color: #c6d0f5;
     white-space: nowrap;
   }
 
   .hl-ideas {
     font-weight: 700;
-    color: #f9e2af;
-    text-shadow: 0 0 20px rgba(249, 226, 175, 0.4);
+    color: #e5c890;
+    text-shadow: 0 0 20px rgba(229, 200, 144, 0.4);
   }
 
   .hl-products {
     font-weight: 700;
-    color: #a6e3a1;
-    text-shadow: 0 0 20px rgba(166, 227, 161, 0.4);
+    color: #a6d189;
+    text-shadow: 0 0 20px rgba(166, 209, 137, 0.4);
   }
 </style>
 </head>
@@ -209,7 +209,7 @@ function buildHtml(v) {
     cellW: 9,
     cellH: 10,
     fontSize: 10,
-    bgColor: '#181825',
+    bgColor: '#292c3c',
   };
 
   const CHARS_LIGHT = ['░', '▖', '▗', '▘', '▝'];
@@ -219,8 +219,8 @@ function buildHtml(v) {
   const CONTOUR_CHARS = ['~', '≈', '≡', '·', '░', '▒'];
 
   const PALETTE = ${JSON.stringify(v.palette)};
-  const WHITE_HIGHLIGHT = [245, 224, 220];
-  const BG_TEXT_BASE = [49, 50, 68];
+  const WHITE_HIGHLIGHT = [242, 213, 207];
+  const BG_TEXT_BASE = [65, 69, 89];
   const SIM = ${JSON.stringify(v.simConfig)};
 
   const canvas = document.getElementById('ascii-canvas');

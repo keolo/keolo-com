@@ -14,7 +14,7 @@ const isCustom = colors !== DEFAULT_HIGHLIGHT_COLORS;
   isCustom && (
     <style
       set:html={colors
-        .map((c) => `::highlight(${c.id}) { background-color: ${c.background}; color: #11111b; }`)
+        .map((c) => `::highlight(${c.id}) { background-color: ${c.background}; color: #232634; }`)
         .join('\n')}
     />
   )
@@ -22,7 +22,7 @@ const isCustom = colors !== DEFAULT_HIGHLIGHT_COLORS;
 
 <div
   id="text-highlighter-toolbar"
-  class="fixed z-50 flex items-center gap-1.5 p-1 bg-mocha-surface0 border rounded-lg shadow-lg border-[var(--color-mocha-surface1)] transition-opacity opacity-0 pointer-events-none"
+  class="fixed z-50 flex items-center gap-1.5 p-1 bg-ctp-surface0 border rounded-lg shadow-lg border-[var(--color-ctp-surface1)] transition-opacity opacity-0 pointer-events-none"
   role="toolbar"
   aria-label="Text highlight controls"
   style="display: none;"
@@ -30,19 +30,19 @@ const isCustom = colors !== DEFAULT_HIGHLIGHT_COLORS;
 >
   <div
     id="hl-swatch"
-    class="w-3.5 h-3.5 rounded-full ml-1.5 border border-[var(--color-mocha-surface1)]"
+    class="w-3.5 h-3.5 rounded-full ml-1.5 border border-[var(--color-ctp-surface1)]"
     style={`background-color: ${colors[0]?.swatch || 'transparent'};`}
   >
   </div>
   <button
     id="btn-highlight"
-    class="px-2 py-1 text-sm font-medium rounded-md hover:bg-[var(--color-mocha-surface2)] text-[var(--color-mocha-text)] transition-colors cursor-pointer"
+    class="px-2 py-1 text-sm font-medium rounded-md hover:bg-[var(--color-ctp-surface2)] text-[var(--color-ctp-text)] transition-colors cursor-pointer"
   >
     Highlight
   </button>
   <button
     id="btn-clear-highlights"
-    class="px-2 py-1 text-sm font-medium rounded-md hover:bg-[var(--color-mocha-surface2)] text-[var(--color-mocha-text)] transition-colors cursor-pointer hidden"
+    class="px-2 py-1 text-sm font-medium rounded-md hover:bg-[var(--color-ctp-surface2)] text-[var(--color-ctp-text)] transition-colors cursor-pointer hidden"
   >
     Clear highlights
   </button>

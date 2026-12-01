@@ -41,12 +41,12 @@ graph TB
     B3[Zero Fraud]
     B4[Privacy First]
   end
-  style B1 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-  style B2 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-  style B3 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-  style B4 fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-  style A1 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-  style A2 fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
+  style B1 fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style B2 fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style B3 fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style B4 fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style A1 fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
+  style A2 fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
 ## Approach
@@ -69,10 +69,10 @@ graph LR
   L --> N[Live Counter]
   L --> O[Multi-lang UI]
   L --> P[Analytics]
-  style T fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-  style E fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
-  style I fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-  style L fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+  style T fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+  style E fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+  style I fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
+  style L fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
 ```
 
 I contributed as Fractional CTO:
@@ -98,12 +98,12 @@ graph LR
   G[GCP Cloud Run] --> H[Flexible Backend]
   I[PostHog] --> J[Product Analytics]
   K[OpenTofu] --> L[IaC]
-  style A fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-  style C fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
-  style E fill:#313244,stroke:#9399b2,stroke-width:2px,color:#cdd6f4
-  style G fill:#313244,stroke:#a6e3a1,stroke-width:2px,color:#cdd6f4
-  style I fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
-  style K fill:#313244,stroke:#fab387,stroke-width:2px,color:#cdd6f4
+  style A fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+  style C fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
+  style E fill:#414559,stroke:#949cbb,stroke-width:2px,color:#c6d0f5
+  style G fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
+  style I fill:#414559,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
+  style K fill:#414559,stroke:#ef9f76,stroke-width:2px,color:#c6d0f5
 ```
 
 ## Ready to spark your movement?

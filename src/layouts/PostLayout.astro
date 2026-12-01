@@ -40,9 +40,9 @@ const normalizedCover = coverImage
   tags={tags}
 >
   <article class="mx-auto max-w-3xl">
-    <header class="mb-10 border-b border-mocha-surface0 pb-8">
-      <div class="mb-4 flex items-center gap-2 text-sm text-mocha-overlay1">
-        <a href="/posts/" class="transition-colors hover:text-mocha-text">Posts</a>
+    <header class="mb-10 border-b border-ctp-surface0 pb-8">
+      <div class="mb-4 flex items-center gap-2 text-sm text-ctp-overlay1">
+        <a href="/posts/" class="transition-colors hover:text-ctp-text">Posts</a>
         <span>/</span>
         {
           draft && (
@@ -53,15 +53,15 @@ const normalizedCover = coverImage
         }
       </div>
 
-      <h1 class="text-3xl font-bold tracking-tight text-mocha-text sm:text-4xl">{title}</h1>
+      <h1 class="text-3xl font-bold tracking-tight text-ctp-text sm:text-4xl">{title}</h1>
 
-      {description && <p class="mt-4 text-lg leading-relaxed text-mocha-subtext0">{description}</p>}
+      {description && <p class="mt-4 text-lg leading-relaxed text-ctp-subtext0">{description}</p>}
 
       {
         tags.length > 0 && (
           <div class="mt-5 flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <span class="rounded-full border border-mocha-surface1 bg-mocha-surface0 px-3 py-1 text-xs font-medium text-mocha-subtext0">
+              <span class="rounded-full border border-ctp-surface1 bg-ctp-surface0 px-3 py-1 text-xs font-medium text-ctp-subtext0">
                 {tag}
               </span>
             ))}
@@ -87,7 +87,7 @@ const normalizedCover = coverImage
     }
 
     <div
-      class="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-mocha-text prose-a:underline-offset-4 prose-img:rounded-xl prose-img:border prose-img:border-mocha-surface1"
+      class="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-ctp-text prose-a:underline-offset-4 prose-img:rounded-xl prose-img:border prose-img:border-ctp-surface1"
       data-highlight-root
     >
       <slot />

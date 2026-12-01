@@ -64,7 +64,7 @@ timeline
     const cssPath = path.resolve(__dirname, '../../styles/global.css');
     const css = fs.readFileSync(cssPath, 'utf8');
     expect(css).not.toMatch(/--pele-bg:\s*transparent;/);
-    expect(css).toMatch(/--pele-bg:\s*var\(--color-mocha-mantle\);/);
+    expect(css).toMatch(/--pele-bg:\s*var\(--color-ctp-mantle\);/);
     expect(css).toContain('.mermaid-diagram .pele-timeline .pele-period text');
     expect(css).toContain('.mermaid-diagram .pele-timeline .pele-event rect');
     expect(css).toContain('.mermaid-diagram .pele-timeline .pele-edge');
