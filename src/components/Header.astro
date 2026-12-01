@@ -1,5 +1,5 @@
 ---
-import BrandMark from './BrandMark.astro';
+import BrandLogo from './BrandLogo.astro';
 
 const currentPath = Astro.url.pathname;
 
@@ -19,14 +19,24 @@ function isActive(href: string): boolean {
 }
 ---
 
+<div
+  id="header-scroll-sentinel"
+  class="pointer-events-none -mb-px h-px w-full shrink-0"
+  aria-hidden="true"
+>
+</div>
 <header class="sticky top-0 z-40 bg-ctp-base/85 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <a
+      id="header-brand-logo"
       href="/"
-      class="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ctp-text transition-opacity hover:opacity-80"
+      aria-label="Keolo — Home"
+      aria-hidden="true"
+      tabindex="-1"
+      data-visible="false"
+      class="pointer-events-none flex items-center text-ctp-text opacity-0 transition-opacity duration-300 ease-out motion-reduce:transition-none data-[visible=true]:pointer-events-auto data-[visible=true]:opacity-100 data-[visible=true]:hover:opacity-80"
     >
-      <BrandMark size={24} class="h-6 w-6 shrink-0" />
-      <span class="font-display">Keolo</span>
+      <BrandLogo height={26} class="h-6.5 w-auto shrink-0" decorative={true} />
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
@@ -112,5 +122,39 @@ function isActive(href: string): boolean {
       toggleBtn.setAttribute('aria-expanded', String(!expanded));
       mobileMenu.classList.toggle('hidden');
     });
+  }
+
+  const headerLogo = document.getElementById('header-brand-logo');
+  const headerSentinel = document.getElementById('header-scroll-sentinel');
+  if (headerLogo && headerSentinel) {
+    const setLogoVisible = (visible) => {
+      headerLogo.dataset.visible = visible ? 'true' : 'false';
+      if (visible) {
+        headerLogo.removeAttribute('aria-hidden');
+        headerLogo.removeAttribute('tabindex');
+      } else {
+        headerLogo.setAttribute('aria-hidden', 'true');
+        headerLogo.setAttribute('tabindex', '-1');
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const isScrolled = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+            setLogoVisible(isScrolled);
+          }
+        },
+        { threshold: 0 }
+      );
+      observer.observe(headerSentinel);
+    } else {
+      const onScroll = () => {
+        setLogoVisible(headerSentinel.getBoundingClientRect().bottom <= 0);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
   }
 </script>

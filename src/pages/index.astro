@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MotionReveal from '../components/MotionReveal.astro';
 import DecipherText from '../components/DecipherText.astro';
 import HeroAsciiBackground from '../components/HeroAsciiBackground.astro';
+import BrandLogo from '../components/BrandLogo.astro';
 import { getPublishedPosts, getPublishedProjects, isEhrSeriesPost } from '../lib/content';
 
 const allPosts = await getPublishedPosts();
@@ -194,14 +195,9 @@ const engagementModels = [
               <span class="text-ctp-subtext0">Delivery, Architecture &amp; Compliance</span>
             </span>
           </p>
-          <h1
-            class="hero-title-enter mt-6 text-4xl font-bold tracking-tight text-ctp-text sm:text-5xl sm:leading-[1.1]"
-          >
-            <span
-              class="bg-gradient-to-r from-ctp-text via-ctp-subtext1 to-ctp-overlay1 bg-clip-text text-transparent"
-            >
-              Keolo
-            </span>
+          <h1 class="hero-title-enter mt-6 text-ctp-text">
+            <BrandLogo height={48} class="block h-10 w-auto sm:h-12" decorative={true} />
+            <span class="sr-only">Keolo</span>
           </h1>
           <DecipherText
             class="mt-6 text-lg leading-relaxed text-ctp-overlay1 min-h-[8.5rem] sm:min-h-[6rem] lg:min-h-[3.5rem]"
@@ -365,9 +361,7 @@ const engagementModels = [
             <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">
               How I Work
             </p>
-            <h2 class="mt-1 text-2xl font-bold tracking-tight text-ctp-text">
-              Engagement Models
-            </h2>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-ctp-text">Engagement Models</h2>
           </div>
           <a href="/about/" class="text-sm font-medium text-ctp-subtext0 hover:text-ctp-text">
             More on About →
@@ -379,7 +373,9 @@ const engagementModels = [
             engagementModels.map((model) => (
               <div class="flex flex-col rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class={`text-xs font-semibold tracking-wider uppercase ${model.accentClass}`}>
+                  <span
+                    class={`text-xs font-semibold tracking-wider uppercase ${model.accentClass}`}
+                  >
                     {model.stage}
                   </span>
                   <span class="rounded-full bg-ctp-surface1 px-2.5 py-0.5 text-xs font-medium text-ctp-subtext1">
@@ -457,9 +453,7 @@ const engagementModels = [
       <MotionReveal class="mt-16 border-t border-ctp-surface0 pt-14">
         <div class="flex items-end justify-between gap-4">
           <div>
-            <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">
-              Impact
-            </p>
+            <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">Impact</p>
             <h2 class="mt-1 text-2xl font-bold tracking-tight text-ctp-text">Highlights</h2>
           </div>
         </div>

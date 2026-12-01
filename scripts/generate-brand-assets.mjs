@@ -55,7 +55,6 @@ const tmpDir = fs.mkdtempSync(path.join('/tmp', 'keolo-mark-'));
 function renderSvgToPng(svgContent, size, outPath, opaque = false) {
   const svgPath = path.join(tmpDir, `mark-${size}.svg`);
   fs.writeFileSync(svgPath, svgContent, 'utf8');
-  // Render at 4x density and downsample with Lanczos for crisp anti-aliasing
   const density = 96 * 4;
   const args = [
     '-background',
@@ -68,11 +67,8 @@ function renderSvgToPng(svgContent, size, outPath, opaque = false) {
     '-resize',
     `${size}x${size}`,
     ...(opaque ? ['-alpha', 'off'] : []),
-    `PNG32:${outPath}`,
+    opaque ? `PNG24:${outPath}` : `PNG32:${outPath}`,
   ];
-  if (opaque) {
-    args[args.length - 1] = `PNG24:${outPath}`;
-  }
   execFileSync(MAGICK_BIN, args, { stdio: 'inherit' });
 }
 
@@ -88,7 +84,6 @@ try {
   renderSvgToPng(svg48, 48, png48, false);
   renderSvgToPng(svg180, 180, png180, true);
 
-  // Build multi-resolution ICO from individually optically-tuned PNG frames
   execFileSync(MAGICK_BIN, [png16, png32, png48, icoPath], { stdio: 'inherit' });
 
   console.log('Generated brand assets:');

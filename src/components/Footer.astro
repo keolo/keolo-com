@@ -1,5 +1,5 @@
 ---
-import BrandMark from './BrandMark.astro';
+import BrandLogo from './BrandLogo.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -11,9 +11,8 @@ const year = new Date().getFullYear();
         class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
       >
         <div>
-          <div class="flex items-center gap-2 text-sm font-semibold text-ctp-text">
-            <BrandMark size={20} class="h-5 w-5 shrink-0" />
-            <span class="font-display">Keolo</span>
+          <div class="flex items-center text-ctp-text">
+            <BrandLogo height={22} class="h-5.5 w-auto shrink-0" />
           </div>
           <p class="mt-1.5 text-sm text-ctp-overlay1">
             Fractional CTO &amp; Partner at{' '}
