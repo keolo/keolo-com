@@ -67,7 +67,11 @@ status: COMPLETED
 - **Description**:
   Update `src/lib/__tests__/pele-diagrams.test.ts` to assert `--pele-bg: var(--color-ctp-mantle)` and update `src/lib/__tests__/site-build.test.ts` to assert `*-ctp-*` utility classes (`text-ctp-blue`, `text-ctp-teal`, `text-ctp-mauve`, `text-ctp-peach`, `border-ctp-surface0`, `text-ctp-overlay1`), `--color-ctp-surface0` HR styling, and Macchiato `<meta name="theme-color" content="#24273a" />`. Run `pnpm build` and `pnpm test`, and verify via grep that zero `mocha` references or Mocha-only hex values remain in `src/`, `astro.config.mjs`, `public/k-mark.svg`, and `scripts/generate-banners.mjs`.
 ### Acceptance Criteria
-  - [ ] `src/lib/__tests__/pele-diagrams.test.ts` and `src/lib/__tests__/site-build.test.ts` assert `--color-ctp-*` / `*-ctp-*` tokens and Macchiato theme metadata.
-  - [ ] `pnpm build` succeeds cleanly with zero errors.
-  - [ ] `pnpm test` passes 100% of unit and production-dist verification tests.
-  - [ ] Grep audit confirms zero leftover `mocha` tokens/classes or Mocha hex codes in `src/`, `astro.config.mjs`, `public/k-mark.svg`, and `scripts/generate-banners.mjs`.
+  - [x] `src/lib/__tests__/pele-diagrams.test.ts` and `src/lib/__tests__/site-build.test.ts` assert `--color-ctp-*` / `*-ctp-*` tokens and Macchiato theme metadata.
+  - [x] `pnpm build` succeeds cleanly with zero errors.
+  - [x] `pnpm test` passes 100% of unit and production-dist verification tests.
+  - [x] Grep audit confirms zero leftover `mocha` tokens/classes or Mocha hex codes in `src/`, `astro.config.mjs`, `public/k-mark.svg`, and `scripts/generate-banners.mjs`.
+
+```yaml
+status: COMPLETED
+```
