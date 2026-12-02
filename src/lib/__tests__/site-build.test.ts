@@ -240,6 +240,37 @@ describe('production dist output (when built)', () => {
   );
 
   it.skipIf(!hasDist)(
+    'prevents mobile Safari mid-word wrapping and cursor reflow jank in DecipherText',
+    () => {
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+      // Words are grouped in non-breaking .decipher-word spans
+      expect(indexHtml).toContain('class="decipher-word"');
+      expect(indexHtml).toMatch(/\.decipher-word(?:\[[^\]]+\])?\{[^}]*white-space:\s*nowrap/);
+
+      // Cursor is positioned out of text flow via absolute positioning & transform
+      expect(indexHtml).toMatch(/\.decipher-cursor(?:\[[^\]]+\])?\{[^}]*position:\s*absolute/);
+      expect(indexHtml).not.toContain('.after(cursor)');
+      expect(indexHtml).toContain('positionCursor');
+
+      // Text metrics and Safari text-size-adjust are locked
+      expect(indexHtml).toMatch(
+        /\.decipher-text(?:\[[^\]]+\])?\{[^}]*font-variant-ligatures:\s*none/
+      );
+      expect(indexHtml).toMatch(/\.decipher-text(?:\[[^\]]+\])?\{[^}]*font-kerning:\s*none/);
+      expect(indexHtml).toMatch(/\.decipher-text(?:\[[^\]]+\])?\{[^}]*text-size-adjust:\s*100%/);
+
+      // Scramble charset is alphanumeric-only (no UAX #14 line-breaking punctuation)
+      expect(indexHtml).toContain(
+        "const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';"
+      );
+
+      // Waits for webfont readiness before starting animation
+      expect(indexHtml).toContain('document.fonts.ready');
+    }
+  );
+
+  it.skipIf(!hasDist)(
     'verifies HeroAsciiBackground canvas component is mounted in index.html',
     () => {
       const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
