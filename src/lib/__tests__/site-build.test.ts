@@ -61,6 +61,24 @@ describe('Evolve case study sanitization', () => {
   });
 });
 
+describe('Alveron case study sanitization', () => {
+  it('ensures Alveron case study exists and is free of legacy names and internal IDs', () => {
+    const alveronPath = path.join(contentDir, 'projects', 'alveron.md');
+    expect(fs.existsSync(alveronPath)).toBe(true);
+
+    const content = fs.readFileSync(alveronPath, 'utf8');
+
+    // Frontmatter checks
+    expect(content).toContain("title: 'Alveron'");
+
+    // Prohibited strings
+    const prohibitedStrings = ['Aliveness Dev', 'aliveness-dev', '~/repos/', '/Users/', 'PES-'];
+    for (const prohibited of prohibitedStrings) {
+      expect(content).not.toContain(prohibited);
+    }
+  });
+});
+
 describe('production dist output (when built)', () => {
   const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
 
@@ -116,20 +134,25 @@ describe('production dist output (when built)', () => {
   it.skipIf(!hasDist)(
     'renders inline Pele SVGs with zero client-side Mermaid or Pele scripts',
     () => {
-      const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
-      expect(aboutHtml).toContain('<figure class="mermaid-diagram pele"');
-      expect(aboutHtml).toContain('<svg');
-      expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
-      expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+      const routesToCheck = [
+        path.join(distDir, 'about', 'index.html'),
+        path.join(distDir, 'projects', 'alveron', 'index.html'),
+      ];
 
-      // Ensure no escaped raw HTML tag artifacts in rendered diagrams (e.g. &lt;b&gt;, &lt;code&gt;, etc.)
-      // We check inside the <figure> blocks.
-      const figureMatches =
-        aboutHtml.match(/<figure class="mermaid-diagram pele"[\s\S]*?<\/figure>/g) || [];
-      expect(figureMatches.length).toBeGreaterThan(0);
-      for (const figure of figureMatches) {
-        expect(figure).not.toContain('&lt;');
-        expect(figure).not.toContain('&gt;');
+      for (const route of routesToCheck) {
+        const html = fs.readFileSync(route, 'utf8');
+        expect(html).toContain('<figure class="mermaid-diagram pele"');
+        expect(html).toContain('<svg');
+        expect(html.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
+        expect(html.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+
+        const figureMatches =
+          html.match(/<figure class="mermaid-diagram pele"[\s\S]*?<\/figure>/g) || [];
+        expect(figureMatches.length).toBeGreaterThan(0);
+        for (const figure of figureMatches) {
+          expect(figure).not.toContain('&lt;');
+          expect(figure).not.toContain('&gt;');
+        }
       }
     }
   );
@@ -463,7 +486,7 @@ describe('production dist output (when built)', () => {
     expect(projectsIndexHtml).toContain('Fractional CTO');
     expect(projectsIndexHtml).toContain('Executive Technical Advisor');
 
-    for (const slug of ['joyo', 'evolve', 'global-peace-yes', 'riiu']) {
+    for (const slug of ['alveron', 'joyo', 'evolve', 'global-peace-yes', 'riiu']) {
       const html = fs.readFileSync(path.join(distDir, 'projects', slug, 'index.html'), 'utf8');
       expect(html, `Missing executive summary on /projects/${slug}/`).toContain(
         'Executive project summary'

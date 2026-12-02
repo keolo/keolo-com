@@ -14,7 +14,7 @@ related: []
 ## Task T1: Create Alveron Cover Asset (`public/images/covers/alveron.webp`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: []
 blocks: [T2, T3]
 ```
@@ -23,9 +23,9 @@ blocks: [T2, T3]
 - **Description**:
   Create a dark-mode 16:10 cover image at `public/images/covers/alveron.webp` matching the Catppuccin Macchiato/Frappé visual aesthetic of `evolve.webp` and `joyo.webp`, representing Alveron's AI-native product engineering & multi-layer orchestration theme. Optimize file size (< 120KB WebP) for fast page loads and OpenGraph previews.
 ### Acceptance Criteria
-  - [ ] `public/images/covers/alveron.webp` exists and renders cleanly at 16:10 aspect ratio.
-  - [ ] Visual palette harmonizes with Catppuccin Macchiato/Frappé dark surfaces used across `keolo.com`.
-  - [ ] Asset loads with zero broken links in `ProjectLayout.astro`, `/projects/`, and `/`.
+  - [x] `public/images/covers/alveron.webp` exists and renders cleanly at 16:10 aspect ratio.
+  - [x] Visual palette harmonizes with Catppuccin Macchiato/Frappé dark surfaces used across `keolo.com`.
+  - [x] Asset loads with zero broken links in `ProjectLayout.astro`, `/projects/`, and `/`.
 
 ## Task T2: Author Alveron Project Case Study (`src/content/projects/alveron.md`)
 
