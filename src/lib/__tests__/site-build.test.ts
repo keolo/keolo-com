@@ -353,6 +353,46 @@ describe('production dist output (when built)', () => {
     expect(indexHtml).toMatch(/<noscript>[\s\S]*?\.hero-cta-enter\s*\{[^}]*opacity:\s*1/);
   });
 
+  it.skipIf(!hasDist)(
+    'starts hero Keolo logo animation 5s after CTA finishes and loops every 5s, while main nav logo animates on load',
+    () => {
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+      // Hero brand logo has id and unique hero-cursor-bar class
+      expect(indexHtml).toContain('id="hero-brand-logo"');
+      expect(indexHtml).toMatch(/id="hero-brand-logo"[\s\S]*?class="[^"]*brand-cursor-bar[^"]*"/);
+      expect(indexHtml).toMatch(/id="hero-brand-logo"[\s\S]*?class="[^"]*hero-cursor-bar[^"]*"/);
+
+      // Main nav logo has brand-cursor-bar but NOT hero-cursor-bar
+      expect(indexHtml).toMatch(/id="header-brand-logo"[\s\S]*?class="[^"]*brand-cursor-bar[^"]*"/);
+      expect(indexHtml).not.toMatch(
+        /id="header-brand-logo"[\s\S]*?class="[^"]*hero-cursor-bar[^"]*"/
+      );
+
+      // Standard brand cursor bar animates on load with 0.35s delay
+      expect(indexHtml).toMatch(
+        /\.brand-cursor-bar(?:\[[^\]]+\])?\s*\{[^}]*animation:[^;}]*keolo-cursor-blink/
+      );
+      expect(indexHtml).toMatch(/\.brand-cursor-bar(?:\[[^\]]+\])?\s*\{[^}]*\.?35s/);
+
+      // Hero cursor bar suppresses initial load animation
+      expect(indexHtml).toMatch(
+        /\.brand-cursor-bar(?:\[[^\]]+\])?\.hero-cursor-bar\s*\{[^}]*animation:\s*none/
+      );
+
+      // Hero animation triggers when is-animating class is active
+      expect(indexHtml).toMatch(/\.brand-cursor-bar(?:\[[^\]]+\])?\.hero-cursor-bar\.is-animating/);
+
+      // Script handles 5s delay after CTA animation and 5s looping interval
+      expect(indexHtml).toContain('startHeroLogoLoop');
+      expect(indexHtml).toContain('onCtaAnimationEnd');
+      expect(indexHtml).toMatch(
+        /logoStartTimer\s*=\s*setTimeout\s*\(\s*startHeroLogoLoop\s*,\s*5000\s*\)/
+      );
+      expect(indexHtml).toMatch(/logoLoopTimer\s*=\s*setTimeout\s*\(\s*runCycle\s*,\s*5000\s*\)/);
+    }
+  );
+
   it.skipIf(!hasDist)('verifies homepage sections order with highlights at the bottom', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     const projectsIndex = indexHtml.indexOf('Projects');

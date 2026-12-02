@@ -196,7 +196,12 @@ const engagementModels = [
             </span>
           </p>
           <h1 class="hero-title-enter mt-6 text-ctp-text">
-            <BrandLogo height={48} class="block h-10 w-auto sm:h-12" decorative={true} />
+            <BrandLogo
+              id="hero-brand-logo"
+              height={48}
+              class="block h-10 w-auto sm:h-12"
+              decorative={true}
+            />
             <span class="sr-only">Keolo</span>
           </h1>
           <DecipherText
@@ -649,15 +654,101 @@ const engagementModels = [
 
 <script is:inline>
   (() => {
-    function initHeroCta() {
-      const cta = document.getElementById('hero-cta-container');
-      if (!cta) return;
+    let logoStartTimer = null;
+    let logoLoopTimer = null;
+    let cycleFallbackTimer = null;
+    let ctaAnimFallbackTimer = null;
 
-      const showCta = () => {
-        cta.classList.add('is-visible');
+    function clearHeroTimers() {
+      if (logoStartTimer) clearTimeout(logoStartTimer);
+      if (logoLoopTimer) clearTimeout(logoLoopTimer);
+      if (cycleFallbackTimer) clearTimeout(cycleFallbackTimer);
+      if (ctaAnimFallbackTimer) clearTimeout(ctaAnimFallbackTimer);
+      logoStartTimer = null;
+      logoLoopTimer = null;
+      cycleFallbackTimer = null;
+      ctaAnimFallbackTimer = null;
+    }
+
+    function initHeroSequence() {
+      clearHeroTimers();
+
+      const cta = document.getElementById('hero-cta-container');
+      const heroLogoBar =
+        document.querySelector('#hero-brand-logo .brand-cursor-bar') ||
+        document.querySelector('.hero-title-enter .brand-cursor-bar');
+
+      const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Function to start looping the hero logo animation
+      function startHeroLogoLoop() {
+        if (!heroLogoBar || isReducedMotion) return;
+
+        function runCycle() {
+          heroLogoBar.classList.add('is-animating');
+
+          let ended = false;
+          const onAnimEnd = () => {
+            if (ended) return;
+            ended = true;
+            heroLogoBar.removeEventListener('animationend', onAnimEnd);
+            clearTimeout(cycleFallbackTimer);
+            heroLogoBar.classList.remove('is-animating');
+
+            // Loop between pause and animate every 5 seconds thereafter
+            logoLoopTimer = setTimeout(runCycle, 5000);
+          };
+
+          heroLogoBar.addEventListener('animationend', onAnimEnd, { once: true });
+          // Fallback if animationend doesn't fire (2.5s animation duration + 100ms)
+          cycleFallbackTimer = setTimeout(onAnimEnd, 2600);
+        }
+
+        runCycle();
+      }
+
+      // Function triggered when CTA buttons finish animating
+      let ctaAnimationFinished = false;
+      function onCtaAnimationEnd() {
+        if (ctaAnimationFinished) return;
+        ctaAnimationFinished = true;
+        if (cta) cta.removeEventListener('animationend', handleCtaEnd);
+        clearTimeout(ctaAnimFallbackTimer);
+
+        if (isReducedMotion) return;
+
+        // Start logo animation 5 seconds after CTA buttons finish animating
+        logoStartTimer = setTimeout(startHeroLogoLoop, 5000);
+      }
+
+      const handleCtaEnd = (e) => {
+        if (!cta || e.target === cta) {
+          onCtaAnimationEnd();
+        }
       };
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const showCta = () => {
+        if (!cta) return;
+        if (cta.classList.contains('is-visible')) {
+          onCtaAnimationEnd();
+          return;
+        }
+
+        cta.classList.add('is-visible');
+
+        if (isReducedMotion) {
+          onCtaAnimationEnd();
+          return;
+        }
+
+        cta.addEventListener('animationend', handleCtaEnd);
+        // Fallback for CTA animation (duration is 0.85s = 850ms)
+        ctaAnimFallbackTimer = setTimeout(onCtaAnimationEnd, 950);
+      };
+
+      if (!cta) return;
+
+      if (isReducedMotion) {
         showCta();
         return;
       }
@@ -671,7 +762,8 @@ const engagementModels = [
       window.addEventListener('decipher:complete', showCta, { once: true });
     }
 
-    initHeroCta();
-    document.addEventListener('astro:page-load', initHeroCta);
+    initHeroSequence();
+    document.addEventListener('astro:page-load', initHeroSequence);
+    document.addEventListener('astro:before-swap', clearHeroTimers);
   })();
 </script>
