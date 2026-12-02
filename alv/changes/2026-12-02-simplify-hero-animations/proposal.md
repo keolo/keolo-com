@@ -16,7 +16,7 @@ related:
 
 ## Problem Statement
 
-The homepage hero section (`src/pages/index.astro`, `src/components/DecipherText.astro`, `src/components/BrandLogo.astro`) currently layers too many competing animations on top of the live ambient ASCII background (`HeroAsciiBackground.astro`). A direct audit of the current implementation reveals seven simultaneous or chained motion behaviors competing for the visitor's attention:
+The homepage hero section (`src/pages/index.astro`, `src/components/DecipherText.astro`, `src/components/BrandLogo.astro`) currently layers too many competing animations on top of the live ambient ASCII background (`HeroAsciiBackground.astro`) [F1]. A direct audit of the current implementation reveals seven simultaneous or chained motion behaviors competing for the visitor's attention [F1]:
 
 1. **Ambient Canvas Background (`HeroAsciiBackground.astro`)**: Continuous full-bleed ASCII canvas animation (`RAIN` / `LIFE` / etc.) already supplies atmospheric motion.
 2. **Character-by-Character Scramble & Typewriter (`DecipherText.astro`)**: Waits 280ms + webfont load, then types out ~120 characters over ~2.5s with a moving block cursor, a `requestAnimationFrame` glyph-scrambling loop, and a 1.8s post-completion cursor blink. Visitors cannot comfortably read the core value proposition or click a CTA until ~3+ seconds after landing.
@@ -27,7 +27,7 @@ The homepage hero section (`src/pages/index.astro`, `src/components/DecipherText
 
 ## Best-Practice Design Direction
 
-Following modern executive / B2B web motion best practices (2025–2026):
+Following modern executive / B2B web motion best practices (2025–2026) [assumption: calm, editorial motion with a single continuous ambient focal point improves executive readability and conversion over multi-stage typewriter effects]:
 
 - **One focal continuous motion**: Let `HeroAsciiBackground` be the sole continuous atmospheric animation in the hero. Everything inside the hero text card should feel calm, editorial, and authoritative.
 - **Instant LCP & Scannable Value Proposition**: Remove the typewriter/glyph-scramble `DecipherText` animation from the hero. Render the tagline and subline immediately as clean, semantic typography (preserving the exact copy, `font-mono` styling, and Catppuccin accent highlights on `roadmap`, `reliable releases`, and `Aliveness Ventures`) so the message is legible within <400ms with zero mid-typing reflow or `min-h` layout hacks.
@@ -69,3 +69,18 @@ Replacing the noisy multi-stage hero text/logo animations with a calm two-beat e
 - Changes to `HeroAsciiBackground.astro` canvas modes (`RAIN`, `LIFE`, etc.) or top-right switcher functionality.
 - Copywriting changes to the hero tagline, badge text, or CTA labels/URLs.
 - Below-the-fold `MotionReveal` / `scroll-reveal.ts` behavior or `Footer` reveal mechanics.
+
+## Success Metrics
+
+| Metric | Baseline | Target | Verification |
+|---|---|---|---|
+| Hero time-to-read & time-to-CTA | ~3.8s (`DecipherText` scramble + delay) [F1] | `< 1.0s` total two-beat reveal (`<= 450ms` copy legible) | CSS animation timing audit + `site-build.test.ts` |
+| Looping animations inside hero card/chrome | 2 (`startHeroLogoLoop`, `heroScrollFloat`) [F1] | 0 (only `HeroAsciiBackground` runs continuously) | HTML/CSS assertions in `site-build.test.ts` |
+| `BrandLogo` cursor-blink scope | 3 locations (hero, header, footer; auto-plays off-screen) [F1] | 1 location (`Header.astro` only, triggered on scroll/viewport entry) | `site-build.test.ts` assertions on hero, header, footer |
+| Accessibility & no-JS fallback | Partial (`<noscript>` + reduced motion) | 100% static visibility under `prefers-reduced-motion: reduce` and `<noscript>` | `site-build.test.ts` + manual verification |
+| Build & test health | Passing | `npm run build` and `npm test` 100% green | CI / local Vitest suite |
+
+## Evidence Sources
+
+- **[F1]** Direct codebase audit of `src/pages/index.astro`, `src/components/DecipherText.astro`, `src/components/BrandLogo.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, and `src/lib/__tests__/site-build.test.ts`.
+- **[F2]** Existing hero architecture and prior change specs in `alv/changes/archive/` documenting `HeroAsciiBackground.astro` and Catppuccin styling constraints.

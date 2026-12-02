@@ -73,3 +73,14 @@ This specification defines the simplified, executive-grade motion behavior for t
   - Hero badge and CTA container include the staged reveal classes, CSS animation, `prefers-reduced-motion` override, and `<noscript>` safety
   - Main nav `#header-brand-logo` contains `.brand-cursor-bar`, does NOT auto-play without `.is-animating`, and wires scroll/intersection triggering in `Header.astro`
   - Footer `BrandLogo` does NOT contain `.brand-cursor-bar`.
+
+---
+
+## Appendix A: Decision Log
+
+| # | Decision | Selected Option | Rationale |
+|---|---|---|---|
+| D1 | Hero Value-Proposition Rendering | Static semantic typography with single GPU-composited Beat 1 entrance (`<= 450ms`), removing `DecipherText` | Eliminates ~3s typewriter/scramble delay and mid-typing reflow so visitors can read the core message immediately while `HeroAsciiBackground` provides the sole continuous motion. |
+| D2 | Hero Badge & CTA Reveal | Staged Beat 2 CSS reveal (`~350–850ms`) without hover or scroll gating | Keeps the opening frame uncluttered and focused on the brand + copy without harming touch/mobile discoverability, keyboard navigation, or conversion. |
+| D3 | `BrandLogo` Animation Scope | Default static (`animate = false`); opt-in (`animate={true}`) exclusively on main navigation `Header.astro` | Stops distracting infinite cursor loops inside the hero card and off-screen animations in the footer, focusing the signature delight where visitors actually encounter it. |
+| D4 | Main Nav Logo Trigger & Fallbacks | Class-triggered `.is-animating` on scroll visibility transition (homepage) or `IntersectionObserver` entry (subpages), with `prefers-reduced-motion` and `<noscript>` parity | Ensures the nav logo animation plays visibly when entering the viewport rather than completing invisibly off-screen on page load, while preserving full accessibility. |
