@@ -4,9 +4,16 @@ interface Props {
   variant?: 'color' | 'monochrome';
   class?: string;
   decorative?: boolean;
+  animate?: boolean;
 }
 
-const { size = 24, variant = 'color', class: className = '', decorative = true } = Astro.props;
+const {
+  size = 24,
+  variant = 'color',
+  class: className = '',
+  decorative = true,
+  animate = false,
+} = Astro.props;
 
 // Select optically-tuned geometry based on rendered pixel size:
 // - micro (<=20px): slightly heavier strokes and wider negative-space gap for crisp legibility
@@ -25,12 +32,19 @@ const chevronClass = variant === 'color' ? 'fill-ctp-blue' : 'fill-current';
       width={size}
       height={size}
       fill="none"
-      class={className}
+      class:list={['overflow-visible', className]}
       aria-hidden={decorative ? 'true' : undefined}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : 'Keolo mark'}
     >
-      <rect x="2.5" y="2" width="3.5" height="16" rx="0.75" class={pillarClass} />
+      <rect
+        x="2.5"
+        y="2"
+        width="3.5"
+        height="16"
+        rx="0.75"
+        class:list={[pillarClass, animate && 'brand-cursor-bar']}
+      />
       <path d="M12.6 2H17.2L11.6 10L17.2 18H12.6L7.4 10L12.6 2Z" class={chevronClass} />
     </svg>
   ) : opticalTier === 'standard' ? (
@@ -40,12 +54,19 @@ const chevronClass = variant === 'color' ? 'fill-ctp-blue' : 'fill-current';
       width={size}
       height={size}
       fill="none"
-      class={className}
+      class:list={['overflow-visible', className]}
       aria-hidden={decorative ? 'true' : undefined}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : 'Keolo mark'}
     >
-      <rect x="5" y="4" width="5" height="24" rx="1" class={pillarClass} />
+      <rect
+        x="5"
+        y="4"
+        width="5"
+        height="24"
+        rx="1"
+        class:list={[pillarClass, animate && 'brand-cursor-bar']}
+      />
       <path
         d="M20.1 4.75Q20.6 4 21.5 4H25.9Q26.8 4 26.3 4.75L18.75 15.5Q18.4 16 18.75 16.5L26.3 27.25Q26.8 28 25.9 28H21.5Q20.6 28 20.1 27.25L12.7 16.75Q12.2 16 12.7 15.25Z"
         class={chevronClass}
@@ -58,12 +79,19 @@ const chevronClass = variant === 'color' ? 'fill-ctp-blue' : 'fill-current';
       width={size}
       height={size}
       fill="none"
-      class={className}
+      class:list={['overflow-visible', className]}
       aria-hidden={decorative ? 'true' : undefined}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : 'Keolo mark'}
     >
-      <rect x="10" y="8" width="10" height="48" rx="2" class={pillarClass} />
+      <rect
+        x="10"
+        y="8"
+        width="10"
+        height="48"
+        rx="2"
+        class:list={[pillarClass, animate && 'brand-cursor-bar']}
+      />
       <path
         d="M40.17 9.47Q41.2 8 43 8H51.8Q53.6 8 52.57 9.47L37.49 31.02Q36.8 32 37.49 32.98L52.57 54.53Q53.6 56 51.8 56H43Q41.2 56 40.17 54.53L25.43 33.47Q24.4 32 25.43 30.53Z"
         class={chevronClass}
@@ -71,3 +99,80 @@ const chevronClass = variant === 'color' ? 'fill-ctp-blue' : 'fill-current';
     </svg>
   )
 }
+
+<style>
+  .brand-cursor-bar {
+    animation: keolo-cursor-blink 2.5s ease-in-out 0.35s both;
+  }
+
+  @keyframes keolo-cursor-blink {
+    0% {
+      opacity: 1;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    3% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    12% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    15% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    27% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    30% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    42% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    45% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    57% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    60% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    72% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    75% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    87% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    90% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-cursor-bar {
+      animation: none !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+  }
+</style>

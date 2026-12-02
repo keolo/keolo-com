@@ -317,6 +317,23 @@ describe('production dist output (when built)', () => {
     }
   );
 
+  it.skipIf(!hasDist)(
+    'animates the vertical bar in the "K" of the Keolo logo with cursor blinking and subtle glow',
+    () => {
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+      // The vertical bar rect in the K has the cursor bar class
+      expect(indexHtml).toMatch(/<rect[^>]*class="[^"]*brand-cursor-bar[^"]*"[^>]*>/);
+
+      // Keyframes define blinking and subtle glow with drop-shadow
+      expect(indexHtml).toContain('keolo-cursor-blink');
+      expect(indexHtml).toContain('drop-shadow');
+
+      // Reduced motion fallback is present
+      expect(indexHtml).toContain('prefers-reduced-motion:reduce');
+    }
+  );
+
   it.skipIf(!hasDist)('verifies homepage sections order with highlights at the bottom', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     const projectsIndex = indexHtml.indexOf('Projects');
