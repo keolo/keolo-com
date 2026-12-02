@@ -1,11 +1,11 @@
 ---
-title: 'Startup Engineering Metrics Simplified'
+title: 'Startup engineering metrics simplified'
 draft: false
 hiddenInHomeList: true
 weight: 10
 ---
 
-# The No-BS Engineering Dashboard for Early-Stage Startups
+# The no-BS engineering dashboard for early-stage startups
 
 You’ve just hit 15 engineers. The product is finding market fit, the codebase is growing faster than your test coverage, and your CEO just Slack’d you: _“Hey, we need better visibility. Can we get an engineering dashboard going?”_
 
@@ -27,7 +27,7 @@ Here is the anti-bureaucracy, high-impact framework for measuring early-stage en
 
 ---
 
-## 1. Delivery (The DORA subset)
+## 1. Delivery (the DORA subset)
 
 These metrics tell you one simple thing: _Are we able to move quickly?_
 
@@ -57,7 +57,7 @@ Keep it brutal, keep it honest.
 
 ---
 
-## 3. Developer Experience (DevEx)
+## 3. Developer experience (DevEx)
 
 Please do not over-instrument this. You don't need spyware to know if your devs are happy.
 
@@ -75,7 +75,7 @@ A two-minute survey will reveal bottlenecks, broken CI pipelines, and meeting-ov
 
 ---
 
-## 4. Product Impact
+## 4. Product impact
 
 This is where 90% of engineering dashboards fall flat.
 
@@ -91,7 +91,7 @@ Without this layer, it is dangerously easy for an engineering team to celebrate 
 
 ---
 
-## 5. Business Impact
+## 5. Business impact
 
 Connecting engineering effort directly to business outcomes is where engineering leaders transition from managing a cost center to driving strategic value. You must be able to answer: _Is our engineering effort actually moving top-line revenue, reducing operational expenses, or multiplying organizational efficiency?_
 
@@ -125,7 +125,7 @@ Measuring features shipped without tracking their business return creates a fals
 
 ---
 
-## The Founder’s Dashboard
+## The founder’s dashboard
 
 If I were setting up an engineering dashboard for a Series A startup tomorrow, it would look something like this:
 
@@ -142,7 +142,7 @@ If I were setting up an engineering dashboard for a Series A startup tomorrow, i
 
 That’s it. It’s enough to spot trends, celebrate wins, and catch systemic issues without overwhelming the team with data-entry chores.
 
-## The "Avoid" List
+## The "avoid" list
 
 Some metrics sound fantastic in a boardroom but are actively toxic to engineering culture. They incentivize the wrong behaviors, encourage gaming the system, and destroy morale.
 
@@ -158,7 +158,7 @@ Avoid these at all costs:
 
 These are _activity_ metrics, not _outcome_ metrics. Measure these, and your developers will happily write shorter, messier PRs, commit every 10 minutes, and write verbose code just to make the chart go up to the right.
 
-## The Golden Ratio
+## The golden ratio
 
 If you're going to take one practical principle away from this for your early-stage startup, use this rule of thumb:
 

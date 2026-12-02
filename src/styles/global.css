@@ -2,7 +2,7 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-display: 'Outfit', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans:
     'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     sans-serif;
@@ -81,9 +81,6 @@
   h6,
   .font-display {
     font-family: var(--font-display);
-    font-variation-settings:
-      'SOFT' 40,
-      'WONK' 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -129,10 +126,12 @@
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .reveal-on-scroll.is-visible {

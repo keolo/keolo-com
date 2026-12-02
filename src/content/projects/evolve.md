@@ -30,7 +30,7 @@ Evolve's engineering team had proven the core biosensing and VR concept, but lea
 
 The core challenge was translating complex, low-level systems risks into clear executive decisions: separating what was already working from what threatened pilot reliability, compliance, and delivery timelines—without derailing engineering momentum.
 
-## Diagnostic Methodology
+## Diagnostic methodology
 
 Rather than advising from slide decks, I embedded with both executive leadership and engineering over four weeks to audit the platform across three pillars:
 
@@ -82,7 +82,7 @@ flowchart TD
     style ORG fill:#5b5169,stroke:#f4b8e4,stroke-width:2px,color:#c6d0f5
 ```
 
-## Strategic Recommendations
+## Strategic recommendations
 
 The diagnostic confirmed that Evolve's technical core was solid while surfacing four high-priority areas requiring hardening before commercial pilots: **Reliability**, **Security & Privacy**, **Data Export Scalability**, and **Observability**.
 
@@ -102,7 +102,7 @@ timeline
     Days 61–90+ : Platform Scale : Full self-service workflows, async exports & full task battery
 ```
 
-## Areas Assessed
+## Areas assessed
 
 - **Biosensing & Simulation:** Multimodal sensor streams (EEG, PPG, eye tracking), Unity, C#, real-time signal processing
 - **Cloud & Data Pipelines:** WebSocket telemetry ingest, time-series storage, asynchronous export queues, operator web applications

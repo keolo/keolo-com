@@ -1,6 +1,6 @@
 # keolo.com
 
-Personal website for **Keolo**, Managing Partner & Fractional CTO at [Aliveness Ventures](https://aliveness.ventures), built with [Astro](https://astro.build/), [Tailwind CSS v4](https://tailwindcss.com/), and build-time [Pele](https://pele.run/) SVG rendering.
+Website for **Keolo**, Fractional CTO & Partner at [Aliveness Ventures](https://aliveness.ventures), built with [Astro](https://astro.build/), [Tailwind CSS v4](https://tailwindcss.com/), and build-time [Pele](https://pele.run/) SVG rendering.
 
 ## Prerequisites
 
@@ -21,8 +21,8 @@ alv run
 alv maintain
 # or: make maintain
 
-# Run unit & integration tests
-pnpm test
+# Optional
+# --------
 
 # Production build (outputs to dist/)
 make build

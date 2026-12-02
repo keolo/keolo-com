@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <style>
+    .badge { fill: #232634; stroke: #414559; }
+    @media (prefers-color-scheme: light) {
+      .badge { fill: #292c3c; stroke: #232634; }
+    }
+  </style>
+  <rect class="badge" x="0.75" y="0.75" width="30.5" height="30.5" rx="7.5" stroke-width="1.5" />
+  <rect x="7" y="6" width="4" height="20" rx="1" fill="#c6d0f5" />
+  <path
+    d="M19.4 6.7Q19.9 6 20.75 6H24.65Q25.5 6 25 6.7L18.55 15.55Q18.2 16 18.55 16.45L25 25.3Q25.5 26 24.65 26H20.75Q19.9 26 19.4 25.3L13.15 16.7Q12.6 16 13.15 15.3Z"
+    fill="#8caaee"
+  />
+</svg>

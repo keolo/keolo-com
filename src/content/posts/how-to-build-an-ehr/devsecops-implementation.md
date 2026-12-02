@@ -34,11 +34,11 @@ This will create a new GCP Service Account with the necessary permissions to acc
 
 > We'll use these variables in our GitLab CI/CD pipeline to authenticate with GCP and deploy our infrastructure.
 
-## Create a new Gitpod Workspace
+## Create a new Gitpod workspace
 
 Create a new Gitpod workspace associated with your GitLab repository.
 
-## Configure Infrastructure
+## Configure infrastructure
 
 Create a new Terraform configuration file `main.tf` in your GitLab repository.
 
@@ -51,7 +51,7 @@ provider "google" {
 ```
 -->
 
-## GitHub Integration
+## GitHub integration
 
 - [Connect to a GitHub Repository](https://cloud.google.com/build/docs/automating-builds/github/connect-repo-github?generation=2nd-gen)
 - [Required IAM Permissions](https://cloud.google.com/build/docs/automating-builds/github/connect-repo-github?generation=2nd-gen#iam_perms) (I needed to add the time condition to make these permissions temporary, please set to a reasonable time)

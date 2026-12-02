@@ -1,5 +1,5 @@
 ---
-title: 'Spec-Driven Development - Why AI Coding Needs Specs, Not Better Prompts'
+title: 'Spec-driven development - why AI coding needs specs, not better prompts'
 draft: false
 weight: 2
 description: 'Prompting LLMs from raw feature ideas leads to hallucinated scope and regression churn. Here is how the Plan-Build-Learn spec-driven workflow turns intent into working code.'
@@ -15,7 +15,7 @@ Better prompt engineering won't solve this. When context is fuzzy, models halluc
 
 ---
 
-## The Spec-Driven Workflow
+## The spec-driven workflow
 
 Instead of running off ad-hoc chat threads, Spec-Driven Development breaks delivery into three stages:
 
@@ -35,7 +35,7 @@ Each stage produces a clear contract for the next, separated by gates that catch
 
 ---
 
-## 1. Plan: From Intent to Ready Tasks
+## 1. Plan: from intent to ready tasks
 
 The **Plan** stage turns vague ideas into testable contracts. Before generating code, planning steps through four distinct checkpoints:
 
@@ -55,7 +55,7 @@ flowchart TD
     style Ready fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
-### Clarify Intent & Scope (Proposal / PRD)
+### Clarify intent & scope (proposal / PRD)
 
 Before touching APIs or database schemas, write down what you actually want to achieve: the problem, who it affects, constraints, and how you will measure success.
 
@@ -69,7 +69,7 @@ Before touching APIs or database schemas, write down what you actually want to a
 
 Keep implementation details out of this document. No CSS variables, state managers, or schema migrations yet. You want clear agreement on the "why" and explicit non-goals to keep scope tight.
 
-### Behavioral Specs & Architecture (`spec.md` & `design.md`)
+### Behavioral specs & architecture (`spec.md` & `design.md`)
 
 Next, turn product intent into behavioral contracts and system architecture.
 
@@ -95,7 +95,7 @@ Match ceremony to the risk (**progressive rigor**):
 - **Micro Tier (`tier: micro`)**: For bug fixes or simple UI tweaks, collapse requirements and tasks into a single `spec.md`.
 - **Standard & Major Tiers (`tier: standard` / `tier: major`)**: For multi-system changes or architectural updates, keep artifacts separate (`proposal.md`, `spec.md`, `design.md`, `tasks.md`) and document key choices in Decision Records.
 
-### Slicing Vertical Tasks (`tasks.md`)
+### Slicing vertical tasks (`tasks.md`)
 
 Once the specification is solid, break the work down into a dependency-ordered list of tasks (a DAG):
 
@@ -115,7 +115,7 @@ Once the specification is solid, break the work down into a dependency-ordered l
 
 Slice tasks vertically through UI, business logic, and storage—avoid horizontal "DB-only" or "styling-only" PRs. Declaring explicit dependencies (`blocked_by`) stops an AI from jumping ahead before the groundwork exists.
 
-### Definition of Ready (DoR)
+### Definition of ready (DoR)
 
 Planning stops cold at the **Definition of Ready (DoR)** gate. Before opening an editor or kicking off a prompt:
 
@@ -128,7 +128,7 @@ This pause is intentional. You don't create branches, dirty git trees, or burn t
 
 ---
 
-## 2. Build: Test-Driven Implementation & Trunk Safety
+## 2. Build: test-driven implementation & trunk safety
 
 Once a change clears DoR, execution moves to **Build**. Here, specifications become executable test suites.
 
@@ -148,13 +148,13 @@ flowchart TD
     style PR fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
-### Isolated Worktrees & Topological Ordering
+### Isolated worktrees & topological ordering
 
 Letting an AI write code directly in your active working branch is a quick way to accumulate git noise and untracked files. Check out an isolated Git worktree for each task (`feature/<slug>`).
 
 Respect task dependencies. If `T2` depends on `T1`, don't attempt `T2` until `T1` is merged and verified. Keeping the order strict keeps context clean.
 
-### Why TDD Matters Even More with AI
+### Why TDD matters even more with AI
 
 With an isolated worktree and a clear task, **Test-Driven Development (TDD)** becomes your safety harness:
 
@@ -179,7 +179,7 @@ When you tell an LLM "build feature X," it gives you code that compiles and look
 - **Fast feedback**: The agent iterates in red-green cycles, fixing bugs against real compiler errors and test assertions.
 - **Contained scope**: Because the tests verify exact requirements, the model is much less likely to wander off and rewrite untouched subsystems.
 
-### Definition of Done (DoD)
+### Definition of done (DoD)
 
 Before opening a PR or merging into trunk, the branch must pass the **Definition of Done (DoD)**:
 
@@ -191,7 +191,7 @@ Keep PRs small. Land each completed task directly into trunk behind a flag inste
 
 ---
 
-## 3. Learn: Telemetry, Knowledge & Archival
+## 3. Learn: telemetry, knowledge & archival
 
 Deploying code isn't where things end. The **Learn** stage connects real-world production results back to your next round of planning.
 
@@ -211,7 +211,7 @@ flowchart TD
     style NextPlan fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
-### Measure Against the Original Hypothesis
+### Measure against the original hypothesis
 
 Once code is in production and rolls out behind a flag, check whether it actually delivered on the proposal:
 
@@ -221,7 +221,7 @@ Once code is in production and rolls out behind a flag, check whether it actuall
 
 If numbers tank or errors spike, turn the flag off. When you measure early, you don't have to guess whether a feature worked.
 
-### Save What You Learned (OKF)
+### Save what you learned (OKF)
 
 Every non-trivial build exposes subtle surprises: browser-specific layout glitches, auth token edge cases, or caching caveats.
 Usually, those discoveries get buried in squashed PR comments or lost in transient chat logs.
@@ -243,7 +243,7 @@ Client-side theme preferences must be synchronized with root HTML classes prior 
 
 Writing down invariants gives both teammates and future AI runs immediate context, preventing them from making the same mistakes twice.
 
-### Archive and Feed the Next Cycle
+### Archive and feed the next cycle
 
 Finally, move completed change specs from `specs/changes/` into `specs/archive/`, marking tasks finished and capturing timestamps.
 
@@ -251,7 +251,7 @@ What you learn from metrics, bugs, and user feedback feeds directly into your ne
 
 ---
 
-## Building a System, Not Chasing Prompts
+## Building a system, not chasing prompts
 
 Most teams adopting AI code ad hoc: pasting snippets into chat prompts, fighting with models over hallucinated imports, and hoping the bot remembers yesterday's architectural decisions.
 
