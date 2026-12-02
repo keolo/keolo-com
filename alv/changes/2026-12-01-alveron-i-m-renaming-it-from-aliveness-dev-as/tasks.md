@@ -30,7 +30,7 @@ blocks: [T2, T3]
 ## Task T2: Author Alveron Project Case Study (`src/content/projects/alveron.md`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3, T4, T5]
 ```
@@ -39,10 +39,10 @@ blocks: [T3, T4, T5]
 - **Description**:
   Create `src/content/projects/alveron.md` conforming to `src/content.config.ts` (`title: 'Alveron'`, `draft: false`, `weight: 10`, `role`, `stage`, `timeline`, `outcome`, `cover`, `tags`). Write an executive-grade narrative covering the problem, 5-layer knowledge-grounded lifecycle, Go CLI/TUI & Git worktree isolation, Google CEL bifurcated policy gates, Restate durable workflows, Microsandbox hardware microVM isolation, Protobuf/gRPC contracts, modular agent skills, stack, and outcomes. Embed two Pele-compatible ` ```mermaid ` diagrams using plain `\n` labels and Catppuccin styling. Enforce strict rebrand sanitization (zero `"Aliveness Dev"`, `aliveness-dev`, local paths, or private Linear IDs).
 ### Acceptance Criteria
-  - [ ] `src/content/projects/alveron.md` passes `astro check` with zero schema errors.
-  - [ ] Executive metadata (`role`, `stage`, `timeline`, `outcome`) populates `Executive project summary` in `ProjectLayout.astro`.
-  - [ ] Both ` ```mermaid ` blocks compile via Pele into inline `<svg>` elements with zero escaped HTML tags and zero client-side JS.
-  - [ ] Zero occurrences of `"Aliveness Dev"`, `aliveness-dev`, `~/repos/`, or internal Linear IDs (`PES-*`) appear in the file.
+  - [x] `src/content/projects/alveron.md` passes `astro check` with zero schema errors.
+  - [x] Executive metadata (`role`, `stage`, `timeline`, `outcome`) populates `Executive project summary` in `ProjectLayout.astro`.
+  - [x] Both ` ```mermaid ` blocks compile via Pele into inline `<svg>` elements with zero escaped HTML tags and zero client-side JS.
+  - [x] Zero occurrences of `"Aliveness Dev"`, `aliveness-dev`, `~/repos/`, or internal Linear IDs (`PES-*`) appear in the file.
 
 ## Task T3: Configure 4-Card Featured Homepage Grid & Update Projects Metadata
 
