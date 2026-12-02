@@ -47,7 +47,7 @@ blocks: [T3, T4, T5]
 ## Task T3: Configure 4-Card Featured Homepage Grid & Update Projects Metadata
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T2]
 blocks: [T4, T5]
 ```
@@ -56,10 +56,10 @@ blocks: [T4, T5]
 - **Description**:
   Update `src/pages/index.astro` so the featured Selected Work section remains 4 cards (`projects.slice(0, 4)`), displaying the top 4 weight-sorted projects (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a symmetrical 2×2 grid with the "All projects →" link pointing to `/projects/`. Update `src/pages/projects/index.astro` to display the full 5-project catalog and update `<BaseLayout description="...">` to include `Alveron`.
 ### Acceptance Criteria
-  - [ ] Homepage `/` Selected Work displays exactly 4 featured cards (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a balanced 2×2 grid.
-  - [ ] `/projects/` displays all 5 projects with executive role and outcome badges.
-  - [ ] `src/pages/projects/index.astro` meta description lists `Alveron` alongside the other four case studies.
-  - [ ] Hover transitions, typography, and WCAG AA contrast remain consistent with existing project cards.
+  - [x] Homepage `/` Selected Work displays exactly 4 featured cards (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a balanced 2×2 grid.
+  - [x] `/projects/` displays all 5 projects with executive role and outcome badges.
+  - [x] `src/pages/projects/index.astro` meta description lists `Alveron` alongside the other four case studies.
+  - [x] Hover transitions, typography, and WCAG AA contrast remain consistent with existing project cards.
 
 ## Task T4: Verify SEO, Sitemap, and LLM Index Syndication
 
