@@ -61,6 +61,24 @@ describe('Evolve case study sanitization', () => {
   });
 });
 
+describe('Alveron case study sanitization', () => {
+  it('ensures Alveron case study exists and is free of legacy names and internal IDs', () => {
+    const alveronPath = path.join(contentDir, 'projects', 'alveron.md');
+    expect(fs.existsSync(alveronPath)).toBe(true);
+
+    const content = fs.readFileSync(alveronPath, 'utf8');
+
+    // Frontmatter checks
+    expect(content).toContain("title: 'Alveron'");
+
+    // Prohibited strings
+    const prohibitedStrings = ['Aliveness Dev', 'aliveness-dev', '~/repos/', '/Users/', 'PES-'];
+    for (const prohibited of prohibitedStrings) {
+      expect(content).not.toContain(prohibited);
+    }
+  });
+});
+
 describe('production dist output (when built)', () => {
   const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
 
@@ -116,20 +134,25 @@ describe('production dist output (when built)', () => {
   it.skipIf(!hasDist)(
     'renders inline Pele SVGs with zero client-side Mermaid or Pele scripts',
     () => {
-      const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
-      expect(aboutHtml).toContain('<figure class="mermaid-diagram pele"');
-      expect(aboutHtml).toContain('<svg');
-      expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
-      expect(aboutHtml.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+      const routesToCheck = [
+        path.join(distDir, 'about', 'index.html'),
+        path.join(distDir, 'projects', 'alveron', 'index.html'),
+      ];
 
-      // Ensure no escaped raw HTML tag artifacts in rendered diagrams (e.g. &lt;b&gt;, &lt;code&gt;, etc.)
-      // We check inside the <figure> blocks.
-      const figureMatches =
-        aboutHtml.match(/<figure class="mermaid-diagram pele"[\s\S]*?<\/figure>/g) || [];
-      expect(figureMatches.length).toBeGreaterThan(0);
-      for (const figure of figureMatches) {
-        expect(figure).not.toContain('&lt;');
-        expect(figure).not.toContain('&gt;');
+      for (const route of routesToCheck) {
+        const html = fs.readFileSync(route, 'utf8');
+        expect(html).toContain('<figure class="mermaid-diagram pele"');
+        expect(html).toContain('<svg');
+        expect(html.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
+        expect(html.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+
+        const figureMatches =
+          html.match(/<figure class="mermaid-diagram pele"[\s\S]*?<\/figure>/g) || [];
+        expect(figureMatches.length).toBeGreaterThan(0);
+        for (const figure of figureMatches) {
+          expect(figure).not.toContain('&lt;');
+          expect(figure).not.toContain('&gt;');
+        }
       }
     }
   );
@@ -217,6 +240,37 @@ describe('production dist output (when built)', () => {
   );
 
   it.skipIf(!hasDist)(
+    'prevents mobile Safari mid-word wrapping and cursor reflow jank in DecipherText',
+    () => {
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+      // Words are grouped in non-breaking .decipher-word spans
+      expect(indexHtml).toContain('class="decipher-word"');
+      expect(indexHtml).toMatch(/\.decipher-word(?:\[[^\]]+\])?\{[^}]*white-space:\s*nowrap/);
+
+      // Cursor is positioned out of text flow via absolute positioning & transform
+      expect(indexHtml).toMatch(/\.decipher-cursor(?:\[[^\]]+\])?\{[^}]*position:\s*absolute/);
+      expect(indexHtml).not.toContain('.after(cursor)');
+      expect(indexHtml).toContain('positionCursor');
+
+      // Text metrics and Safari text-size-adjust are locked
+      expect(indexHtml).toMatch(
+        /\.decipher-text(?:\[[^\]]+\])?\{[^}]*font-variant-ligatures:\s*none/
+      );
+      expect(indexHtml).toMatch(/\.decipher-text(?:\[[^\]]+\])?\{[^}]*font-kerning:\s*none/);
+      expect(indexHtml).toMatch(/\.decipher-text(?:\[[^\]]+\])?\{[^}]*text-size-adjust:\s*100%/);
+
+      // Scramble charset is alphanumeric-only (no UAX #14 line-breaking punctuation)
+      expect(indexHtml).toContain(
+        "const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';"
+      );
+
+      // Waits for webfont readiness before starting animation
+      expect(indexHtml).toContain('document.fonts.ready');
+    }
+  );
+
+  it.skipIf(!hasDist)(
     'verifies HeroAsciiBackground canvas component is mounted in index.html',
     () => {
       const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
@@ -291,6 +345,82 @@ describe('production dist output (when built)', () => {
 
       // Outfit Google Font loaded for headings
       expect(indexHtml).toContain('family=Outfit');
+    }
+  );
+
+  it.skipIf(!hasDist)(
+    'animates the vertical bar in the "K" of the Keolo logo with cursor blinking and subtle glow',
+    () => {
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+      // The vertical bar rect in the K has the cursor bar class
+      expect(indexHtml).toMatch(/<rect[^>]*class="[^"]*brand-cursor-bar[^"]*"[^>]*>/);
+
+      // Keyframes define blinking and subtle glow with drop-shadow
+      expect(indexHtml).toContain('keolo-cursor-blink');
+      expect(indexHtml).toContain('drop-shadow');
+
+      // Reduced motion fallback is present
+      expect(indexHtml).toContain('prefers-reduced-motion:reduce');
+    }
+  );
+
+  it.skipIf(!hasDist)('hides hero CTA buttons until scrambled text animation completes', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    // Container exists with hero-cta-enter class and data attribute
+    expect(indexHtml).toContain('id="hero-cta-container"');
+    expect(indexHtml).toContain('data-hero-cta');
+    expect(indexHtml).toContain('hero-cta-enter');
+
+    // Styles ensure initial hidden state and animated reveal class (supporting Astro scoped attributes)
+    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\s*\{[^}]*opacity:\s*0/);
+    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\s*\{[^}]*visibility:\s*hidden/);
+    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\.is-visible\s*\{[^}]*heroFadeInUp/);
+
+    // Decipher completion event listener and noscript fallback are present
+    expect(indexHtml).toContain('decipher:complete');
+    expect(indexHtml).toContain('<noscript>');
+    expect(indexHtml).toMatch(/<noscript>[\s\S]*?\.hero-cta-enter\s*\{[^}]*opacity:\s*1/);
+  });
+
+  it.skipIf(!hasDist)(
+    'starts hero Keolo logo animation 5s after CTA finishes and loops every 5s, while main nav logo animates on load',
+    () => {
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+      // Hero brand logo has id and unique hero-cursor-bar class
+      expect(indexHtml).toContain('id="hero-brand-logo"');
+      expect(indexHtml).toMatch(/id="hero-brand-logo"[\s\S]*?class="[^"]*brand-cursor-bar[^"]*"/);
+      expect(indexHtml).toMatch(/id="hero-brand-logo"[\s\S]*?class="[^"]*hero-cursor-bar[^"]*"/);
+
+      // Main nav logo has brand-cursor-bar but NOT hero-cursor-bar
+      expect(indexHtml).toMatch(/id="header-brand-logo"[\s\S]*?class="[^"]*brand-cursor-bar[^"]*"/);
+      expect(indexHtml).not.toMatch(
+        /id="header-brand-logo"[\s\S]*?class="[^"]*hero-cursor-bar[^"]*"/
+      );
+
+      // Standard brand cursor bar animates on load with 0.35s delay
+      expect(indexHtml).toMatch(
+        /\.brand-cursor-bar(?:\[[^\]]+\])?\s*\{[^}]*animation:[^;}]*keolo-cursor-blink/
+      );
+      expect(indexHtml).toMatch(/\.brand-cursor-bar(?:\[[^\]]+\])?\s*\{[^}]*\.?35s/);
+
+      // Hero cursor bar suppresses initial load animation
+      expect(indexHtml).toMatch(
+        /\.brand-cursor-bar(?:\[[^\]]+\])?\.hero-cursor-bar\s*\{[^}]*animation:\s*none/
+      );
+
+      // Hero animation triggers when is-animating class is active
+      expect(indexHtml).toMatch(/\.brand-cursor-bar(?:\[[^\]]+\])?\.hero-cursor-bar\.is-animating/);
+
+      // Script handles 5s delay after CTA animation and 5s looping interval
+      expect(indexHtml).toContain('startHeroLogoLoop');
+      expect(indexHtml).toContain('onCtaAnimationEnd');
+      expect(indexHtml).toMatch(
+        /logoStartTimer\s*=\s*setTimeout\s*\(\s*startHeroLogoLoop\s*,\s*5000\s*\)/
+      );
+      expect(indexHtml).toMatch(/logoLoopTimer\s*=\s*setTimeout\s*\(\s*runCycle\s*,\s*5000\s*\)/);
     }
   );
 
@@ -463,7 +593,7 @@ describe('production dist output (when built)', () => {
     expect(projectsIndexHtml).toContain('Fractional CTO');
     expect(projectsIndexHtml).toContain('Executive Technical Advisor');
 
-    for (const slug of ['joyo', 'evolve', 'global-peace-yes', 'riiu']) {
+    for (const slug of ['alveron', 'joyo', 'evolve', 'global-peace-yes', 'riiu']) {
       const html = fs.readFileSync(path.join(distDir, 'projects', slug, 'index.html'), 'utf8');
       expect(html, `Missing executive summary on /projects/${slug}/`).toContain(
         'Executive project summary'

@@ -1,12 +1,23 @@
 ---
 interface Props {
+  id?: string;
   height?: number;
   variant?: 'color' | 'monochrome';
   class?: string;
   decorative?: boolean;
+  animate?: boolean;
+  isHero?: boolean;
 }
 
-const { height = 26, variant = 'color', class: className = '', decorative = false } = Astro.props;
+const {
+  id,
+  height = 26,
+  variant = 'color',
+  class: className = '',
+  decorative = false,
+  animate = true,
+  isHero = id === 'hero-brand-logo',
+} = Astro.props;
 
 const width = Math.round((height * 88) / 32);
 const textClass = 'fill-current';
@@ -14,17 +25,24 @@ const accentClass = variant === 'color' ? 'fill-ctp-blue' : 'fill-current';
 ---
 
 <svg
+  id={id}
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 88 32"
   width={width}
   height={height}
   fill="none"
-  class={className}
+  class:list={['overflow-visible', className]}
   aria-hidden={decorative ? 'true' : undefined}
   role={decorative ? undefined : 'img'}
   aria-label={decorative ? undefined : 'Keolo'}
 >
-  <rect x="1" y="4" width="4.2" height="24" rx="1" class={textClass}></rect>
+  <rect
+    x="1"
+    y="4"
+    width="4.2"
+    height="24"
+    rx="1"
+    class:list={[textClass, animate && 'brand-cursor-bar', isHero && 'hero-cursor-bar']}></rect>
   <path
     d="M13.75 4.7Q14.2 4 15.05 4H18.4Q19.25 4 18.8 4.7L12.35 15.5Q12 16 12.35 16.5L18.8 27.3Q19.25 28 18.4 28H15.05Q14.2 28 13.75 27.3L7.35 16.7Q7 16 7.35 15.3Z"
     class={accentClass}></path>
@@ -42,3 +60,92 @@ const accentClass = variant === 'color' ? 'fill-ctp-blue' : 'fill-current';
     class={textClass}
     fill-rule="evenodd"></path>
 </svg>
+
+<style>
+  /* Standard brand logo cursor animation (used in main nav header, footer, etc.) */
+  .brand-cursor-bar {
+    animation: keolo-cursor-blink 2.5s ease-in-out 0.35s both;
+  }
+
+  /* The hero text logo is unique: it suppresses initial load animation and is controlled by hero sequence */
+  .brand-cursor-bar.hero-cursor-bar {
+    animation: none;
+  }
+
+  .brand-cursor-bar.hero-cursor-bar.is-animating {
+    animation: keolo-cursor-blink 2.5s ease-in-out both;
+  }
+
+  @keyframes keolo-cursor-blink {
+    0% {
+      opacity: 1;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    3% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    12% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    15% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    27% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    30% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    42% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    45% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    57% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    60% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    72% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    75% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    87% {
+      opacity: 0;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    90% {
+      opacity: 1;
+      filter: drop-shadow(0 0 3.5px currentColor);
+    }
+    100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 0 transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-cursor-bar,
+    .brand-cursor-bar.hero-cursor-bar,
+    .brand-cursor-bar.hero-cursor-bar.is-animating {
+      animation: none !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+  }
+</style>
