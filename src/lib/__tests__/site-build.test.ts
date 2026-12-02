@@ -334,6 +334,25 @@ describe('production dist output (when built)', () => {
     }
   );
 
+  it.skipIf(!hasDist)('hides hero CTA buttons until scrambled text animation completes', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    // Container exists with hero-cta-enter class and data attribute
+    expect(indexHtml).toContain('id="hero-cta-container"');
+    expect(indexHtml).toContain('data-hero-cta');
+    expect(indexHtml).toContain('hero-cta-enter');
+
+    // Styles ensure initial hidden state and animated reveal class (supporting Astro scoped attributes)
+    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\s*\{[^}]*opacity:\s*0/);
+    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\s*\{[^}]*visibility:\s*hidden/);
+    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\.is-visible\s*\{[^}]*heroFadeInUp/);
+
+    // Decipher completion event listener and noscript fallback are present
+    expect(indexHtml).toContain('decipher:complete');
+    expect(indexHtml).toContain('<noscript>');
+    expect(indexHtml).toMatch(/<noscript>[\s\S]*?\.hero-cta-enter\s*\{[^}]*opacity:\s*1/);
+  });
+
   it.skipIf(!hasDist)('verifies homepage sections order with highlights at the bottom', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     const projectsIndex = indexHtml.indexOf('Projects');

@@ -203,7 +203,11 @@ const engagementModels = [
             class="mt-6 text-lg leading-relaxed text-ctp-overlay1 min-h-[8.5rem] sm:min-h-[6rem] lg:min-h-[3.5rem]"
           />
 
-          <div class="hero-cta-enter mt-8 flex flex-wrap items-center gap-3">
+          <div
+            id="hero-cta-container"
+            data-hero-cta
+            class="hero-cta-enter mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Egyi1WiHd5jvKcIoI3B6T9NnGpeIssIZd7vGybBS6Sl_JyUBMjMk7Lp3YL2GCfb_GjyVjbDMI?gv=true"
               target="_blank"
@@ -223,6 +227,16 @@ const engagementModels = [
               How I Work &amp; Engagement Models
             </a>
           </div>
+          <noscript>
+            <style>
+              .hero-cta-enter {
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: auto !important;
+                transform: none !important;
+              }
+            </style>
+          </noscript>
         </div>
       </div>
 
@@ -588,7 +602,18 @@ const engagementModels = [
   }
 
   .hero-cta-enter {
-    animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(14px);
+  }
+
+  .hero-cta-enter.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .hero-switcher-enter {
@@ -614,8 +639,39 @@ const engagementModels = [
     .hero-scroll-enter a {
       animation: none !important;
       opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
       transform: none !important;
       filter: none !important;
     }
   }
 </style>
+
+<script is:inline>
+  (() => {
+    function initHeroCta() {
+      const cta = document.getElementById('hero-cta-container');
+      if (!cta) return;
+
+      const showCta = () => {
+        cta.classList.add('is-visible');
+      };
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        showCta();
+        return;
+      }
+
+      const decipher = document.querySelector('[data-decipher-text]');
+      if (decipher && decipher.getAttribute('data-decipher-complete') === 'true') {
+        showCta();
+        return;
+      }
+
+      window.addEventListener('decipher:complete', showCta, { once: true });
+    }
+
+    initHeroCta();
+    document.addEventListener('astro:page-load', initHeroCta);
+  })();
+</script>
