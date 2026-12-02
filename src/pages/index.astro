@@ -268,56 +268,57 @@ const engagementModels = [
             All projects →
           </a>
         </div>
-
-        <div class="mt-8 grid gap-6 sm:grid-cols-2">
-          {
-            projects.map((project) => (
-              <a
-                href={`/projects/${project.slug}/`}
-                class="group flex flex-col overflow-hidden rounded-2xl bg-ctp-surface0 transition"
-              >
-                {project.data.cover?.image ? (
-                  <div class="aspect-16/10 overflow-hidden bg-ctp-mantle">
-                    <img
-                      src={
-                        project.data.cover.image.startsWith('/')
-                          ? project.data.cover.image
-                          : `/${project.data.cover.image}`
-                      }
-                      alt={project.data.title}
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                      width="640"
-                      height="400"
-                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                ) : (
-                  <div class="aspect-16/10 flex items-center justify-center bg-ctp-base border-b border-ctp-surface0">
-                    <span class="text-4xl font-bold text-ctp-overlay2 uppercase tracking-widest group-hover:text-ctp-overlay1 transition-colors">
-                      {project.data.title.slice(0, 2)}
-                    </span>
-                  </div>
-                )}
-                <div class="flex flex-1 flex-col p-5">
-                  <h3 class="text-lg font-semibold text-ctp-text group-hover:underline">
-                    {project.data.title}
-                  </h3>
-                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ctp-subtext0">
-                    {project.data.description}
-                  </p>
-                  <span class="mt-4 text-xs font-semibold text-ctp-text">Read case study →</span>
-                </div>
-              </a>
-            ))
-          }
-        </div>
       </MotionReveal>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {
+          projects.map((project, index) => (
+            <a
+              href={`/projects/${project.slug}/`}
+              class="reveal-on-scroll group flex flex-col overflow-hidden rounded-2xl bg-ctp-surface0 transition"
+              style={`--reveal-delay: ${(index % 2) * 80}ms`}
+            >
+              {project.data.cover?.image ? (
+                <div class="aspect-16/10 overflow-hidden bg-ctp-mantle">
+                  <img
+                    src={
+                      project.data.cover.image.startsWith('/')
+                        ? project.data.cover.image
+                        : `/${project.data.cover.image}`
+                    }
+                    alt={project.data.title}
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    width="640"
+                    height="400"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+              ) : (
+                <div class="aspect-16/10 flex items-center justify-center bg-ctp-base border-b border-ctp-surface0">
+                  <span class="text-4xl font-bold text-ctp-overlay2 uppercase tracking-widest group-hover:text-ctp-overlay1 transition-colors">
+                    {project.data.title.slice(0, 2)}
+                  </span>
+                </div>
+              )}
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-semibold text-ctp-text group-hover:underline">
+                  {project.data.title}
+                </h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-ctp-subtext0">
+                  {project.data.description}
+                </p>
+                <span class="mt-4 text-xs font-semibold text-ctp-text">Read case study →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
     </section>
 
-    <section aria-label="When Teams Bring Me In">
-      <MotionReveal class="mt-16 border-t border-ctp-surface0 pt-14">
+    <section aria-label="When Teams Bring Me In" class="mt-16 border-t border-ctp-surface0 pt-14">
+      <MotionReveal>
         <div class="flex items-end justify-between gap-4">
           <div>
             <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">
@@ -334,20 +335,21 @@ const engagementModels = [
             See engagement models ↓
           </a>
         </div>
-
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          {
-            buyerTriggers.map((trigger) => (
-              <div class="rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0">
-                <h3 class="text-base font-semibold tracking-tight text-ctp-text">
-                  {trigger.title}
-                </h3>
-                <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{trigger.detail}</p>
-              </div>
-            ))
-          }
-        </div>
       </MotionReveal>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          buyerTriggers.map((trigger, index) => (
+            <div
+              class="reveal-on-scroll rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0"
+              style={`--reveal-delay: ${(index % 2) * 80}ms`}
+            >
+              <h3 class="text-base font-semibold tracking-tight text-ctp-text">{trigger.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{trigger.detail}</p>
+            </div>
+          ))
+        }
+      </div>
     </section>
 
     <section
@@ -367,51 +369,52 @@ const engagementModels = [
             More on About →
           </a>
         </div>
+      </MotionReveal>
 
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          {
-            engagementModels.map((model) => (
-              <div class="flex flex-col rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    class={`text-xs font-semibold tracking-wider uppercase ${model.accentClass}`}
-                  >
-                    {model.stage}
-                  </span>
-                  <span class="rounded-full bg-ctp-surface1 px-2.5 py-0.5 text-xs font-medium text-ctp-subtext1">
-                    {model.cadence}
-                  </span>
-                </div>
-                <h3 class="mt-3 text-base font-semibold tracking-tight text-ctp-text">
-                  {model.title}
-                </h3>
-                <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{model.focus}</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          engagementModels.map((model, index) => (
+            <div
+              class="reveal-on-scroll flex flex-col rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0"
+              style={`--reveal-delay: ${(index % 2) * 80}ms`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class={`text-xs font-semibold tracking-wider uppercase ${model.accentClass}`}>
+                  {model.stage}
+                </span>
+                <span class="rounded-full bg-ctp-surface1 px-2.5 py-0.5 text-xs font-medium text-ctp-subtext1">
+                  {model.cadence}
+                </span>
               </div>
-            ))
-          }
-        </div>
+              <h3 class="mt-3 text-base font-semibold tracking-tight text-ctp-text">
+                {model.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{model.focus}</p>
+            </div>
+          ))
+        }
+      </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <a
-            href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Egyi1WiHd5jvKcIoI3B6T9NnGpeIssIZd7vGybBS6Sl_JyUBMjMk7Lp3YL2GCfb_GjyVjbDMI?gv=true"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-medium text-ctp-lavender transition-colors hover:text-ctp-mauve"
-          >
-            Talk Through Your Priorities →
-          </a>
-          <a
-            href="/about/"
-            class="font-medium text-ctp-subtext0 transition-colors hover:text-ctp-text"
-          >
-            Leadership Style &amp; Impact →
-          </a>
-        </div>
+      <MotionReveal class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <a
+          href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Egyi1WiHd5jvKcIoI3B6T9NnGpeIssIZd7vGybBS6Sl_JyUBMjMk7Lp3YL2GCfb_GjyVjbDMI?gv=true"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-ctp-lavender transition-colors hover:text-ctp-mauve"
+        >
+          Talk Through Your Priorities →
+        </a>
+        <a
+          href="/about/"
+          class="font-medium text-ctp-subtext0 transition-colors hover:text-ctp-text"
+        >
+          Leadership Style &amp; Impact →
+        </a>
       </MotionReveal>
     </section>
 
-    <section aria-label="Writing">
-      <MotionReveal class="mt-16 border-t border-ctp-surface0 pt-14">
+    <section aria-label="Writing" class="mt-16 border-t border-ctp-surface0 pt-14">
+      <MotionReveal>
         <div class="flex items-end justify-between gap-4">
           <div>
             <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">Writing</p>
@@ -421,56 +424,57 @@ const engagementModels = [
             All posts →
           </a>
         </div>
-
-        <div class="mt-8 divide-y divide-ctp-surface1 rounded-2xl bg-ctp-surface0">
-          {
-            featuredPosts.map((post) => (
-              <a
-                href={`/posts/${post.slug}/`}
-                class="group flex flex-col justify-between gap-2 p-6 transition hover:bg-ctp-base sm:flex-row sm:items-center"
-              >
-                <div>
-                  <h3 class="text-base font-semibold text-ctp-text group-hover:underline">
-                    {post.data.title}
-                  </h3>
-                  {post.data.description && (
-                    <p class="mt-1 line-clamp-2 text-sm text-ctp-subtext0">
-                      {post.data.description}
-                    </p>
-                  )}
-                </div>
-                <span class="shrink-0 text-sm font-medium text-ctp-overlay1 group-hover:text-ctp-text">
-                  Read →
-                </span>
-              </a>
-            ))
-          }
-        </div>
       </MotionReveal>
+
+      <div class="reveal-on-scroll mt-8 divide-y divide-ctp-surface1 rounded-2xl bg-ctp-surface0">
+        {
+          featuredPosts.map((post) => (
+            <a
+              href={`/posts/${post.slug}/`}
+              class="group flex flex-col justify-between gap-2 p-6 transition hover:bg-ctp-base sm:flex-row sm:items-center"
+            >
+              <div>
+                <h3 class="text-base font-semibold text-ctp-text group-hover:underline">
+                  {post.data.title}
+                </h3>
+                {post.data.description && (
+                  <p class="mt-1 line-clamp-2 text-sm text-ctp-subtext0">{post.data.description}</p>
+                )}
+              </div>
+              <span class="shrink-0 text-sm font-medium text-ctp-overlay1 group-hover:text-ctp-text">
+                Read →
+              </span>
+            </a>
+          ))
+        }
+      </div>
     </section>
 
-    <section aria-label="Highlights">
-      <MotionReveal class="mt-16 border-t border-ctp-surface0 pt-14">
+    <section aria-label="Highlights" class="mt-16 border-t border-ctp-surface0 pt-14">
+      <MotionReveal>
         <div class="flex items-end justify-between gap-4">
           <div>
             <p class="text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">Impact</p>
             <h2 class="mt-1 text-2xl font-bold tracking-tight text-ctp-text">Highlights</h2>
           </div>
         </div>
-
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {
-            highlights.map((item) => (
-              <div class="rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0">
-                <h3 class={`text-sm font-semibold tracking-tight ${item.colorClass}`}>
-                  {item.label}
-                </h3>
-                <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{item.detail}</p>
-              </div>
-            ))
-          }
-        </div>
       </MotionReveal>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          highlights.map((item, index) => (
+            <div
+              class="reveal-on-scroll rounded-2xl border border-ctp-surface1 bg-ctp-surface0 p-6 shadow-xs transition hover:border-ctp-overlay0"
+              style={`--reveal-delay: ${(index % 4) * 70}ms`}
+            >
+              <h3 class={`text-sm font-semibold tracking-tight ${item.colorClass}`}>
+                {item.label}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ctp-subtext0">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
     </section>
   </div>
 </BaseLayout>
