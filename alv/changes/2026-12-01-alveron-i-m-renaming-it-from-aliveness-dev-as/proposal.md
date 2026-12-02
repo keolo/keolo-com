@@ -17,7 +17,7 @@ related: []
 
 1. **Missing AI-native engineering platform proof point**: Engineering leaders and founders evaluating Keolo for AI-native engineering strategy, developer productivity, and autonomous agent governance need concrete proof of production-grade orchestration systems—not just theoretical essays [F1, F4].
 2. **Brand transition from legacy internal naming**: The underlying workspace (`~/repos/aliveness-dev/workspace/`) still carries the legacy working title "Aliveness Dev" across its README, CLI docs, and Homebrew tap references [F2, F3]. Publishing the case study requires consistently presenting the platform under its new public identity, **Alveron**, while keeping internal workspace paths, private ticket IDs, and unreleased operational details out of public copy [F2].
-3. **Portfolio layout balance for five case studies**: Adding a fifth project to the existing 2-column grids on `/` and `/projects/` introduces an odd card count (5 cards), requiring an intentional layout decision (such as a featured lead card spanning two columns or balanced responsive grid presentation) so the portfolio remains visually polished across mobile and desktop viewports [F5].
+3. **Portfolio layout balance for five case studies**: Adding a fifth project to the portfolio introduces an odd card count if rendered unchecked across two-column grids [F5]. To maintain visual symmetry, the homepage Selected Work section will feature the top 4 weight-sorted projects (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a crisp 2×2 grid, while `/projects/` indexes the complete 5-project catalog.
 
 ## Hypothesis & Target Outcomes
 
@@ -26,7 +26,7 @@ Authoring and publishing an executive-grade project case study (`src/content/pro
 - Establish unmistakable technical authority in AI-native software delivery, multi-repo orchestration, declarative policy gates, and hardware-isolated autonomous agent execution [assumption: founders and VP Engineering buyers seeking AI-native transformation strongly prefer leaders who have architected and operated production agentic engineering platforms].
 - Complete the public brand introduction of **Alveron** cleanly, with zero leakage of the legacy "Aliveness Dev" name, local filesystem paths, or private internal references [F2, F3].
 - Conform strictly to the Astro Content Collection schema (`src/content.config.ts`), executive metadata summary (`role`, `stage`, `timeline`, `outcome`), and build-time Pele SVG diagram pipeline (`src/lib/pele-diagrams.ts`) with zero client-side JavaScript [F1, F6].
-- Automatically syndicate across `/projects/`, `/` (Selected Work), `/llms.txt`, `/llms-full.txt`, `/sitemap-index.xml`, and JSON-LD/OpenGraph metadata while keeping the 5-project grid visually balanced [F1, F5].
+- Automatically syndicate across `/projects/`, `/` (Selected Work top 4 featured projects), `/llms.txt`, `/llms-full.txt`, `/sitemap-index.xml`, and JSON-LD/OpenGraph metadata while keeping the homepage 4-card grid balanced [F1, F5].
 
 ## Scope Tier & Boundaries
 
@@ -36,7 +36,7 @@ Authoring and publishing an executive-grade project case study (`src/content/pro
   - Documenting Alveron's real architecture grounded in the workspace: 5-layer knowledge-grounded lifecycle (Intent → Spec → Execution → Knowledge → Evidence), Go CLI & Bubbletea TUI with Git worktree isolation, Google CEL declarative policy & bifurcated DoR/DoD gate engine, Restate durable workflow orchestration, Microsandbox hardware microVM isolation (`msb`) with air-gapped credentials, and Buf/AIP-compliant Protobuf contracts + modular agent skills [F3, F4].
   - Authoring build-time ` ```mermaid ` diagrams compiled via Pele (`src/lib/pele-diagrams.ts`) styled with the site's Catppuccin palette (system architecture overview + 5-layer lifecycle & bifurcated gate flow) [F6].
   - Creating or wiring a matching cover image asset (`public/images/covers/alveron.webp`) with graceful monogram fallback resilience [F5].
-  - Updating `src/pages/projects/index.astro` meta description to include Alveron and ensuring balanced 5-card grid presentation on `/` and `/projects/` [F5].
+  - Updating `src/pages/projects/index.astro` meta description to include Alveron and ensuring a balanced 4-card featured grid on `/` (top 4 projects by weight) with the full 5-project catalog on `/projects/` [F5].
   - Extending automated verification in `src/lib/__tests__/site-build.test.ts` to cover `/projects/alveron/`, executive metadata, Pele inline SVGs, and strict legacy-name/sanitization checks [F6].
 - **Non-Goals / Sanitization Boundary**:
   - Renaming repositories, Go modules, Homebrew taps, or internal code inside `~/repos/aliveness-dev/workspace/` (out of scope; this change only adds the project to `keolo.com`).
@@ -65,5 +65,5 @@ Authoring and publishing an executive-grade project case study (`src/content/pro
 1. **Build & Type Safety**: `pnpm run check` (`astro check`), `pnpm run lint`, and `pnpm run build` (`astro build`) complete with zero errors.
 2. **Brand & Sanitization Audit**: Automated tests in `src/lib/__tests__/site-build.test.ts` confirm `alveron.md` and `dist/projects/alveron/index.html` contain zero occurrences of `"Aliveness Dev"`, `~/repos/`, or internal Linear ticket IDs.
 3. **Diagram Compilation**: All ` ```mermaid ` blocks in `alveron.md` compile via Pele into inline `<svg>` elements with zero client-side diagram scripts and zero escaped HTML tag artifacts.
-4. **Catalog, Grid & Syndication**: `/projects/alveron/` renders with full executive metadata, `/` and `/projects/` display all 5 projects cleanly without an awkward orphan layout, and `/llms.txt` and `/llms-full.txt` dynamically index Alveron.
+4. **Catalog, Grid & Syndication**: `/projects/alveron/` renders with full executive metadata, `/` features the top 4 projects in a clean 2×2 grid, `/projects/` displays all 5 projects, and `/llms.txt` and `/llms-full.txt` dynamically index Alveron.
 5. **ALV Quality Gates**: Local Layer 1–3 checks in `alv gate check dor` pass cleanly.

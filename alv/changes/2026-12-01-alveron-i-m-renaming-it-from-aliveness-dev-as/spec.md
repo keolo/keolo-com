@@ -44,11 +44,13 @@ Alveron is an **AI-Native Product Engineering System (PES)**—a multi-repositor
 - **And** zero raw escaped HTML artifacts (`&lt;b&gt;`, `&lt;br&gt;`, etc.) appear inside rendered SVG figures,
 - **And** diagrams use the site's Catppuccin palette and remain readable across mobile (375px) and desktop viewports.
 
-### Scenario 4: Balanced Five-Project Portfolio Grid & Cover Presentation
+### Scenario 4: Balanced Portfolio Grids (4 Featured on Homepage & 5 on Projects Index)
 - **Given** five published projects exist (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`, `Riiu`) with `Alveron` weighted first (`weight: 10`)
-- **When** a visitor loads `/projects/` or the homepage `/` Selected Work section
+- **When** a visitor loads the homepage `/` Selected Work section
+- **Then** the grid displays the top 4 featured projects sorted by weight (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a symmetrical 2×2 card grid (`projects.slice(0, 4)`),
+- **And** the "All projects →" link navigates to `/projects/`
+- **When** a visitor loads `/projects/`
 - **Then** all five projects render in weight-sorted order with Alveron appearing first,
-- **And** the 5-card grid avoids an unbalanced trailing orphan card on two-column viewports (by spanning the lead card cleanly across two columns on `sm:`+ viewports when the count is odd, or using an intentionally balanced layout),
 - **And** the Alveron card displays its cover image (`public/images/covers/alveron.webp`) or gracefully falls back to the typographic monogram without broken image links,
 - **And** `/projects/` page metadata description includes `Alveron` alongside `JOYO, Evolve, Global Peace Yes, and Riiu`.
 
@@ -73,6 +75,6 @@ Alveron is an **AI-Native Product Engineering System (PES)**—a multi-repositor
 | Decision Branch | Context & Problem | Selected Option & Decision | Consequences & Rationale |
 | :--- | :--- | :--- | :--- |
 | **Branch 1 (Brand Positioning & Renaming)** | The source workspace (`~/repos/aliveness-dev/workspace/`) uses the legacy name "Aliveness Dev", while the user is renaming the platform to **Alveron**. | Publish exclusively under **Alveron** (`/projects/alveron/`, `title: 'Alveron'`) and enforce automated test guards preventing `"Aliveness Dev"`, `aliveness-dev`, or local path leakage. | Establishes clean brand equity for Alveron from day one on `keolo.com` and prevents confusion for prospective buyers and LLM crawlers. |
-| **Branch 2 (Portfolio Weight & 5-Card Grid Layout)** | Adding a 5th project to the existing `sm:grid-cols-2` grids on `/` and `/projects/` creates an odd card count (2 rows of 2 + 1 orphan card). | Assign Alveron `weight: 10` (first in sort order) and span the first card across two columns (`sm:col-span-2`) when `projects.length % 2 === 1` with a responsive horizontal/featured card layout on `sm:`+. | Highlights Alveron as the flagship AI-native engineering platform while keeping the 2-column grid symmetrical with zero orphan whitespace. |
+| **Branch 2 (Portfolio Weight & 4-Card Featured Homepage Grid)** | Adding a 5th project to the catalog creates an odd card count if rendered unchecked on the homepage's 2-column grid. | Assign Alveron `weight: 10` (first in sort order) and feature the top 4 projects (`projects.slice(0, 4)`) in a symmetrical 2×2 grid on `/`, while presenting the complete 5-project catalog on `/projects/`. | Highlights Alveron alongside top case studies while maintaining visual symmetry and 4 cards on the homepage with zero orphan whitespace. |
 | **Branch 3 (Architecture Storytelling & Diagrams)** | Alveron spans 5 engineering layers, a Go CLI/TUI, Google CEL bifurcated gates, Restate workflows, and Microsandbox microVMs; prose alone undersells the systems depth. | Embed two build-time Pele-compiled ` ```mermaid ` diagrams (System Architecture + 5-Layer Lifecycle & Bifurcated Gate Loop) styled in Catppuccin Macchiato/Frappé tokens, using plain newline labels (`\n`) rather than HTML tags. | Delivers crisp visual architecture proof with zero client-side JavaScript and guarantees Pele rendering compatibility without escaped HTML artifacts. |
 | **Branch 4 (Cover Asset & Gallery Strategy)** | All four existing projects display `.webp` covers in `public/images/covers/`, whereas Alveron is a CLI/platform without a marketing screenshot gallery yet. | Include a dedicated `public/images/covers/alveron.webp` cover asset matching the site's dark Catppuccin aesthetic, leave `gallery: []` (cleanly omitted by `ProjectLayout.astro`), and preserve the monogram fallback. | Maintains visual parity across all five cards on `/` and `/projects/` without fabricating fake UI screenshots or leaving empty carousel containers. |

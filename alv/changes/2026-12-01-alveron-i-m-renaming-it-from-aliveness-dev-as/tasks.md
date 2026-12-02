@@ -44,7 +44,7 @@ blocks: [T3, T4, T5]
   - [ ] Both ` ```mermaid ` blocks compile via Pele into inline `<svg>` elements with zero escaped HTML tags and zero client-side JS.
   - [ ] Zero occurrences of `"Aliveness Dev"`, `aliveness-dev`, `~/repos/`, or internal Linear IDs (`PES-*`) appear in the file.
 
-## Task T3: Balance Five-Project Grid Layouts & Update Projects Metadata
+## Task T3: Configure 4-Card Featured Homepage Grid & Update Projects Metadata
 
 ```yaml
 status: PENDING
@@ -54,9 +54,10 @@ blocks: [T4, T5]
 
 - **Spec Scenarios**: Scenario 4, Scenario 5
 - **Description**:
-  Update `src/pages/projects/index.astro` and `src/pages/index.astro` so the 5-project catalog renders symmetrically on `sm:grid-cols-2` viewports (e.g., spanning the lead Alveron card cleanly across two columns on `sm:`+ when `projects.length % 2 === 1`, leaving two balanced 2-card rows below). Update the `<BaseLayout description="...">` in `src/pages/projects/index.astro` to include `Alveron`.
+  Update `src/pages/index.astro` so the featured Selected Work section remains 4 cards (`projects.slice(0, 4)`), displaying the top 4 weight-sorted projects (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a symmetrical 2×2 grid with the "All projects →" link pointing to `/projects/`. Update `src/pages/projects/index.astro` to display the full 5-project catalog and update `<BaseLayout description="...">` to include `Alveron`.
 ### Acceptance Criteria
-  - [ ] `/projects/` and `/` display all 5 projects in weight order (`Alveron` first) with zero orphan card on desktop/tablet grids and clean stacking on mobile.
+  - [ ] Homepage `/` Selected Work displays exactly 4 featured cards (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a balanced 2×2 grid.
+  - [ ] `/projects/` displays all 5 projects with executive role and outcome badges.
   - [ ] `src/pages/projects/index.astro` meta description lists `Alveron` alongside the other four case studies.
   - [ ] Hover transitions, typography, and WCAG AA contrast remain consistent with existing project cards.
 

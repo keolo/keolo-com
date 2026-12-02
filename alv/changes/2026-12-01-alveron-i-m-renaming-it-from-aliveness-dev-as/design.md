@@ -117,16 +117,16 @@ tags:
 flowchart LR
     MD["src/content/projects/alveron.md"] --> LIB["src/lib/content.ts\n(getPublishedProjects)"]
     LIB --> SLUG["src/pages/projects/[slug].astro\n(/projects/alveron/)"]
-    LIB --> INDEX["src/pages/projects/index.astro\n(5-Card Featured Grid)"]
-    LIB --> HOME["src/pages/index.astro\n(Selected Work Section)"]
+    LIB --> INDEX["src/pages/projects/index.astro\n(All 5 Projects Catalog)"]
+    LIB --> HOME["src/pages/index.astro\n(Top 4 Featured Projects Grid)"]
     LIB --> LLMS["src/pages/llms.txt.ts &\nsrc/pages/llms-full.txt.ts"]
     MD --> PELE["src/lib/pele-diagrams.ts\n(Build-Time Inline SVGs)"]
 ```
 
-### 1. Balanced 5-Card Portfolio Grid (`src/pages/projects/index.astro` & `src/pages/index.astro`)
-With 5 published projects (`Alveron` weight 10, `Evolve` weight 15, `JOYO` weight 15, `Global Peace Yes` weight 20, `Riiu` weight 30), a plain `sm:grid-cols-2` leaves a single orphan card on row 3.
-- **Solution**: When `projects.length % 2 === 1 && index === 0`, apply `sm:col-span-2 sm:grid sm:grid-cols-2` (or `sm:flex-row`) to the lead card (`Alveron`) so it spans cleanly across row 1 as a featured horizontal card, followed by two balanced 2-card rows (`Evolve` + `JOYO`, `Global Peace Yes` + `Riiu`).
-- On mobile (`< 640px`), all 5 cards stack identically in a single column.
+### 1. 4-Card Featured Homepage Grid & Full Projects Catalog (`src/pages/index.astro` & `src/pages/projects/index.astro`)
+With 5 published projects (`Alveron` weight 10, `Evolve` weight 15, `JOYO` weight 15, `Global Peace Yes` weight 20, `Riiu` weight 30):
+- **Homepage (`src/pages/index.astro`)**: The featured grid should remain 4 cards. Use `const featuredProjects = projects.slice(0, 4);` to render the top 4 weight-sorted projects (`Alveron`, `Evolve`, `JOYO`, `Global Peace Yes`) in a balanced 2×2 card grid (`sm:grid-cols-2`), matching the layout harmony of the rest of the page.
+- **Projects Index (`src/pages/projects/index.astro`)**: Lists all 5 projects with executive role and outcome badges.
 - Also update `src/pages/projects/index.astro`'s `<BaseLayout description="...">` to list `Alveron, Evolve, JOYO, Global Peace Yes, and Riiu`.
 
 ### 2. Cover Image Asset (`public/images/covers/alveron.webp`)
