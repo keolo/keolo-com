@@ -255,7 +255,7 @@ What you learn from metrics, bugs, and user feedback feeds directly into your ne
 
 Most teams adopting AI code ad hoc: pasting snippets into chat prompts, fighting with models over hallucinated imports, and hoping the bot remembers yesterday's architectural decisions.
 
-Teams shipping reliably treat this as a workflow problem. Tooling like [Aliveness Dev](https://github.com/aliveness-dev) operationalizes this **Plan → Build → Learn** pipeline:
+Teams shipping reliably treat this as a workflow problem. Tooling like [Alveron](https://github.com/alveron) operationalizes this **Plan → Build → Learn** pipeline:
 
 - Walking through intent capture and spec-driven behavioral models.
 - Enforcing quality gates (DoR and DoD) and isolated worktrees.

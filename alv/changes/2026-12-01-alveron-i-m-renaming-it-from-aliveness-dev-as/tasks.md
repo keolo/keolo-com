@@ -64,7 +64,7 @@ blocks: [T4, T5]
 ## Task T4: Verify SEO, Sitemap, and LLM Index Syndication
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T2, T3]
 blocks: [T5]
 ```
@@ -73,9 +73,9 @@ blocks: [T5]
 - **Description**:
   Run a production build (`pnpm run build`) and verify `/projects/alveron/` is emitted to `dist/projects/alveron/index.html`, indexed in `dist/sitemap-0.xml`, summarized in `dist/llms.txt`, and embedded in full in `dist/llms-full.txt`, with valid OpenGraph/Twitter tags and the contextual conversion CTA.
 ### Acceptance Criteria
-  - [ ] `dist/projects/alveron/index.html` renders cleanly with full executive summary, inline Pele SVGs, and `Talk Through Your Priorities` CTA.
-  - [ ] `dist/llms.txt` and `dist/llms-full.txt` include Alveron with zero `"Aliveness Dev"` leakage.
-  - [ ] `dist/sitemap-0.xml` includes `https://keolo.com/projects/alveron/`.
+  - [x] `dist/projects/alveron/index.html` renders cleanly with full executive summary, inline Pele SVGs, and `Talk Through Your Priorities` CTA.
+  - [x] `dist/llms.txt` and `dist/llms-full.txt` include Alveron with zero `"Aliveness Dev"` leakage.
+  - [x] `dist/sitemap-0.xml` includes `https://keolo.com/projects/alveron/`.
 
 ## Task T5: Add Automated Tests & Run Full Maintenance & Gate Verification
 
