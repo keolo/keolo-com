@@ -80,7 +80,7 @@ blocks: [T5]
 ## Task T5: Add Automated Tests & Run Full Maintenance & Gate Verification
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T2, T3, T4]
 blocks: []
 ```
@@ -89,6 +89,6 @@ blocks: []
 - **Description**:
   Extend `src/lib/__tests__/site-build.test.ts` to add `'alveron'` to the project executive metadata/CTA test loop, add a dedicated Alveron rebrand & sanitization test suite, and assert inline Pele SVG rendering on `/projects/alveron/`. Run the full maintenance suite (`pnpm run maintain` or `make maintain`) and confirm all checks pass.
 ### Acceptance Criteria
-  - [ ] `src/lib/__tests__/site-build.test.ts` verifies `/projects/alveron/` metadata, Pele SVGs, LLM syndication, and absence of `"Aliveness Dev"` / internal paths / `PES-*` IDs.
-  - [ ] `astro check`, ESLint, Prettier, Vitest, and `astro build` all pass with zero errors.
-  - [ ] Local ALV quality gates pass cleanly.
+  - [x] `src/lib/__tests__/site-build.test.ts` verifies `/projects/alveron/` metadata, Pele SVGs, LLM syndication, and absence of `"Aliveness Dev"` / internal paths / `PES-*` IDs.
+  - [x] `astro check`, ESLint, Prettier, Vitest, and `astro build` all pass with zero errors.
+  - [x] Local ALV quality gates pass cleanly.
