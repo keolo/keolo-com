@@ -1,5 +1,5 @@
 ---
-title: 'Choosing a Meta-Repo Architecture'
+title: 'Choosing a meta-repo architecture'
 draft: false
 hiddenInHomeList: true
 weight: 5
@@ -13,7 +13,7 @@ Here is why standard monorepos and multi-repos failed those constraints, and how
 
 ---
 
-## 1. The Monorepo: Centralized, but Porous
+## 1. The monorepo: centralized, but porous
 
 A monorepo puts frontend, backend, infrastructure, and documentation into a single repository. Companies like Google, Meta, and Uber built entire internal toolchains to make this scale.
 
@@ -27,7 +27,7 @@ Our clients require strict intellectual property isolation. They need dedicated 
 
 ---
 
-## 2. The Multi-Repo: Isolated, but Fragmented
+## 2. The multi-repo: isolated, but fragmented
 
 The multi-repo approach takes the opposite path: every service, frontend, and infrastructure module lives in its own Git repository.
 
@@ -46,7 +46,7 @@ Keeping those pull requests synchronized without dedicated tooling is painful. R
 
 ---
 
-## 3. The Meta-Repo: Physical Isolation with Unified Workspaces
+## 3. The meta-repo: physical isolation with unified workspaces
 
 A meta-repo keeps the physical repository isolation of a multi-repo while restoring the local developer experience of a monorepo.
 
@@ -56,7 +56,7 @@ This setup gives engineers atomic local workflows without violating client isola
 
 ---
 
-## The Aliveness Ventures Stack
+## The Aliveness Ventures stack
 
 Our day-to-day stack spans several specialized layers:
 
@@ -67,7 +67,7 @@ Our day-to-day stack spans several specialized layers:
 - **AI and Agents:** A dedicated `agent-skills` repository housing agent capabilities and prompt definitions
 - **Issue Tracking:** Linear as the source of truth for cross-repo work
 
-### Workspace Tooling: The `alv` CLI
+### Workspace tooling: the `alv` CLI
 
 A meta-repo setup requires automation to keep independent repos in sync. Because existing workspace managers did not fit our multi-client compliance structure, we built a dedicated CLI called `alv`.
 
@@ -78,13 +78,13 @@ Here is what `alv` handles across our workspaces:
 3.  **Documentation conformance checks:** It verifies that OpenSpec behavioral specs, Diátaxis guides, and OKF knowledge entries match the actual codebase state, preventing documentation drift.
 4.  **Skill and eval validation:** For AI capabilities, `alv` runs agent skill definitions in `agent-skills` against local evaluation suites to catch regressions before deployment.
 
-### Managing Cross-Repo Work in Linear
+### Managing cross-repo work in Linear
 
 Because a feature might touch three or four repositories, we anchor our `alv` branches to **Linear** tickets. This links the Go backend PR, the infrastructure PR, and the documentation update under one tracking issue, giving the team a single view of feature readiness.
 
 ---
 
-## Making the Trade-off
+## Making the trade-off
 
 If you are a single product company with a unified codebase and no external compliance boundaries, a standard monorepo is often the right choice. If your services are truly decoupled and rarely share domain models, standard multi-repos work fine.
 

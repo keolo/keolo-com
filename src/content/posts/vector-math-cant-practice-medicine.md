@@ -1,5 +1,5 @@
 ---
-title: "Vector Math Can't Practice Medicine"
+title: "Vector math can't practice medicine"
 draft: false
 hiddenInHomeList: true
 ---
@@ -18,7 +18,7 @@ I’ve spent decades building technology across a broad array of startups in hig
 
 If you're funding or building clinical AI, you need to understand the architectural realities of how these systems actually retrieve and reason over data. Here is the unvarnished truth about the three most popular architectural approaches.
 
-## The Cheap MVP: Standard RAG
+## The cheap MVP: standard RAG
 
 Most startups start here because it’s easy. You take a bunch of clinical notes, chop them into text chunks, run them through an embedding model, and dump them into a vector database. When a user asks a question, the system finds the text chunks that are "mathematically closest" to the query and hands them to the LLM to summarize.
 
@@ -32,7 +32,7 @@ What the system completely missed is the causal biological chain: **ACE inhibito
 
 Standard RAG drops the crucial connecting context because the relationship wasn't explicitly stated in a single semantic chunk. It’s fine for searching an HR policy manual. It is incredibly dangerous for patient charts.
 
-## The Dangerous Genius: Agentic RAG
+## The dangerous genius: agentic RAG
 
 VCs currently love the word "Agentic." Instead of just retrieving data, Agentic RAG gives the LLM autonomy. You give it tools (like a SQL database connector or an EHR API) and let it decide how to answer the prompt. It reasons, plans, acts, observes, and repeats.
 
@@ -42,7 +42,7 @@ I’ve watched agents in production. They drift. They hallucinate tools that don
 
 If you have ever sat across a table from an FDA auditor reviewing your GAMP5 validation package, you know that "non-deterministic" is a dirty word. Regulators require predictability. You cannot validate software that solves the same problem a different way every time you run it. Putting an open, autonomous loop anywhere near clinical decision-making is a fast track to getting shut down.
 
-## The Moat: GraphRAG
+## The moat: GraphRAG
 
 This is the architecture nobody wants to build because the upfront engineering is brutal.
 
@@ -56,7 +56,7 @@ Furthermore, GraphRAG provides the one thing an auditor actually cares about: da
 
 Building this is a massive pain. You have to hire engineers who understand data modeling, ontology mapping, and graph databases. But if you are a founder, **that pain is your defensible moat**. Anyone can spin up a vector database in a weekend. Very few teams can build a performant clinical knowledge graph.
 
-## The Reality of Production Architecture
+## The reality of production architecture
 
 So, what do you actually build?
 

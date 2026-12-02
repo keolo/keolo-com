@@ -294,19 +294,19 @@ describe('production dist output (when built)', () => {
     }
   );
 
-  it.skipIf(!hasDist)('verifies homepage sections order with track record at the bottom', () => {
+  it.skipIf(!hasDist)('verifies homepage sections order with highlights at the bottom', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     const projectsIndex = indexHtml.indexOf('Projects');
-    const triggersIndex = indexHtml.indexOf('When Teams Bring Me In');
-    const postsIndex = indexHtml.indexOf('Latest Posts');
-    const trackRecordHeadingIndex = indexHtml.indexOf('Track Record');
-    const trackRecordIndex = indexHtml.indexOf('Delivery Velocity');
+    const triggersIndex = indexHtml.indexOf('When teams bring me in');
+    const postsIndex = indexHtml.indexOf('Latest posts');
+    const highlightsHeadingIndex = indexHtml.indexOf('Highlights');
+    const highlightsIndex = indexHtml.indexOf('Delivery velocity');
 
     expect(projectsIndex).toBeGreaterThan(-1);
     expect(triggersIndex).toBeGreaterThan(projectsIndex);
     expect(postsIndex).toBeGreaterThan(triggersIndex);
-    expect(trackRecordHeadingIndex).toBeGreaterThan(postsIndex);
-    expect(trackRecordIndex).toBeGreaterThan(trackRecordHeadingIndex);
+    expect(highlightsHeadingIndex).toBeGreaterThan(postsIndex);
+    expect(highlightsIndex).toBeGreaterThan(highlightsHeadingIndex);
     expect(indexHtml).toContain('text-ctp-blue');
     expect(indexHtml).toContain('text-ctp-teal');
     expect(indexHtml).toContain('text-ctp-mauve');
@@ -425,13 +425,13 @@ describe('production dist output (when built)', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     expect(indexHtml).toContain('Turn your ');
     expect(indexHtml).toContain('reliable releases');
-    expect(indexHtml).toContain('When Teams Bring Me In');
+    expect(indexHtml).toContain('When teams bring me in');
     expect(indexHtml).toContain('href="#engagement-models"');
     expect(indexHtml).toContain('id="engagement-models"');
-    expect(indexHtml).toMatch(/Platform (&|&amp;) Delivery Diagnostic/);
-    expect(indexHtml).toContain('Fractional CTO Retainer');
+    expect(indexHtml).toMatch(/Platform (&|&amp;) delivery diagnostic/);
+    expect(indexHtml).toContain('Fractional CTO retainer');
     expect(indexHtml).toContain('Interim CTO');
-    expect(indexHtml).toContain('Executive Technical Advisor');
+    expect(indexHtml).toContain('Executive technical advisor');
     expect(indexHtml).toContain('Talk Through Your Priorities');
     for (const proof of ['SMBX', 'Cylinder Health', 'mixpanel_client', 'I.AM+', 'JOYO']) {
       expect(indexHtml, `Missing attributed proof "${proof}" on homepage`).toContain(proof);
@@ -442,12 +442,12 @@ describe('production dist output (when built)', () => {
     'verifies structured engagement models on /about/ without public dollar pricing',
     () => {
       const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
-      expect(aboutHtml).toContain('Track Record');
+      expect(aboutHtml).toContain('Impact');
       expect(aboutHtml).toContain('id="engagement-models"');
-      expect(aboutHtml).toMatch(/Platform (&|&amp;) Delivery Diagnostic/);
-      expect(aboutHtml).toContain('Fractional CTO Retainer');
+      expect(aboutHtml).toMatch(/Platform (&|&amp;) delivery diagnostic/);
+      expect(aboutHtml).toContain('Fractional CTO retainer');
       expect(aboutHtml).toContain('Interim CTO');
-      expect(aboutHtml).toContain('Executive Technical Advisor');
+      expect(aboutHtml).toContain('Executive technical advisor');
 
       const engagementMatch = aboutHtml.match(
         /id="engagement-models"[\s\S]*?(?=<h2\b|<section\b|$)/

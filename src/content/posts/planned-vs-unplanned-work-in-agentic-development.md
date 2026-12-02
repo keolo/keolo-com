@@ -1,5 +1,5 @@
 ---
-title: 'When Code is Free, What Counts as Unplanned Work?'
+title: 'When code is free, what counts as unplanned work?'
 draft: false
 weight: 1
 description: "Velocity is cheap when AI writes the code; safety isn't. Here’s how progressive rigor and automated circuit breakers keep both in balance."
@@ -26,7 +26,7 @@ Today, that inventory is unreviewed, unverified code—and the real bottlenecks 
 
 ---
 
-## What Actually Counts as Unplanned Work
+## What actually counts as unplanned work
 
 If an agent can implement a feature in minutes, what still counts as **unplanned work**?
 
@@ -50,7 +50,7 @@ Handling it shouldn't create process friction:
 
 ---
 
-## One Entry Point, Progressive Rigor
+## One entry point, progressive rigor
 
 The mistake most teams make is asking engineers to pick a process before they start working. In an agentic workflow, **the developer experience never changes**: you state your intent—the problem and desired outcome.
 
@@ -68,7 +68,7 @@ For Standard and Major changes, separating spec review from code review is criti
 
 ---
 
-## The Low-Friction Circuit Breaker
+## The low-friction circuit breaker
 
 The real danger in agentic development isn't fit-and-finish work—it's scope drift disguised as fit-and-finish.
 
@@ -103,6 +103,6 @@ A circuit breaker only works if it feels like a guardrail, not bureaucratic puni
 
 ---
 
-## The Cultural Shift
+## The cultural shift
 
 In traditional software development, leverage was tied to typing volume. When code is free, typing volume is a commodity. High leverage belongs to the engineer who formulates sharp intent, lets progressive rigor absorb the ceremony, and uses automated circuit breakers to protect architecture without slowing down.

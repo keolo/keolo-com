@@ -77,7 +77,7 @@ The following is an example of a [User Story](#user-story), [Example Mapping](#e
 
 ### User story
 
-#### Appointment scheduling User Story
+#### Appointment scheduling user story
 
 > **As a** patient, **I want to** schedule an appointment, **so that** I can receive medical care from my practitioner.
 
@@ -89,11 +89,11 @@ The above User Story starts at the `Request Availability` Command and ends at th
 > - "As a patient, I want to receive a notification when my appointment is confirmed so that I can plan my day accordingly."
 > - "As an admin, I want to view all scheduled appointments so that I can manage the clinic's daily schedule."
 
-#### Breaking down the User Story
+#### Breaking down the user story
 
 Next, let’s map out the various examples and scenarios for the above [Appointment Scheduling User Story](#appointment-scheduling-user-story).
 
-### Example Mapping
+### Example mapping
 
 | **Policy**            | **Example**                                         | **Scenario**                                           |
 | --------------------- | --------------------------------------------------- | ------------------------------------------------------ |
@@ -113,7 +113,7 @@ Next, let’s map out the various examples and scenarios for the above [Appointm
 
 Here are some example scenarios based on the Example Mapping:
 
-#### Scenario 1: Request appointment when slots are available
+#### Scenario 1: request appointment when slots are available
 
 ```gherkin
 Feature: Request Appointment
@@ -125,7 +125,7 @@ Feature: Request Appointment
     And a confirmation message is shown
 ```
 
-#### Scenario 2: Request appointment when no slots are available
+#### Scenario 2: request appointment when no slots are available
 
 ```gherkin
 Feature: Request Appointment
@@ -136,7 +136,7 @@ Feature: Request Appointment
     Then an error message is shown indicating no availability
 ```
 
-#### Scenario 3: Successfully reserve an appointment slot
+#### Scenario 3: successfully reserve an appointment slot
 
 ```gherkin
 Feature: Reserve Appointment
@@ -148,7 +148,7 @@ Feature: Reserve Appointment
     And a confirmation message is shown
 ```
 
-#### Scenario 4: Attempt to reserve an already reserved slot
+#### Scenario 4: attempt to reserve an already reserved slot
 
 ```gherkin
 Feature: Reserve Appointment
@@ -159,7 +159,7 @@ Feature: Reserve Appointment
     Then an error message is shown indicating the slot is already reserved
 ```
 
-#### Scenario 5: Notification sent to patient and practitioner
+#### Scenario 5: notification sent to patient and practitioner
 
 ```gherkin
 Feature: Send Notification
@@ -170,7 +170,7 @@ Feature: Send Notification
     And the practitioner receives a notification
 ```
 
-#### Scenario 6: Schedule appointment after reservation
+#### Scenario 6: schedule appointment after reservation
 
 ```gherkin
 Feature: Schedule Appointment
@@ -181,7 +181,7 @@ Feature: Schedule Appointment
     And a confirmation message is shown to both the patient and practitioner
 ```
 
-#### Scenario 7: Attempt to schedule appointment without reservation
+#### Scenario 7: attempt to schedule appointment without reservation
 
 ```gherkin
 Feature: Schedule Appointment
@@ -191,7 +191,7 @@ Feature: Schedule Appointment
     Then an error message is shown indicating reservation is required
 ```
 
-#### Scenario 8: Cancel appointment successfully
+#### Scenario 8: cancel appointment successfully
 
 ```gherkin
 Feature: Cancel Appointment
@@ -203,7 +203,7 @@ Feature: Cancel Appointment
     And a cancellation confirmation is sent to both the patient and practitioner
 ```
 
-#### Scenario 9: Attempt to cancel an already cancelled appointment
+#### Scenario 9: attempt to cancel an already cancelled appointment
 
 ```gherkin
 Feature: Cancel Appointment

@@ -15,7 +15,7 @@ Designing a system for an Electronic Health Record (EHR) involves several key co
 
 Let's start with designing the [System Context Diagram](#system-context-diagram) before creating the [Platform Diagram](#platform-diagram). This will help us identify and understand all key events, interactions, policies, and workflows, ensuring the system design accurately represents the requirements and relationships.
 
-## System Context Diagram
+## System context diagram
 
 > The EHR System Context Diagram illustrates the interactions and data flows between the **EHR System** and various other systems and users.
 
@@ -73,7 +73,7 @@ Additionally, the system integrates with external services for authentication (S
 - **Access Control**: Employs role-based access control and regular permission reviews.
 - **Audit Logging**: Maintains detailed access logs for auditing.
 
-### Scalability and Performance
+### Scalability and performance
 
 - **Auto-scaling**: Uses Google Cloud's auto-scaling for Cloud Run and Cloud SQL.
 - **Caching**: Implements Google Cloud's Memorystore and frontend/backend caching strategies.
@@ -81,12 +81,12 @@ Additionally, the system integrates with external services for authentication (S
 - **Message Queue**: Utilizes Google Pub/Sub for asynchronous communication.
 - **CDN**: Integrates Google Cloud CDN for fast content delivery.
 
-### Observability and Maintenance
+### Observability and maintenance
 
 - **Observability Tools**: Uses Google Cloud Monitoring, Cloud Logging, and Cloud Trace.
 - **Disaster Recovery**: Implements backup and disaster recovery plans.
 
-### Tech Stack
+### Tech stack
 
 - **Flutter**: Frontend developed using Dart with Flutter.
 - **Python**: Backend, Data, and Infrastructure built using Python.
@@ -102,13 +102,13 @@ Additionally, the system integrates with external services for authentication (S
 - **Cloud Scheduler**: Schedules jobs and tasks.
 - **GitHub**, **Project IDX**, **ClickUp**, **Figma**: Supports development and collaboration.
 
-### Architecture Principles
+### Architecture principles
 
 - **Domain Driven Design**: Focuses on core business logic.
 - **Clean Architecture**: Separates concerns for easier maintenance and scaling.
 - **Medallion Architecture**: Organizes data into Bronze (raw data), Silver (cleaned data), and Gold (aggregated data) layers for processing and analysis.
 
-### Future Features
+### Future features
 
 - [Apple Health Integration](https://support.apple.com/guide/healthregister/technical-requirements-specifications-health-apd12d144779/web)
   - [Prerequisites](https://support.apple.com/en-kg/guide/healthregister/apd380e106a1/web)

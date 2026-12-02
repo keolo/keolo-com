@@ -1,5 +1,5 @@
 ---
-title: "Your AI Doesn't Just Need Guardrails. It Needs a Harness."
+title: "Your AI doesn't just need guardrails. It needs a harness."
 draft: false
 weight: 5
 hiddenInHomeList: true
@@ -204,11 +204,11 @@ flowchart TB
     style Bulldozer fill:#414559,stroke:#e78284,stroke-width:2px,color:#c6d0f5
 ```
 
-### The over-guarded paperweight (High Guardrails, Low Harness)
+### The over-guarded paperweight (high guardrails, low harness)
 
 The team adds layers of semantic firewalls, toxicity filters, and refusal classifiers, but the runtime lacks session persistence or error recovery. The agent never causes a public relations incident, but it repeatedly drops sessions, loses user context, and fails on multi-step workflows.
 
-### The ungoverned bulldozer (Low Guardrails, High Harness)
+### The ungoverned bulldozer (low guardrails, high harness)
 
 Engineers build fast asynchronous queues, deep database integrations, and reliable retry logic, but skip input sanitization and privilege boundaries. The agent executes tasks quickly until a malicious or malformed input tricks it into updating production records or emailing customers unvetted text.
 
