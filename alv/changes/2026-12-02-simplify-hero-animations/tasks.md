@@ -35,11 +35,14 @@ related:
 - **Description**:
   Pass `animate={true}` to `<BrandLogo />` in `src/components/Header.astro` (the sole animated instance on the site). Extend the inline script in `Header.astro` with a `triggerNavLogoAnimation()` helper that adds `.is-animating` to `#header-brand-logo .brand-cursor-bar` once when it becomes visible—triggered via `setLogoVisible(true)` after scrolling past `#header-scroll-sentinel` on the homepage (`fadeLogoOnScroll === true`), or via `IntersectionObserver` on `#header-brand-logo` on subpages (`fadeLogoOnScroll === false`). Clean up `.is-animating` on `animationend` (with fallback timeout) and skip animation when `prefers-reduced-motion: reduce` matches.
 ### Acceptance Criteria
-  - [ ] `Header.astro` passes `animate={true}` to `<BrandLogo />`.
-  - [ ] On the homepage (`/`), `#header-brand-logo` does NOT animate on initial load at `y = 0`; it triggers `.is-animating` once when scrolled past `#header-scroll-sentinel` and `data-visible="true"` is set.
-  - [ ] On subpages (`/about/`, `/projects/`, `/posts/`), `IntersectionObserver` triggers `.is-animating` once when `#header-brand-logo` enters the viewport.
-  - [ ] `.is-animating` is removed on `animationend` (no infinite loop), and `prefers-reduced-motion: reduce` suppresses the trigger.
+  - [x] `Header.astro` passes `animate={true}` to `<BrandLogo />`.
+  - [x] On the homepage (`/`), `#header-brand-logo` does NOT animate on initial load at `y = 0`; it triggers `.is-animating` once when scrolled past `#header-scroll-sentinel` and `data-visible="true"` is set.
+  - [x] On subpages (`/about/`, `/projects/`, `/posts/`), `IntersectionObserver` triggers `.is-animating` once when `#header-brand-logo` enters the viewport.
+  - [x] `.is-animating` is removed on `animationend` (no infinite loop), and `prefers-reduced-motion: reduce` suppresses the trigger.
 
+```yaml
+status: COMPLETED
+```
 ## Task T3: Simplify Homepage Hero Animations, Stage Badge/CTA Reveal & Remove `DecipherText`
 - status: PENDING
 - blocked_by: [T1]
