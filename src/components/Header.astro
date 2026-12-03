@@ -45,7 +45,7 @@ function isActive(href: string): boolean {
           : 'hover:opacity-80',
       ]}
     >
-      <BrandLogo height={26} class="h-6.5 w-auto shrink-0" decorative={true} />
+      <BrandLogo height={26} class="h-6.5 w-auto shrink-0" decorative={true} animate={true} />
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
@@ -135,35 +135,77 @@ function isActive(href: string): boolean {
 
   const headerLogo = document.getElementById('header-brand-logo');
   const headerSentinel = document.getElementById('header-scroll-sentinel');
-  if (headerLogo && headerSentinel) {
-    const setLogoVisible = (visible) => {
-      headerLogo.dataset.visible = visible ? 'true' : 'false';
-      if (visible) {
-        headerLogo.removeAttribute('aria-hidden');
-        headerLogo.removeAttribute('tabindex');
-      } else {
-        headerLogo.setAttribute('aria-hidden', 'true');
-        headerLogo.setAttribute('tabindex', '-1');
-      }
+  let animationTriggered = false;
+
+  function triggerNavLogoAnimation() {
+    if (animationTriggered || !headerLogo) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const cursorBar = headerLogo.querySelector('.brand-cursor-bar');
+    if (!cursorBar) return;
+
+    animationTriggered = true;
+    cursorBar.classList.add('is-animating');
+
+    const cleanup = () => {
+      cursorBar.classList.remove('is-animating');
+      cursorBar.removeEventListener('animationend', cleanup);
     };
 
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            const isScrolled = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
-            setLogoVisible(isScrolled);
-          }
-        },
-        { threshold: 0 }
-      );
-      observer.observe(headerSentinel);
-    } else {
-      const onScroll = () => {
-        setLogoVisible(headerSentinel.getBoundingClientRect().bottom <= 0);
+    cursorBar.addEventListener('animationend', cleanup);
+    setTimeout(cleanup, 3000); // Fallback
+  }
+
+  if (headerLogo) {
+    if (headerSentinel) {
+      const setLogoVisible = (visible) => {
+        headerLogo.dataset.visible = visible ? 'true' : 'false';
+        if (visible) {
+          headerLogo.removeAttribute('aria-hidden');
+          headerLogo.removeAttribute('tabindex');
+          triggerNavLogoAnimation();
+        } else {
+          headerLogo.setAttribute('aria-hidden', 'true');
+          headerLogo.setAttribute('tabindex', '-1');
+        }
       };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const isScrolled = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+              setLogoVisible(isScrolled);
+            }
+          },
+          { threshold: 0 }
+        );
+        observer.observe(headerSentinel);
+      } else {
+        const onScroll = () => {
+          setLogoVisible(headerSentinel.getBoundingClientRect().bottom <= 0);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+    } else {
+      // Subpages without headerSentinel
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                triggerNavLogoAnimation();
+                observer.disconnect();
+              }
+            }
+          },
+          { threshold: 0 }
+        );
+        observer.observe(headerLogo);
+      } else {
+        triggerNavLogoAnimation();
+      }
     }
   }
 </script>

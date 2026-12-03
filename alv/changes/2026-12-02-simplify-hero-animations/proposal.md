@@ -27,7 +27,7 @@ The homepage hero section (`src/pages/index.astro`, `src/components/DecipherText
 
 ## Best-Practice Design Direction
 
-Following modern executive / B2B web motion best practices (2025–2026):
+Following modern executive / B2B web motion best practices (2025–2026) [assumption: calm, editorial motion with a single continuous ambient focal point improves executive readability and conversion over multi-stage typewriter effects]:
 
 - **One focal continuous motion**: Let `HeroAsciiBackground` be the sole continuous atmospheric animation in the hero. Everything inside the hero text card should feel calm, editorial, and authoritative.
 - **Instant LCP & Scannable Value Proposition**: Remove the typewriter/glyph-scramble `DecipherText` animation from the hero. Render the tagline and subline immediately as clean, semantic typography (preserving the exact copy, `font-mono` styling, and Catppuccin accent highlights on `roadmap`, `reliable releases`, and `Aliveness Ventures`) so the message is legible within <400ms with zero mid-typing reflow or `min-h` layout hacks.
@@ -49,6 +49,7 @@ Following modern executive / B2B web motion best practices (2025–2026):
 Replacing the noisy multi-stage hero text/logo animations with a calm two-beat editorial reveal and moving the signature Keolo cursor-blink exclusively to the main nav logo on scroll-into-view will make the homepage feel noticeably more refined, executive, and faster to read and act on [assumption: executive and founder visitors evaluate homepage positioning faster and convert at higher rates when the hero copy is immediately legible without character-scrambling delays or perpetual UI chrome motion].
 
 ### Target Outcomes
+
 1. **Hero time-to-read & time-to-CTA drops from ~3.8s to <0.9s** by removing `DecipherText` character scrambling [F2].
 2. **Zero looping animations inside the hero text card or chrome** (hero logo is static, scroll indicator does not bob infinitely, only `HeroAsciiBackground` runs continuously) [F1, F3].
 3. **Uncluttered opening frame**: Badge and CTA buttons start hidden and unveil smoothly right after the brand wordmark and value proposition settle [F1, F2].
@@ -65,6 +66,16 @@ Replacing the noisy multi-stage hero text/logo animations with a calm two-beat e
 - **[F6]** `src/lib/__tests__/site-build.test.ts` contains build-output verification tests asserting `DecipherText`, hero CTA reveal behavior, `BrandLogo` cursor animation rules, and `prefers-reduced-motion` / `<noscript>` fallbacks.
 
 ## Success Metrics & Verification Plan
+
+| Metric | Baseline | Target | Verification |
+|---|---|---|---|
+| Hero time-to-read & time-to-CTA | ~3.8s (`DecipherText` scramble + delay) [F1] | `< 1.0s` total two-beat reveal (`<= 450ms` copy legible) | CSS animation timing audit + `site-build.test.ts` |
+| Looping animations inside hero card/chrome | 2 (`startHeroLogoLoop`, `heroScrollFloat`) [F1] | 0 (only `HeroAsciiBackground` runs continuously) | HTML/CSS assertions in `site-build.test.ts` |
+| `BrandLogo` cursor-blink scope | 3 locations (hero, header, footer; auto-plays off-screen) [F1] | 1 location (`Header.astro` only, triggered on scroll/viewport entry) | `site-build.test.ts` assertions on hero, header, footer |
+| Accessibility & no-JS fallback | Partial (`<noscript>` + reduced motion) | 100% static visibility under `prefers-reduced-motion: reduce` and `<noscript>` | `site-build.test.ts` + manual verification |
+| Build & test health | Passing | `npm run build` and `npm test` 100% green | CI / local Vitest suite |
+
+### Verification Steps
 
 1. **Hero Time-to-Read & Time-to-CTA (<1.0s)**: Beat 1 (card, static `#hero-brand-logo`, static tagline) settles within `<= 510ms` and Beat 2 (badge + CTAs) completes within `< 1.0s` with zero `decipher:complete` dependency and zero Cumulative Layout Shift (CLS = 0).
 2. **Zero Looping Hero Chrome**: Built `dist/index.html` contains zero occurrences of `data-decipher-text`, `decipher:complete`, `startHeroLogoLoop`, `hero-cursor-bar`, or `heroScrollFloat`.

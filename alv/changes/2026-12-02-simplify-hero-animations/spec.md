@@ -51,20 +51,19 @@ This specification defines the simplified, executive-grade motion behavior for t
 - **When** the page loads at scroll position `y = 0`
 - **Then** `#header-brand-logo` remains hidden and its `.brand-cursor-bar` does NOT animate
 - **When** the visitor scrolls down past `#header-scroll-sentinel` and `#header-brand-logo` transitions to `data-visible="true"`
-- **Then** the main nav logo's `.brand-cursor-bar` receives `.is-animating` and plays `keolo-cursor-blink` once (synced with its fade-in so the visitor actually sees the blink)
-- **And** when the animation ends (`animationend` or fallback timeout), `.is-animating` is cleaned up cleanly without looping
-- **And** on subpages (`/about/`, `/projects/`, `/posts/`, etc.) where `#header-brand-logo` is immediately visible at the top of the viewport, an `IntersectionObserver` triggers `.is-animating` once when the nav logo is intersecting the viewport.
+- **Then** `Header.astro` adds the `.is-animating` class to `.brand-cursor-bar` inside `#header-brand-logo` exactly once, triggering `keolo-cursor-blink`
+- **And** on subpages where the header is fixed/sticky at the top, `Header.astro` uses an `IntersectionObserver` on `#header-brand-logo` to trigger `.is-animating` once when it enters the viewport
+- **And** when `animationend` fires, `.is-animating` is removed and the animation does not loop or repeat
+- **And** visitors with `prefers-reduced-motion: reduce` never trigger the animation.
 
-### Scenario 5: Accessibility, Reduced Motion & No-JS Fallbacks
-- **Given** a visitor has `prefers-reduced-motion: reduce` enabled
-- **When** they visit `/` or any subpage
-- **Then** all hero entrance animations (card, title, copy, badge, CTAs, switcher, scroll cue) are disabled (`animation: none; opacity: 1; transform: none; visibility: visible; pointer-events: auto`)
-- **And** the main nav `BrandLogo` cursor bar never animates (`animation: none; opacity: 1; filter: none`).
-- **Given** a visitor loads `/` with JavaScript disabled (`<noscript>`)
-- **When** the page renders
-- **Then** the hero badge, tagline, and CTA buttons are immediately visible, readable, and interactive (CSS-driven reveal or `<noscript>` override ensures zero elements remain stuck at `opacity: 0`).
+### Scenario 5: Accessibility, Reduced-Motion, and No-JS Parity
+- **Given** a user visits with `prefers-reduced-motion: reduce` or JavaScript disabled
+- **When** the hero card and navigation render
+- **Then** all hero elements (card, wordmark, tagline, badge, and CTA buttons) render immediately at `opacity: 1; transform: none` with zero animation delay or transition
+- **And** `<noscript>` styles guarantee immediate visibility of the role badge and CTA buttons if JavaScript fails to load or execute
+- **And** neither `#hero-brand-logo` nor `#header-brand-logo` nor the footer logo ever blinks or animates.
 
-### Scenario 6: Build & Automated Test Verification
+### Scenario 6: Test Suite & Build Verification
 - **Given** the updated components and pages are built via `npm run build`
 - **When** `npm test` (`vitest`) runs `src/lib/__tests__/site-build.test.ts`
 - **Then** all tests pass, verifying:
@@ -80,7 +79,7 @@ This specification defines the simplified, executive-grade motion behavior for t
 
 | Decision Branch | Context & Problem | Selected Option & Decision | Consequences & Rationale |
 | :--- | :--- | :--- | :--- |
-| **Branch 1 (Hero Copy Rendering & `DecipherText` Removal)** | `DecipherText.astro` runs a ~3s `requestAnimationFrame` glyph-scrambling typewriter loop that blocks visitors from reading the value proposition and delays CTA visibility on top of the live `HeroAsciiBackground`. | Remove `DecipherText.astro` completely and render the hero tagline and subline directly as static semantic HTML (`<p>`, `<strong>`, `<a>`) preserving `font-mono` typography and Catppuccin accent tokens. | Delivers instant LCP (<400ms readability), zero mid-typing reflow or `min-h` hacks, and removes ~460 lines of unused animation code. |
-| **Branch 2 (Badge & CTA Staged Reveal Choreography)** | Showing the role badge and CTA buttons on frame 0 clutters the opening frame alongside the brand wordmark and tagline, while gating CTAs behind hover or scroll harms mobile discoverability and conversion. | Use a pure CSS two-beat entrance (`animation-fill-mode: both`): Beat 1 (0–510ms) lands the card, wordmark, and copy; Beat 2 (360ms–980ms) smoothly unveils the badge and CTAs in-flow with `opacity` + `translateY`. | Keeps the opening frame calm and editorial while ensuring full CTA interactivity in <1.0s with zero CLS, zero JS event races, and automatic `<noscript>` / `prefers-reduced-motion` support. |
-| **Branch 3 (`BrandLogo` Animation Scope & Default State)** | `BrandLogo` currently enables `.brand-cursor-bar` by default across hero, header, and footer, causing an infinite 5s hero blink loop and off-screen animations in header and footer. | Change `BrandLogo.astro` to default `animate = false`, remove `isHero` / `.hero-cursor-bar` overrides, and opt in with `animate={true}` exclusively on the main navigation `<Header />` logo. | Eliminates competing perpetual motion in the hero card and wasted off-screen animations in the footer while preserving the signature Keolo cursor-blink as a focal nav detail. |
-| **Branch 4 (Main Nav Logo Viewport Triggering)** | On the homepage (`headerPlacement="below-hero"`), `#header-brand-logo` starts at `opacity-0`, so CSS auto-play finishes unseen; on subpages, it should animate once upon entering view without looping. | Set `.brand-cursor-bar` to `animation: none` by default and trigger `.is-animating` once via `Header.astro` when `#header-scroll-sentinel` reveals the logo on `/` or via `IntersectionObserver` on subpages, respecting `prefers-reduced-motion`. | Guarantees the cursor-blink plays exactly once when actually visible to the user on both homepage scroll and subpage arrival, with clean `animationend` cleanup. |
+| **D1: Branch 1 (Hero Copy Rendering & `DecipherText` Removal)** | `DecipherText.astro` runs a ~3s `requestAnimationFrame` glyph-scrambling typewriter loop that blocks visitors from reading the value proposition and delays CTA visibility on top of the live `HeroAsciiBackground`. | Remove `DecipherText.astro` completely and render the hero tagline and subline directly as static semantic HTML (`<p>`, `<strong>`, `<a>`) preserving `font-mono` typography and Catppuccin accent tokens. | Delivers instant LCP (<400ms readability), zero mid-typing reflow or `min-h` hacks, and removes ~460 lines of unused animation code. |
+| **D2: Branch 2 (Badge & CTA Staged Reveal Choreography)** | Showing the role badge and CTA buttons on frame 0 clutters the opening frame alongside the brand wordmark and tagline, while gating CTAs behind hover or scroll harms mobile discoverability and conversion. | Use a pure CSS two-beat entrance (`animation-fill-mode: both`): Beat 1 (0–510ms) lands the card, wordmark, and copy; Beat 2 (360ms–980ms) smoothly unveils the badge and CTAs in-flow with `opacity` + `translateY`. | Keeps the opening frame calm and editorial while ensuring full CTA interactivity in <1.0s with zero CLS, zero JS event races, and automatic `<noscript>` / `prefers-reduced-motion` support. |
+| **D3: Branch 3 (`BrandLogo` Animation Scope & Default State)** | `BrandLogo` currently enables `.brand-cursor-bar` by default across hero, header, and footer, causing an infinite 5s hero blink loop and off-screen animations in header and footer. | Change `BrandLogo.astro` to default `animate = false`, remove `isHero` / `.hero-cursor-bar` overrides, and opt in with `animate={true}` exclusively on the main navigation `<Header />` logo. | Eliminates competing perpetual motion in the hero card and wasted off-screen animations in the footer while preserving the signature Keolo cursor-blink as a focal nav detail. |
+| **D4: Branch 4 (Main Nav Logo Viewport Triggering)** | On the homepage (`headerPlacement="below-hero"`), `#header-brand-logo` starts at `opacity-0`, so CSS auto-play finishes unseen; on subpages, it should animate once upon entering view without looping. | Set `.brand-cursor-bar` to `animation: none` by default and trigger `.is-animating` once via `Header.astro` when `#header-scroll-sentinel` reveals the logo on `/` or via `IntersectionObserver` on subpages, respecting `prefers-reduced-motion`. | Guarantees the cursor-blink plays exactly once when actually visible to the user on both homepage scroll and subpage arrival, with clean `animationend` cleanup. |
