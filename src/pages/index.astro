@@ -599,30 +599,11 @@ const engagementModels = [
   }
 
   .hero-reveal {
-    animation: heroBadgeFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
-  }
-
-  .hero-reveal {
     animation: heroFadeInUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
   }
 
   .hero-title-enter {
-    animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
-  }
-
-  .hero-reveal {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(14px);
-  }
-
-  .hero-reveal.is-visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-    animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: heroFadeInUp 0.51s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
   }
 
   .hero-switcher-enter {
@@ -638,10 +619,8 @@ const engagementModels = [
     .hero-card-enter,
     .hero-reveal,
     .hero-title-enter,
-    .hero-reveal,
     .hero-switcher-enter,
-    .hero-scroll-enter,
-    .hero-scroll-enter a {
+    .hero-scroll-enter {
       animation: none !important;
       opacity: 1 !important;
       visibility: visible !important;

@@ -60,13 +60,16 @@ status: COMPLETED
   5. Remove the infinite `heroScrollFloat` animation on the scroll-down cue (keep subtle hover translate only).
   6. Update `<noscript>` and `@media (prefers-reduced-motion: reduce)` rules so badge, copy, and CTAs render immediately with zero hidden traps.
 ### Acceptance Criteria
-  - [ ] `src/components/DecipherText.astro` is deleted and zero references remain in `src/`.
-  - [ ] Hero tagline and subline render directly in `src/pages/index.astro` with identical copy, link attributes, and Catppuccin colors.
-  - [ ] `#hero-brand-logo` renders statically without `.brand-cursor-bar`, `.hero-cursor-bar`, or `startHeroLogoLoop`.
-  - [ ] Hero badge and CTA buttons start hidden (`opacity: 0`) and reveal smoothly in Beat 2 without waiting on `decipher:complete`, completing in `< 1.0s` with zero CLS.
-  - [ ] `heroScrollFloat` infinite animation is removed.
-  - [ ] `<noscript>` and `prefers-reduced-motion: reduce` render all hero elements immediately visible.
+  - [x] `src/components/DecipherText.astro` is deleted and zero references remain in `src/`.
+  - [x] Hero tagline and subline render directly in `src/pages/index.astro` with identical copy, link attributes, and Catppuccin colors.
+  - [x] `#hero-brand-logo` renders statically without `.brand-cursor-bar`, `.hero-cursor-bar`, or `startHeroLogoLoop`.
+  - [x] Hero badge and CTA buttons start hidden (`opacity: 0`) and reveal smoothly in Beat 2 without waiting on `decipher:complete`, completing in `< 1.0s` with zero CLS.
+  - [x] `heroScrollFloat` infinite animation is removed.
+  - [x] `<noscript>` and `prefers-reduced-motion: reduce` render all hero elements immediately visible.
 
+```yaml
+status: COMPLETED
+```
 ## Task T4: Update Build Verification Tests & Verify Full Build/Lint/Test Suite
 - status: PENDING
 - blocked_by: [T1, T2, T3]

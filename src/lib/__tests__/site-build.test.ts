@@ -335,8 +335,9 @@ describe('production dist output (when built)', () => {
 
       // Hero badge and CTA buttons start hidden and reveal
       expect(indexHtml).toContain('id="hero-cta-container"');
-      expect(indexHtml).toMatch(/\.hero-reveal(?:\[[^\]]+\])?\s*\{[^}]*opacity:\s*0/);
-      expect(indexHtml).toMatch(/\.hero-reveal(?:\[[^\]]+\])?\.is-visible\s*\{[^}]*opacity:\s*1/);
+      expect(indexHtml).toMatch(
+        /\.hero-reveal(?:\[[^\]]+\])?\s*\{[^}]*animation:[^}]*heroFadeInUp/
+      );
 
       // No heroScrollFloat infinite animation
       expect(indexHtml).not.toContain('heroScrollFloat');
