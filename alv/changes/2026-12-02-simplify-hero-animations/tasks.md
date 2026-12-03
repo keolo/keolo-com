@@ -22,11 +22,14 @@ related:
 - **Description**:
   Update `src/components/BrandLogo.astro` so `animate` defaults to `false` and remove the `isHero` prop and `.hero-cursor-bar` overrides. Update CSS so `.brand-cursor-bar` has `animation: none` by default and plays `keolo-cursor-blink 2.5s ease-in-out both` only when `.is-animating` is added, with `@media (prefers-reduced-motion: reduce)` disabling the animation cleanly. Confirm `src/components/Footer.astro` inherits `animate={false}` and renders statically.
 ### Acceptance Criteria
-  - [ ] `BrandLogo.astro` defaults `animate` to `false` and has no `isHero` prop or `.hero-cursor-bar` selector.
-  - [ ] `.brand-cursor-bar` does not auto-play on load (`animation: none`) and animates only when `.brand-cursor-bar.is-animating` is active.
-  - [ ] `Footer.astro` renders `<BrandLogo />` without `.brand-cursor-bar`.
-  - [ ] `prefers-reduced-motion: reduce` disables `.brand-cursor-bar.is-animating`.
+  - [x] `BrandLogo.astro` defaults `animate` to `false` and has no `isHero` prop or `.hero-cursor-bar` selector.
+  - [x] `.brand-cursor-bar` does not auto-play on load (`animation: none`) and animates only when `.brand-cursor-bar.is-animating` is active.
+  - [x] `Footer.astro` renders `<BrandLogo />` without `.brand-cursor-bar`.
+  - [x] `prefers-reduced-motion: reduce` disables `.brand-cursor-bar.is-animating`.
 
+```yaml
+status: COMPLETED
+```
 ## Task T2: Wire Main Nav `BrandLogo` Scroll-Into-View Animation in `Header.astro`
 - status: PENDING
 - blocked_by: [T1]
