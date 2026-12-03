@@ -69,7 +69,11 @@ related:
 - **Description**:
   Update `src/lib/__tests__/site-build.test.ts` to replace obsolete `DecipherText` and 5s hero-logo-loop assertions with tests validating the simplified two-beat hero reveal, static hero/footer logos, and main-nav-only scroll-triggered cursor animation. Run `npm run build`, `npm test`, and linting/typechecks to confirm everything passes cleanly.
 ### Acceptance Criteria
-  - [ ] Obsolete `DecipherText` and hero 5s loop tests in `src/lib/__tests__/site-build.test.ts` are updated/replaced to assert all new spec scenarios.
-  - [ ] `npm run build` succeeds with zero errors or warnings.
-  - [ ] `npm test` passes 100% of test suites.
-  - [ ] `npm run lint` / `astro check` (if configured in `package.json`) passes cleanly.
+  - [x] Obsolete `DecipherText` and hero 5s loop tests in `src/lib/__tests__/site-build.test.ts` are updated/replaced to assert all new spec scenarios.
+  - [x] `npm run build` succeeds with zero errors or warnings.
+  - [x] `npm test` passes 100% of test suites.
+  - [x] `npm run lint` / `astro check` (if configured in `package.json`) passes cleanly.
+
+```yaml
+status: COMPLETED
+```

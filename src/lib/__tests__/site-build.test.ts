@@ -224,53 +224,6 @@ describe('production dist output (when built)', () => {
   });
 
   it.skipIf(!hasDist)(
-    'renders animated typewriter decipher hero text with accessibility and fallback',
-    () => {
-      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-
-      expect(indexHtml).toContain('data-decipher-text');
-      expect(indexHtml).toContain('decipher-char');
-      expect(indexHtml).toContain('decipher-cursor');
-      expect(indexHtml).toContain('Aliveness Ventures');
-      expect(indexHtml).toContain('reliable releases');
-      expect(indexHtml).toContain('https://aliveness.ventures');
-      expect(indexHtml).toContain('sr-only');
-      expect(indexHtml).toContain('<noscript>');
-    }
-  );
-
-  it.skipIf(!hasDist)(
-    'prevents mobile Safari mid-word wrapping and cursor reflow jank in DecipherText',
-    () => {
-      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-
-      // Words are grouped in non-breaking .decipher-word spans
-      expect(indexHtml).toContain('class="decipher-word"');
-      expect(indexHtml).toMatch(/\.decipher-word(?:\[[^\]]+\])?\{[^}]*white-space:\s*nowrap/);
-
-      // Cursor is positioned out of text flow via absolute positioning & transform
-      expect(indexHtml).toMatch(/\.decipher-cursor(?:\[[^\]]+\])?\{[^}]*position:\s*absolute/);
-      expect(indexHtml).not.toContain('.after(cursor)');
-      expect(indexHtml).toContain('positionCursor');
-
-      // Text metrics and Safari text-size-adjust are locked
-      expect(indexHtml).toMatch(
-        /\.decipher-text(?:\[[^\]]+\])?\{[^}]*font-variant-ligatures:\s*none/
-      );
-      expect(indexHtml).toMatch(/\.decipher-text(?:\[[^\]]+\])?\{[^}]*font-kerning:\s*none/);
-      expect(indexHtml).toMatch(/\.decipher-text(?:\[[^\]]+\])?\{[^}]*text-size-adjust:\s*100%/);
-
-      // Scramble charset is alphanumeric-only (no UAX #14 line-breaking punctuation)
-      expect(indexHtml).toContain(
-        "const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';"
-      );
-
-      // Waits for webfont readiness before starting animation
-      expect(indexHtml).toContain('document.fonts.ready');
-    }
-  );
-
-  it.skipIf(!hasDist)(
     'verifies HeroAsciiBackground canvas component is mounted in index.html',
     () => {
       const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
@@ -365,64 +318,71 @@ describe('production dist output (when built)', () => {
     }
   );
 
-  it.skipIf(!hasDist)('hides hero CTA buttons until scrambled text animation completes', () => {
-    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-
-    // Container exists with hero-cta-enter class and data attribute
-    expect(indexHtml).toContain('id="hero-cta-container"');
-    expect(indexHtml).toContain('data-hero-cta');
-    expect(indexHtml).toContain('hero-cta-enter');
-
-    // Styles ensure initial hidden state and animated reveal class (supporting Astro scoped attributes)
-    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\s*\{[^}]*opacity:\s*0/);
-    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\s*\{[^}]*visibility:\s*hidden/);
-    expect(indexHtml).toMatch(/\.hero-cta-enter(?:\[[^\]]+\])?\.is-visible\s*\{[^}]*heroFadeInUp/);
-
-    // Decipher completion event listener and noscript fallback are present
-    expect(indexHtml).toContain('decipher:complete');
-    expect(indexHtml).toContain('<noscript>');
-    expect(indexHtml).toMatch(/<noscript>[\s\S]*?\.hero-cta-enter\s*\{[^}]*opacity:\s*1/);
-  });
-
   it.skipIf(!hasDist)(
-    'starts hero Keolo logo animation 5s after CTA finishes and loops every 5s, while main nav logo animates on load',
+    'validates the simplified two-beat hero reveal and static semantic copy',
     () => {
       const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
-      // Hero brand logo has id and unique hero-cursor-bar class
-      expect(indexHtml).toContain('id="hero-brand-logo"');
-      expect(indexHtml).toMatch(/id="hero-brand-logo"[\s\S]*?class="[^"]*brand-cursor-bar[^"]*"/);
-      expect(indexHtml).toMatch(/id="hero-brand-logo"[\s\S]*?class="[^"]*hero-cursor-bar[^"]*"/);
+      // DecipherText is completely removed
+      expect(indexHtml).not.toContain('data-decipher-text');
+      expect(indexHtml).not.toContain('decipher-char');
+      expect(indexHtml).not.toContain('decipher-word');
 
-      // Main nav logo has brand-cursor-bar but NOT hero-cursor-bar
-      expect(indexHtml).toMatch(/id="header-brand-logo"[\s\S]*?class="[^"]*brand-cursor-bar[^"]*"/);
-      expect(indexHtml).not.toMatch(
-        /id="header-brand-logo"[\s\S]*?class="[^"]*hero-cursor-bar[^"]*"/
-      );
+      // Static semantic hero copy is present
+      expect(indexHtml).toContain('Aliveness Ventures');
+      expect(indexHtml).toContain('reliable releases');
+      expect(indexHtml).toContain('https://aliveness.ventures');
 
-      // Standard brand cursor bar animates on load with 0.35s delay
-      expect(indexHtml).toMatch(
-        /\.brand-cursor-bar(?:\[[^\]]+\])?\s*\{[^}]*animation:[^;}]*keolo-cursor-blink/
-      );
-      expect(indexHtml).toMatch(/\.brand-cursor-bar(?:\[[^\]]+\])?\s*\{[^}]*\.?35s/);
+      // Hero badge and CTA buttons start hidden and reveal
+      expect(indexHtml).toContain('id="hero-cta-container"');
+      expect(indexHtml).toMatch(/\.hero-reveal(?:\[[^\]]+\])?\s*\{[^}]*opacity:\s*0/);
+      expect(indexHtml).toMatch(/\.hero-reveal(?:\[[^\]]+\])?\.is-visible\s*\{[^}]*opacity:\s*1/);
 
-      // Hero cursor bar suppresses initial load animation
-      expect(indexHtml).toMatch(
-        /\.brand-cursor-bar(?:\[[^\]]+\])?\.hero-cursor-bar\s*\{[^}]*animation:\s*none/
-      );
+      // No heroScrollFloat infinite animation
+      expect(indexHtml).not.toContain('heroScrollFloat');
 
-      // Hero animation triggers when is-animating class is active
-      expect(indexHtml).toMatch(/\.brand-cursor-bar(?:\[[^\]]+\])?\.hero-cursor-bar\.is-animating/);
-
-      // Script handles 5s delay after CTA animation and 5s looping interval
-      expect(indexHtml).toContain('startHeroLogoLoop');
-      expect(indexHtml).toContain('onCtaAnimationEnd');
-      expect(indexHtml).toMatch(
-        /logoStartTimer\s*=\s*setTimeout\s*\(\s*startHeroLogoLoop\s*,\s*5000\s*\)/
-      );
-      expect(indexHtml).toMatch(/logoLoopTimer\s*=\s*setTimeout\s*\(\s*runCycle\s*,\s*5000\s*\)/);
+      // Fallbacks
+      expect(indexHtml).toContain('<noscript>');
+      expect(indexHtml).toMatch(/<noscript>[\s\S]*?\.hero-reveal\s*\{[^}]*opacity:\s*1/);
     }
   );
+
+  it.skipIf(!hasDist)('validates static hero and footer logos with no animation classes', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    const heroLogoIdx = indexHtml.indexOf('id="hero-brand-logo"');
+    const nextSvgEnd = indexHtml.indexOf('</svg>', heroLogoIdx);
+    const heroLogoStr = indexHtml.substring(heroLogoIdx, nextSvgEnd);
+
+    expect(heroLogoStr).not.toContain('brand-cursor-bar');
+    expect(heroLogoStr).not.toContain('hero-cursor-bar');
+    expect(indexHtml).not.toContain('startHeroLogoLoop');
+
+    const footerMatch = indexHtml.match(/<footer[\s\S]*?<\/footer>/);
+    if (footerMatch) {
+      expect(footerMatch[0]).not.toContain('brand-cursor-bar');
+    }
+  });
+
+  it.skipIf(!hasDist)('validates main-nav-only scroll-triggered cursor animation', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    const headerLogoIdx = indexHtml.indexOf('id="header-brand-logo"');
+    const headerSvgEnd = indexHtml.indexOf('</svg>', headerLogoIdx);
+    const headerLogoStr = indexHtml.substring(headerLogoIdx, headerSvgEnd);
+
+    expect(headerLogoStr).toContain('brand-cursor-bar');
+
+    expect(indexHtml).toMatch(/\.brand-cursor-bar(?:\[[^\]]+\])?\s*\{[^}]*animation:[^;}]*none/);
+    expect(indexHtml).toMatch(
+      /\.brand-cursor-bar(?:\[[^\]]+\])?\.is-animating\s*\{[^}]*animation:[^;}]*keolo-cursor-blink/
+    );
+    expect(indexHtml).toContain('triggerNavLogoAnimation');
+
+    const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
+    expect(aboutHtml).not.toContain('id="header-scroll-sentinel"');
+    expect(aboutHtml).toContain('triggerNavLogoAnimation');
+  });
 
   it.skipIf(!hasDist)('verifies homepage sections order with highlights at the bottom', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
