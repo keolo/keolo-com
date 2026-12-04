@@ -63,7 +63,7 @@ blocks: [T4]
 ## Task T4: Execute Build Validation and Gate Verification
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2, T3]
 blocks: []
 ```
@@ -72,7 +72,7 @@ blocks: []
 - **Description**:
   Run full static analysis, test suites, and production build checks (`pnpm run check`, `pnpm run test`, `pnpm run build`). Execute `alv gate check dor` to confirm all local Definition of Ready gates pass cleanly.
 ### Acceptance Criteria
-  - [ ] `pnpm run check` passes with 0 TypeScript and Astro errors.
-  - [ ] `pnpm run test` passes all Vitest test suites.
-  - [ ] `pnpm run build` completes successfully and emits valid production static HTML and inline Pele SVGs.
-  - [ ] `alv gate check dor alv/changes/2026-12-03-a-case-study-for-whisperguide-ensure-it-lacks` passes all local criteria.
+  - [x] `pnpm run check` passes with 0 TypeScript and Astro errors.
+  - [x] `pnpm run test` passes all Vitest test suites.
+  - [x] `pnpm run build` completes successfully and emits valid production static HTML and inline Pele SVGs.
+  - [x] `alv gate check dor alv/changes/2026-12-03-a-case-study-for-whisperguide-ensure-it-lacks` passes all local criteria.
