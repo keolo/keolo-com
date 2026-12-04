@@ -24,7 +24,7 @@ Alveron is a development platform designed to let AI agents safely and reliably 
 
 ## The Problem
 
-AI coding assistants are great at generating snippets, but when given the autonomy to work across entire projects, they introduce serious risks:
+AI coding assistants are great with small tasks, but when given the autonomy to work across entire projects, they introduce serious risks:
 
 - **Unsafe system access:** Autonomous agents can accidentally modify your local machine, run destructive commands, or delete files.
 - **Vague definitions of "done":** Agents often guess at requirements, hallucinate completion, or declare victory while tests are still failing.
