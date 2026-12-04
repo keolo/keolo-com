@@ -1,0 +1,380 @@
+---
+import type { RecommendedPost } from '../lib/content';
+
+export interface Props {
+  posts: RecommendedPost[];
+  id?: string;
+}
+
+const { posts, id = 'post-carousel' } = Astro.props;
+const totalPadded = String(posts.length).padStart(2, '0');
+---
+
+{
+  posts.length > 0 && (
+    <div
+      class="post-carousel group/carousel my-10 focus:outline-none"
+      data-post-carousel={id}
+      tabindex="0"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Recommended posts"
+    >
+      <div class="mb-5 flex items-center justify-between">
+        <h2 class="text-xl font-bold tracking-tight text-ctp-text">Recommended for you</h2>
+
+        {/* Controls HUD */}
+        {posts.length > 1 && (
+          <div class="flex items-center gap-3">
+            <span
+              data-post-counter
+              class="font-mono text-sm tracking-wider text-ctp-overlay1 hidden sm:block"
+            >
+              01 / {totalPadded}
+            </span>
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                data-post-prev
+                aria-label="Previous post"
+                class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0 text-ctp-text transition hover:bg-ctp-surface1 active:scale-95"
+              >
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-post-next
+                aria-label="Next post"
+                class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0 text-ctp-text transition hover:bg-ctp-surface1 active:scale-95"
+              >
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div class="sr-only" aria-live="polite" data-post-live>
+        Post 1 of {posts.length}
+      </div>
+
+      {/* Stage */}
+      <div
+        class="post-carousel-stage relative -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-y select-none"
+        data-post-stage
+      >
+        {posts.map((post, idx) => (
+          <div
+            class="post-carousel-slide"
+            data-post-slide={idx}
+            aria-hidden={idx === 0 ? 'false' : 'true'}
+          >
+            <a
+              href={`/posts/${post.slug}/`}
+              class="group block h-full overflow-hidden rounded-2xl bg-ctp-surface0/50 border border-ctp-surface1 transition hover:bg-ctp-surface0 hover:border-ctp-surface2 focus:outline-none focus:ring-2 focus:ring-ctp-lavender focus:ring-offset-2 focus:ring-offset-ctp-base"
+              draggable="false"
+            >
+              {post.data.cover?.image && (
+                <div class="aspect-video w-full overflow-hidden bg-ctp-crust">
+                  <img
+                    src={
+                      post.data.cover.image.startsWith('/')
+                        ? post.data.cover.image
+                        : `/${post.data.cover.image}`
+                    }
+                    alt={post.data.title}
+                    class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    draggable="false"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="flex flex-col p-5 h-full">
+                {post.data.tags && post.data.tags.length > 0 && (
+                  <div class="mb-3 flex flex-wrap gap-1.5">
+                    {post.data.tags.slice(0, 3).map((tag: string) => (
+                      <span class="rounded-md bg-ctp-surface1/50 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-ctp-subtext1 uppercase">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <h3 class="mb-2 text-lg font-bold leading-snug text-ctp-text group-hover:text-ctp-lavender transition-colors line-clamp-2">
+                  {post.data.title}
+                </h3>
+                {post.data.description && (
+                  <p class="text-sm leading-relaxed text-ctp-subtext0 line-clamp-3">
+                    {post.data.description}
+                  </p>
+                )}
+              </div>
+            </a>
+          </div>
+        ))}
+      </div>
+
+      {/* Morphing Pill Indicators for mobile */}
+      {posts.length > 1 && (
+        <div
+          class="mt-6 flex items-center justify-center gap-1.5 sm:hidden"
+          role="tablist"
+          aria-label="Post slides"
+        >
+          {posts.map((_, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-post-dot={idx}
+              aria-label={`View post ${idx + 1}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'h-1.5 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-lavender',
+                idx === 0
+                  ? 'is-active w-6 bg-ctp-lavender'
+                  : 'w-1.5 bg-ctp-surface2 hover:bg-ctp-overlay1',
+              ]}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+<style>
+  /* No-JS Native CSS Scroll-Snap Fallback */
+  .post-carousel-stage {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem; /* padding for focus rings */
+  }
+  .post-carousel-stage::-webkit-scrollbar {
+    display: none;
+  }
+  .post-carousel-slide {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+    position: relative;
+    max-width: 400px;
+  }
+
+  @media (min-width: 640px) {
+    .post-carousel-slide {
+      flex: 0 0 calc(50% - 0.625rem);
+      scroll-snap-align: start;
+    }
+  }
+  @media (min-width: 768px) {
+    .post-carousel-slide {
+      flex: 0 0 calc(33.333% - 0.833rem);
+    }
+  }
+
+  /* JS-enabled Spring Physics Mode */
+  [data-post-carousel][data-carousel-ready='true'] .post-carousel-stage {
+    display: block;
+    overflow: hidden;
+    height: 420px; /* will be synced via JS */
+    gap: 0;
+    padding-bottom: 0;
+  }
+  [data-post-carousel][data-carousel-ready='true'] .post-carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 85%;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+    right: 0; /* center trick with left: 0, right: 0, margin: auto */
+    /* actually we can just center it and apply transforms */
+    left: 50%;
+    right: auto;
+    margin-left: -42.5%;
+  }
+
+  @media (min-width: 640px) {
+    [data-post-carousel][data-carousel-ready='true'] .post-carousel-slide {
+      width: 320px;
+      margin-left: -160px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-carousel-slide {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  import {
+    circularDistance,
+    createSpringCarousel,
+    formatSlideCounter,
+  } from '../lib/carousel-motion';
+
+  function initPostCarousels() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-post-carousel]');
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    roots.forEach((root) => {
+      if (root.dataset.carouselReady === 'true') return;
+
+      const stage = root.querySelector<HTMLElement>('[data-post-stage]');
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-post-slide]'));
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-post-dot]'));
+      const counterEl = root.querySelector<HTMLElement>('[data-post-counter]');
+      const liveEl = root.querySelector<HTMLElement>('[data-post-live]');
+
+      const total = slides.length;
+      if (!stage || total === 0) return;
+
+      // Enhance markup for JS mode
+      root.dataset.carouselReady = 'true';
+
+      function syncHeight() {
+        if (!stage) return;
+        let maxHeight = 0;
+        slides.forEach((slide) => {
+          // Temporarily remove absolute positioning to measure natural height if needed
+          // Or just measure height assuming content determines it
+          const h = slide.offsetHeight;
+          if (h > maxHeight) maxHeight = h;
+        });
+        if (maxHeight > 0) {
+          stage.style.height = `${maxHeight}px`;
+        }
+      }
+
+      function updateMetadata(activeIndex: number) {
+        if (counterEl) {
+          counterEl.textContent = formatSlideCounter(activeIndex, total);
+        }
+        if (liveEl) {
+          liveEl.textContent = `Post ${activeIndex + 1} of ${total}`;
+        }
+
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIndex;
+          dot.setAttribute('aria-selected', String(isActive));
+          dot.classList.toggle('is-active', isActive);
+          dot.classList.toggle('w-6', isActive);
+          dot.classList.toggle('bg-ctp-lavender', isActive);
+          dot.classList.toggle('w-1.5', !isActive);
+          dot.classList.toggle('bg-ctp-surface2', !isActive);
+          dot.classList.toggle('hover:bg-ctp-overlay1', !isActive);
+        });
+      }
+
+      // We want responsive spacing
+      function getOffsetFactor() {
+        if (window.innerWidth < 640) return 105;
+        if (window.innerWidth < 768) return 110;
+        return 105;
+      }
+
+      const controller = createSpringCarousel({
+        total,
+        spring: { stiffness: 280, damping: 28, mass: 1 },
+        reducedMotion,
+        onRender: (position, activeIndex) => {
+          const offsetFactor = getOffsetFactor();
+          slides.forEach((slide, idx) => {
+            const dist = circularDistance(idx, position, total);
+            const absDist = Math.abs(dist);
+            // Hide slides that are too far
+            const visible = absDist < 3;
+
+            if (!visible) {
+              slide.style.opacity = '0';
+              slide.style.pointerEvents = 'none';
+              slide.style.transform = `translate3d(${dist > 0 ? 300 : -300}%, 0, 0)`;
+              slide.setAttribute('aria-hidden', 'true');
+              return;
+            }
+
+            const translateX = dist * offsetFactor;
+            // Slight scale down for non-active slides
+            const scale = Math.max(0.85, 1 - absDist * 0.05);
+            // Less opacity for distant slides
+            const opacity = Math.max(0, 1 - absDist * 0.4);
+
+            slide.style.transform = `translate3d(${translateX}%, 0, 0) scale(${scale.toFixed(4)})`;
+            slide.style.opacity = opacity.toFixed(3);
+            slide.style.pointerEvents = absDist < 0.5 ? 'auto' : 'none';
+            slide.setAttribute('aria-hidden', idx === activeIndex ? 'false' : 'true');
+            slide.style.zIndex = String(Math.round(10 - absDist));
+          });
+        },
+        onActiveChange: updateMetadata,
+      });
+
+      // Measure height when images load
+      syncHeight();
+      setTimeout(syncHeight, 100);
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(syncHeight);
+        slides.forEach((s) => ro.observe(s));
+      }
+
+      if (total > 1) {
+        controller.attachDrag(stage);
+      }
+
+      root.querySelector('[data-post-prev]')?.addEventListener('click', () => controller.step(-1));
+      root.querySelector('[data-post-next]')?.addEventListener('click', () => controller.step(1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => controller.goTo(i)));
+
+      root.addEventListener('keydown', (event) => {
+        // Prevent interfering with input elements if any
+        if ((event.target as HTMLElement).tagName.match(/INPUT|TEXTAREA|SELECT/)) return;
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          controller.step(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          controller.step(1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          controller.goTo(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          controller.goTo(total - 1);
+        }
+      });
+    });
+  }
+
+  // Support Astro View Transitions
+  document.addEventListener('astro:page-load', initPostCarousels);
+  // Also run on standard load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPostCarousels);
+  } else {
+    initPostCarousels();
+  }
+</script>

@@ -35,7 +35,7 @@ blocks: [T2, T3, T4]
 ## Task T2: Author Interactive `PostCarousel.astro` Component
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3, T4]
 ```
@@ -44,11 +44,11 @@ blocks: [T3, T4]
 - **Description**:
   Create `src/components/PostCarousel.astro` utilizing `createSpringCarousel` from `src/lib/carousel-motion.ts`. Include rich post cards displaying title, description, cover image thumbnail, and topic tags. Wire touch/mouse drag handlers, chevron step buttons, counter HUD, and morphing pill indicators. Implement full keyboard navigation (Arrow keys, Home, End), ARIA carousel semantics, `aria-live` announcement region, and native CSS scroll-snap fallback for no-JS environments.
 ### Acceptance Criteria
-  - [ ] `src/components/PostCarousel.astro` is created matching Catppuccin theme styling.
-  - [ ] Touch/mouse swipe gestures drive spring motion physics smoothly via `carousel-motion.ts`.
-  - [ ] Keyboard arrows (Left, Right) and Home/End control slide navigation.
-  - [ ] ARIA attributes (`role="region"`, `aria-roledescription="carousel"`, `role="tablist"`, `aria-live`) meet accessibility criteria.
-  - [ ] Native CSS scroll-snap fallback renders functional cards when JavaScript is disabled or under `prefers-reduced-motion`.
+  - [x] `src/components/PostCarousel.astro` is created matching Catppuccin theme styling.
+  - [x] Touch/mouse swipe gestures drive spring motion physics smoothly via `carousel-motion.ts`.
+  - [x] Keyboard arrows (Left, Right) and Home/End control slide navigation.
+  - [x] ARIA attributes (`role="region"`, `aria-roledescription="carousel"`, `role="tablist"`, `aria-live`) meet accessibility criteria.
+  - [x] Native CSS scroll-snap fallback renders functional cards when JavaScript is disabled or under `prefers-reduced-motion`.
 
 ## Task T3: Integrate Carousel into `PostLayout.astro` and Post Route
 
