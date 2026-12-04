@@ -10,6 +10,10 @@ const standalonePosts = allPosts.filter((p) => !isEhrSeriesPost(p.slug));
 const ehrIndex = allPosts.find((p) => p.slug === 'how-to-build-an-ehr');
 const featuredPosts = [...standalonePosts.slice(0, 4), ...(ehrIndex ? [ehrIndex] : [])].slice(0, 5);
 const projects = await getPublishedProjects();
+const featuredProjectSlugs = ['evolve', 'alveron', 'whisperguide', 'joyo'];
+const featuredProjects = featuredProjectSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is NonNullable<typeof project> => Boolean(project));
 
 const highlights = [
   {
@@ -301,7 +305,7 @@ const engagementModels = [
 
       <div class="mt-8 grid gap-6 sm:grid-cols-2">
         {
-          projects.slice(0, 6).map((project, index) => (
+          featuredProjects.map((project, index) => (
             <a
               href={`/projects/${project.slug}/`}
               class="reveal-on-scroll group flex flex-col overflow-hidden rounded-2xl bg-ctp-surface0 transition"

@@ -8,6 +8,8 @@ role: 'Fractional CTO & Systems Architect'
 stage: 'Real-Time Audio · Somatics & Wellness'
 timeline: '8 Weeks'
 outcome: 'Engineered sub-100ms private whisper routing and zero-touch audio for live group breathwork sessions'
+cover:
+  image: 'images/covers/whisperguide.webp'
 tags:
   - 'Real-Time Audio'
   - 'Fractional CTO'

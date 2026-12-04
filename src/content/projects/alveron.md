@@ -2,7 +2,7 @@
 title: 'Alveron'
 description: 'Built a human-agentic foundry turning product ideas into dependable software.'
 draft: false
-weight: 10
+weight: 12
 showtoc: false
 role: 'Creator & Lead Architect'
 stage: 'Developer Platform · AI Automation'
