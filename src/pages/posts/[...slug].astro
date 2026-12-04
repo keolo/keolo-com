@@ -1,7 +1,12 @@
 ---
 import { render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
-import { getPublishedPosts, isEhrSeriesPost, type PostEntry } from '../../lib/content';
+import {
+  getPublishedPosts,
+  getRecommendedPosts,
+  isEhrSeriesPost,
+  type PostEntry,
+} from '../../lib/content';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -28,22 +33,7 @@ if (isEhr) {
     .map((p) => ({ slug: p.slug, title: p.data.title }));
 }
 
-const navigablePosts = allPosts.filter(
-  (p) => !isEhrSeriesPost(p.slug) || p.slug === 'how-to-build-an-ehr'
-);
-const currentNavIndex = navigablePosts.findIndex((p) => p.slug === post.slug);
-const rotatedPosts =
-  currentNavIndex >= 0
-    ? [...navigablePosts.slice(currentNavIndex + 1), ...navigablePosts.slice(0, currentNavIndex)]
-    : navigablePosts.filter((p) => p.slug !== post.slug);
-const relatedPosts = rotatedPosts
-  .filter((p) => p.slug !== post.slug)
-  .slice(0, 3)
-  .map((p) => ({
-    slug: p.slug,
-    title: p.data.title,
-    description: p.data.description,
-  }));
+const recommendedPosts = getRecommendedPosts(post, allPosts, { limit: 6 });
 ---
 
 <PostLayout
@@ -55,7 +45,7 @@ const relatedPosts = rotatedPosts
   seriesTitle={isEhr ? 'How to build an EHR' : undefined}
   seriesChapters={seriesChapters}
   currentSlug={post.slug}
-  relatedPosts={relatedPosts}
+  recommendedPosts={recommendedPosts}
 >
   <Content />
 </PostLayout>

@@ -53,7 +53,7 @@ blocks: [T3, T4]
 ## Task T3: Integrate Carousel into `PostLayout.astro` and Post Route
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2]
 blocks: [T4]
 ```
@@ -62,10 +62,10 @@ blocks: [T4]
 - **Description**:
   Update `src/layouts/PostLayout.astro` and `src/pages/posts/[...slug].astro`. Replace the legacy static 3-column `RelatedPost` grid with `<PostCarousel posts={recommendedPosts} />`. Ensure props and metadata flow cleanly from Astro content collection loader.
 ### Acceptance Criteria
-  - [ ] `src/layouts/PostLayout.astro` renders `<PostCarousel />` when recommended posts are present.
-  - [ ] Legacy static 3-column grid is cleanly replaced.
-  - [ ] `src/pages/posts/[...slug].astro` calls `getRecommendedPosts` and passes 4–6 recommendations.
-  - [ ] Mobile viewports display a clean horizontal carousel instead of an elongated vertical stack.
+  - [x] `src/layouts/PostLayout.astro` renders `<PostCarousel />` when recommended posts are present.
+  - [x] Legacy static 3-column grid is cleanly replaced.
+  - [x] `src/pages/posts/[...slug].astro` calls `getRecommendedPosts` and passes 4–6 recommendations.
+  - [x] Mobile viewports display a clean horizontal carousel instead of an elongated vertical stack.
 
 ## Task T4: Build Validation, Integration Tests & Gate Verification
 
