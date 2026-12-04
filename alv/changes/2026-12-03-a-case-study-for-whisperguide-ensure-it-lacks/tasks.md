@@ -47,7 +47,7 @@ blocks: [T3, T4]
 ## Task T3: Verify Catalog Grid, Homepage, and AI Index Syndication
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2]
 blocks: [T4]
 ```
@@ -56,9 +56,9 @@ blocks: [T4]
 - **Description**:
   Verify that the case study seamlessly integrates into the site's catalog grids and machine-readable feeds. Ensure the project appears in `/projects/`, the homepage featured grid, `/llms.txt`, and `/llms-full.txt`.
 ### Acceptance Criteria
-  - [ ] `/projects/` displays WhisperGuide card with summary and metadata.
-  - [ ] Homepage featured projects section displays WhisperGuide cleanly.
-  - [ ] `/llms.txt` and `/llms-full.txt` discover and index WhisperGuide's summary and body content.
+  - [x] `/projects/` displays WhisperGuide card with summary and metadata.
+  - [x] Homepage featured projects section displays WhisperGuide cleanly.
+  - [x] `/llms.txt` and `/llms-full.txt` discover and index WhisperGuide's summary and body content.
 
 ## Task T4: Execute Build Validation and Gate Verification
 
