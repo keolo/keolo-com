@@ -79,6 +79,40 @@ describe('Alveron case study sanitization', () => {
   });
 });
 
+describe('WhisperGuide case study sanitization', () => {
+  it('ensures WhisperGuide case study exists and is free of confidential strings', () => {
+    const wgPath = path.join(contentDir, 'projects', 'whisperguide.md');
+    expect(fs.existsSync(wgPath)).toBe(true);
+
+    const content = fs.readFileSync(wgPath, 'utf8');
+
+    // Frontmatter checks
+    expect(content).toContain("title: 'WhisperGuide'");
+    expect(content).toContain('role:');
+    expect(content).toContain('stage:');
+    expect(content).toContain('timeline:');
+    expect(content).toContain('outcome:');
+
+    // Prohibited identities
+    const confidentialNames = ['Dima'];
+    for (const name of confidentialNames) {
+      expect(content).not.toContain(name);
+    }
+
+    // Prohibited financials and billing
+    const confidentialFinancials = ['SOW-001', 'Net-15', '$'];
+    for (const amt of confidentialFinancials) {
+      expect(content).not.toContain(amt);
+    }
+
+    // Prohibited paths
+    const confidentialPaths = ['~/repos/whisperguide/workspace', '/Users/'];
+    for (const p of confidentialPaths) {
+      expect(content).not.toContain(p);
+    }
+  });
+});
+
 describe('production dist output (when built)', () => {
   const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
 
@@ -578,7 +612,6 @@ describe('production dist output (when built)', () => {
       ...walkFiles(distDir, '.xml'),
     ];
     const forbiddenPatterns = [
-      /whisperguide/i,
       /manifest\s+movies/i,
       /circles-love/i,
       /\bwillow\b/i,

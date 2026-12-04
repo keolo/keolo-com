@@ -14,7 +14,7 @@ related: []
 ## Task T1: Author Public-Safe and Jargon-Free Case Study (`src/content/projects/whisperguide.md`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: []
 blocks: [T2, T3, T4]
 ```
@@ -23,10 +23,10 @@ blocks: [T2, T3, T4]
 - **Description**:
   Create `src/content/projects/whisperguide.md` adhering to the `projects` Content Collection schema in `src/content.config.ts`. Position Keolo as Fractional CTO & Systems Architect leading a clean-room architectural turnaround. Articulate the human problem (participants resting with closed eyes, unable to interact with screens; facilitators needing quiet 1:1 communication without breaking music immersion). Explain the technical solution in plain, engaging English (two independent audio lanes, sub-100ms server-side private whispering, and zero-touch screen-sleep survivability). Include build-time Pele SVG diagrams. Strictly sanitize all contractor names, billing specifics, and local filesystem paths.
 ### Acceptance Criteria
-  - [ ] `src/content/projects/whisperguide.md` exists with valid Astro Content Collection frontmatter (`title: 'WhisperGuide'`, `role`, `stage`, `timeline: '8 Weeks'`, `outcome`, `weight: 25`, `draft: false`, `gallery: []`).
-  - [ ] Narrative is free of dense telecommunications jargon (no unexplained SDP renegotiation, ICE candidates, RTP packets, AEC/NS filters).
-  - [ ] Zero confidential employee names, private doc URLs, local repository paths, or billing numbers appear in prose or diagrams.
-  - [ ] All Mermaid code blocks compile to static inline SVGs via Pele with zero build errors.
+  - [x] `src/content/projects/whisperguide.md` exists with valid Astro Content Collection frontmatter (`title: 'WhisperGuide'`, `role`, `stage`, `timeline: '8 Weeks'`, `outcome`, `weight: 25`, `draft: false`, `gallery: []`).
+  - [x] Narrative is free of dense telecommunications jargon (no unexplained SDP renegotiation, ICE candidates, RTP packets, AEC/NS filters).
+  - [x] Zero confidential employee names, private doc URLs, local repository paths, or billing numbers appear in prose or diagrams.
+  - [x] All Mermaid code blocks compile to static inline SVGs via Pele with zero build errors.
 
 ## Task T2: Update Confidentiality & Site Build Tests (`src/lib/__tests__/site-build.test.ts`)
 
