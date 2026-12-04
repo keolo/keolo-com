@@ -616,6 +616,9 @@ describe('production dist output (when built)', () => {
       /circles-love/i,
       /\bwillow\b/i,
       /\bcircles\b/i,
+      /\bDima\b/i,
+      /\bSOW-001\b/i,
+      /\bNet-15\b/i,
     ];
 
     for (const file of builtFiles) {

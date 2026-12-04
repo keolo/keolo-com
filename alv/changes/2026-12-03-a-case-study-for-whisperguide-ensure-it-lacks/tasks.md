@@ -31,7 +31,7 @@ blocks: [T2, T3, T4]
 ## Task T2: Update Confidentiality & Site Build Tests (`src/lib/__tests__/site-build.test.ts`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3, T4]
 ```
@@ -40,9 +40,9 @@ blocks: [T3, T4]
 - **Description**:
   Update `src/lib/__tests__/site-build.test.ts` to add explicit test coverage for the WhisperGuide case study (verifying schema conformance, presence of executive metadata, and absence of sensitive contractor names, financial figures, or local paths). Adjust the global forbidden patterns to recognize the newly published WhisperGuide case study while maintaining strict confidentiality boundaries for personal identities, pricing terms, and other private client projects.
 ### Acceptance Criteria
-  - [ ] Dedicated test block asserts `whisperguide.md` exists and contains required frontmatter.
-  - [ ] Test verifies zero occurrences of private contractor names, billing figures, or local filesystem paths.
-  - [ ] Global confidentiality test passes cleanly without false positives on the approved WhisperGuide case study.
+  - [x] Dedicated test block asserts `whisperguide.md` exists and contains required frontmatter.
+  - [x] Test verifies zero occurrences of private contractor names, billing figures, or local filesystem paths.
+  - [x] Global confidentiality test passes cleanly without false positives on the approved WhisperGuide case study.
 
 ## Task T3: Verify Catalog Grid, Homepage, and AI Index Syndication
 
