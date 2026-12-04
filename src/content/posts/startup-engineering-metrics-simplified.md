@@ -1,6 +1,8 @@
 ---
 title: 'Startup engineering metrics simplified'
 draft: false
+description: 'A practical engineering dashboard for early-stage startups (5–50 engineers) that tracks delivery health without drowning teams in vanity metrics.'
+tags: ['Engineering Leadership', 'Startups', 'Engineering Metrics']
 hiddenInHomeList: true
 weight: 10
 ---

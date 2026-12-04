@@ -166,7 +166,14 @@ describe('production dist output (when built)', () => {
   it.skipIf(!hasDist)(
     'excludes draft posts from HTML routes, sitemap, RSS, and LLM indexes',
     () => {
-      const draftSlugs = ['ui-ux-design', 'how-to-hire-and-nurture-a-high-performing-team'];
+      const draftSlugs = [
+        'ui-ux-design',
+        'backend-implementation',
+        'devsecops-implementation',
+        'frontend-implementation',
+        'launch-and-support',
+        'how-to-hire-and-nurture-a-high-performing-team',
+      ];
 
       for (const slug of draftSlugs) {
         expect(fs.existsSync(path.join(distDir, 'posts', slug, 'index.html'))).toBe(false);
@@ -239,12 +246,86 @@ describe('production dist output (when built)', () => {
     expect(htmlFiles.length).toBeGreaterThan(10);
     for (const file of htmlFiles) {
       const html = fs.readFileSync(file, 'utf8');
-      expect(html, `Missing canonical in ${file}`).toContain('rel="canonical"');
+      const is404 = path.basename(file) === '404.html';
+      if (is404) {
+        expect(html, '404.html must have noindex robots meta').toContain(
+          '<meta name="robots" content="noindex, follow"'
+        );
+        expect(html, '404.html should not emit a canonical link').not.toContain('rel="canonical"');
+      } else {
+        expect(html, `Missing canonical in ${file}`).toContain('rel="canonical"');
+      }
       expect(html, `Missing og:title in ${file}`).toContain('property="og:title"');
       expect(html, `Missing twitter:card in ${file}`).toContain('name="twitter:card"');
       expect(html, `Missing JSON-LD in ${file}`).toContain('application/ld+json');
     }
   });
+
+  it.skipIf(!hasDist)(
+    'enforces indexing hygiene across sitemap, robots.txt, meta descriptions, and internal links',
+    () => {
+      // Custom 404 exists with noindex
+      const notFoundPath = path.join(distDir, '404.html');
+      expect(fs.existsSync(notFoundPath), 'Missing dist/404.html').toBe(true);
+
+      // Sitemap includes lastmod and excludes 404
+      const sitemapXml = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+      expect(sitemapXml).toContain('<lastmod>');
+      expect(sitemapXml).not.toContain('/404');
+
+      // robots.txt has no inline comments on directive lines
+      const robotsTxt = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
+      for (const line of robotsTxt.split(/\r?\n/)) {
+        if (/^(Disallow|Allow|User-agent|Sitemap):/i.test(line.trim())) {
+          expect(line, `Inline comment found in robots.txt directive: ${line}`).not.toContain('#');
+        }
+      }
+
+      // Every indexable HTML page has a real description, trailing-slash canonical, and valid trailing-slash internal links
+      const htmlFiles = walkFiles(distDir, '.html').filter((f) => path.basename(f) !== '404.html');
+      for (const file of htmlFiles) {
+        const html = fs.readFileSync(file, 'utf8');
+        const descMatch = html.match(/<meta name="description" content="([^"]*)"/);
+        expect(descMatch, `Missing description in ${file}`).not.toBeNull();
+        const desc = descMatch?.[1] ?? '';
+        expect(desc.length, `Description too short in ${file}: "${desc}"`).toBeGreaterThanOrEqual(
+          50
+        );
+        expect(desc, `Boilerplate fallback description in ${file}`).not.toContain('— by Keolo');
+
+        const canonMatch = html.match(/<link rel="canonical" href="([^"]*)"/);
+        expect(canonMatch, `Missing canonical in ${file}`).not.toBeNull();
+        expect(canonMatch?.[1], `Canonical missing trailing slash in ${file}`).toMatch(/\/$/);
+
+        for (const match of html.matchAll(/href="(\/[^"]*)"/g)) {
+          const href = match[1];
+          if (
+            href.startsWith('/_astro') ||
+            href.startsWith('/assets') ||
+            href.startsWith('/images') ||
+            href.startsWith('/favicon') ||
+            href.endsWith('.xml') ||
+            href.endsWith('.txt') ||
+            href.endsWith('.svg') ||
+            href.endsWith('.ico')
+          ) {
+            continue;
+          }
+          const clean = href.split('#')[0].split('?')[0];
+          expect(clean, `Non-trailing-slash internal link "${href}" in ${file}`).toMatch(/\/$/);
+          const targetFile = path.join(distDir, clean, 'index.html');
+          expect(fs.existsSync(targetFile), `Broken internal link "${href}" in ${file}`).toBe(true);
+        }
+      }
+
+      // Series chapter titles include series context
+      const introHtml = fs.readFileSync(
+        path.join(distDir, 'posts', 'how-to-build-an-ehr', 'introduction', 'index.html'),
+        'utf8'
+      );
+      expect(introHtml).toContain('<title>Introduction — How to build an EHR | Keolo</title>');
+    }
+  );
 
   it.skipIf(!hasDist)('verifies homepage hero tokens and header placement', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');

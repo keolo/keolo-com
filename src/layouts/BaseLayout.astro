@@ -12,6 +12,7 @@ export interface Props {
   tags?: string[];
   jsonLd?: Record<string, unknown>;
   headerPlacement?: 'top' | 'below-hero' | 'none';
+  noindex?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   tags = [],
   jsonLd,
   headerPlacement = 'top',
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -35,6 +37,7 @@ const {
       type={type}
       tags={tags}
       jsonLd={jsonLd}
+      noindex={noindex}
     />
   </head>
   <body class="flex min-h-screen flex-col bg-ctp-base font-sans text-ctp-text antialiased">

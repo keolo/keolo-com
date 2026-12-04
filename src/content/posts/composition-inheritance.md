@@ -1,7 +1,8 @@
 ---
 title: 'Composition over inheritance in Go: building clear & flexible code'
 draft: false
-description: 'Audience: Technical'
+description: 'Why Go rejects class-based inheritance in favor of struct embedding and interfaces, with practical patterns for clearer, more maintainable Go code.'
+tags: ['Go', 'Software Engineering', 'System Architecture']
 weight: 40
 hiddenInHomeList: true
 cover:

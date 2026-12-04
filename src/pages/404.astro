@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you are looking for could not be found on keolo.com."
+  noindex={true}
+>
+  <section class="mx-auto max-w-2xl py-16 text-center">
+    <p class="font-mono text-xs font-semibold tracking-wider text-ctp-overlay1 uppercase">404</p>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-ctp-text sm:text-4xl">Page not found</h1>
+    <p class="mt-4 text-base text-ctp-subtext0">
+      The page you requested may have been moved, renamed, or is no longer available.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
+      <a
+        href="/"
+        class="rounded-lg bg-ctp-lavender px-4 py-2.5 text-ctp-crust transition hover:bg-ctp-mauve"
+      >
+        Back to Home
+      </a>
+      <a
+        href="/projects/"
+        class="rounded-lg border border-ctp-surface1 bg-ctp-surface0 px-4 py-2.5 text-ctp-text transition hover:bg-ctp-surface1"
+      >
+        View Projects
+      </a>
+      <a
+        href="/posts/"
+        class="rounded-lg border border-ctp-surface1 bg-ctp-surface0 px-4 py-2.5 text-ctp-text transition hover:bg-ctp-surface1"
+      >
+        Read Posts
+      </a>
+      <a
+        href="/about/"
+        class="rounded-lg border border-ctp-surface1 bg-ctp-surface0 px-4 py-2.5 text-ctp-text transition hover:bg-ctp-surface1"
+      >
+        About
+      </a>
+    </div>
+  </section>
+</BaseLayout>

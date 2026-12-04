@@ -1,6 +1,9 @@
 ---
 title: "Vector math can't practice medicine"
 draft: false
+weight: 4
+description: 'Why standard RAG is a regulatory liability for clinical AI startups—and the auditable retrieval and reasoning architectures healthcare actually requires.'
+tags: ['HealthTech', 'Clinical AI', 'System Architecture', 'HIPAA', 'RAG']
 hiddenInHomeList: true
 ---
 

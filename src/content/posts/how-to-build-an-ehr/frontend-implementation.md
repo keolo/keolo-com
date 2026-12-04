@@ -1,6 +1,6 @@
 ---
 title: '🚧 Frontend implementation'
-draft: false
+draft: true
 hiddenInHomeList: true
 weight: 35
 ---

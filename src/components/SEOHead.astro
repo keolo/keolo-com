@@ -7,6 +7,7 @@ export interface Props {
   type?: 'website' | 'article';
   tags?: string[];
   jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   type = 'website',
   tags = [],
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const siteTitle = 'Keolo';
@@ -36,6 +38,10 @@ const defaultJsonLd =
         headline: title,
         description,
         url: canonicalUrl,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
         image: ogImage,
         keywords: tags.join(', '),
         author: {
@@ -51,14 +57,14 @@ const defaultJsonLd =
         publisher: {
           '@type': 'Person',
           name: 'Keolo',
-          url: 'https://keolo.com',
+          url: 'https://keolo.com/',
         },
       }
     : {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'Keolo',
-        url: 'https://keolo.com',
+        url: 'https://keolo.com/',
         description,
         author: {
           '@type': 'Person',
@@ -81,7 +87,13 @@ const structuredData = jsonLd ?? defaultJsonLd;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalUrl} />
+{
+  noindex ? (
+    <meta name="robots" content="noindex, follow" />
+  ) : (
+    <link rel="canonical" href={canonicalUrl} />
+  )
+}
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

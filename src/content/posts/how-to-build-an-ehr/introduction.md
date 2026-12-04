@@ -1,6 +1,8 @@
 ---
 title: 'Introduction'
 draft: false
+description: 'Overview of the How to Build an EHR series: key healthcare software concepts, Domain-Driven Design, Clean Architecture, and DevSecOps foundations.'
+tags: ['healthcare', 'system-design', 'ehr']
 hiddenInHomeList: true
 weight: 31
 cover:

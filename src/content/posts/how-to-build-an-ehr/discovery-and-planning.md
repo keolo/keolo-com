@@ -1,6 +1,8 @@
 ---
 title: 'Discovery & planning'
 draft: false
+description: 'How to run Event Storming, Domain Modeling, Example Mapping, and project roadmapping for an Electronic Health Record (EHR) appointment scheduling workflow.'
+tags: ['healthcare', 'domain-driven-design', 'ehr']
 hiddenInHomeList: true
 weight: 32
 ---

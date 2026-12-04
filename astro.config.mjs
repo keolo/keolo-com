@@ -7,10 +7,20 @@ import remarkPeleDiagrams from './src/lib/pele-diagrams';
 
 export default defineConfig({
   site: 'https://keolo.com',
+  trailingSlash: 'always',
   build: {
     inlineStylesheets: 'always',
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404.html'),
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
+    }),
+  ],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkPeleDiagrams],
