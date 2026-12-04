@@ -740,4 +740,36 @@ describe('production dist output (when built)', () => {
       }
     }
   });
+
+  it.skipIf(!hasDist)('verifies post carousel rendering and accessibility semantics', () => {
+    const postSlugs = [
+      'planned-vs-unplanned-work-in-agentic-development',
+      'spec-driven-development',
+      'vector-math-cant-practice-medicine',
+      'ai-harness-vs-guardrails',
+      'choosing-a-meta-repo-architecture',
+      'startup-engineering-metrics-simplified',
+      'how-to-build-an-ehr',
+    ];
+
+    for (const slug of postSlugs) {
+      const htmlPath = path.join(distDir, 'posts', slug, 'index.html');
+      if (!fs.existsSync(htmlPath)) continue;
+      const html = fs.readFileSync(htmlPath, 'utf8');
+
+      // Verify carousel presence and accessibility landmarks
+      expect(html, `Missing post carousel on /posts/${slug}/`).toContain('post-carousel');
+      expect(html).toContain('role="region"');
+      expect(html).toContain('aria-roledescription="carousel"');
+      expect(html).toContain('aria-label="Recommended posts"');
+      expect(html).toContain('data-post-carousel');
+      expect(html).toContain('Recommended for you');
+
+      // Verify no broken self-links inside carousel
+      const carouselMatch = html.match(/class="post-carousel[\s\S]*?<\/div>\s*<\/article>/);
+      if (carouselMatch) {
+        expect(carouselMatch[0]).not.toContain(`href="/posts/${slug}/"`);
+      }
+    }
+  });
 });

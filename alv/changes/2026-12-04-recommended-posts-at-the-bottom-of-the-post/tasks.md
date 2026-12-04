@@ -70,7 +70,7 @@ blocks: [T4]
 ## Task T4: Build Validation, Integration Tests & Gate Verification
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2, T3]
 blocks: []
 ```
@@ -79,7 +79,7 @@ blocks: []
 - **Description**:
   Update `src/lib/__tests__/site-build.test.ts` to assert that post detail pages render the recommended posts carousel with valid ARIA semantics and no broken links. Run `pnpm run check` and vitest suite. Execute `alv gate check dor` to verify that all Definition of Ready gates pass.
 ### Acceptance Criteria
-  - [ ] `site-build.test.ts` includes assertions verifying the post carousel presence and accessibility landmarks.
-  - [ ] `pnpm run check` passes with 0 TypeScript/Astro errors.
-  - [ ] All unit and integration test suites pass.
-  - [ ] `alv gate check dor alv/changes/2026-12-04-recommended-posts-at-the-bottom-of-the-post` completes with all local checks passing.
+  - [x] `site-build.test.ts` includes assertions verifying the post carousel presence and accessibility landmarks.
+  - [x] `pnpm run check` passes with 0 TypeScript/Astro errors.
+  - [x] All unit and integration test suites pass.
+  - [x] `alv gate check dor alv/changes/2026-12-04-recommended-posts-at-the-bottom-of-the-post` completes with all local checks passing.
