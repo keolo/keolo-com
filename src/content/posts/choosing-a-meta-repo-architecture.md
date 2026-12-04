@@ -1,6 +1,8 @@
 ---
 title: 'Choosing a meta-repo architecture'
 draft: false
+description: 'Why monorepos and multi-repos break down under AI agent workflows, HIPAA/SOC 2 compliance, and multi-tenant IP boundaries—and how a meta-repo solves it.'
+tags: ['System Architecture', 'Engineering Leadership', 'AI', 'Compliance']
 hiddenInHomeList: true
 weight: 5
 ---

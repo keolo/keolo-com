@@ -2,7 +2,7 @@
 title: 'Evolve'
 description: 'Led a Platform Diagnostic for a neurotech startup, aligning C-Suite and Engineering strategy.'
 draft: false
-weight: 15
+weight: 10
 showtoc: false
 role: 'Executive Technical Advisor'
 stage: 'Deep-Tech · Biosensing & VR'

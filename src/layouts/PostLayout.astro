@@ -3,6 +3,12 @@ import BaseLayout from './BaseLayout.astro';
 import SeriesNav, { type SeriesChapter } from '../components/SeriesNav.astro';
 import TextHighlighter from '../components/TextHighlighter.astro';
 
+export interface RelatedPost {
+  slug: string;
+  title: string;
+  description?: string;
+}
+
 export interface Props {
   title: string;
   description?: string;
@@ -12,6 +18,7 @@ export interface Props {
   seriesTitle?: string;
   seriesChapters?: SeriesChapter[];
   currentSlug?: string;
+  relatedPosts?: RelatedPost[];
 }
 
 const {
@@ -23,7 +30,13 @@ const {
   seriesTitle,
   seriesChapters = [],
   currentSlug = '',
+  relatedPosts = [],
 } = Astro.props;
+
+const seoTitle =
+  seriesTitle && title.toLowerCase() !== seriesTitle.toLowerCase()
+    ? `${title} — ${seriesTitle}`
+    : title;
 
 const normalizedCover = coverImage
   ? coverImage.startsWith('/')
@@ -33,7 +46,7 @@ const normalizedCover = coverImage
 ---
 
 <BaseLayout
-  title={title}
+  title={seoTitle}
   description={description}
   image={normalizedCover}
   type="article"
@@ -96,6 +109,36 @@ const normalizedCover = coverImage
     {
       seriesTitle && seriesChapters.length > 0 && (
         <SeriesNav seriesTitle={seriesTitle} chapters={seriesChapters} currentSlug={currentSlug} />
+      )
+    }
+
+    {
+      relatedPosts.length > 0 && (
+        <nav aria-label="More posts" class="mt-14 border-t border-ctp-surface0 pt-10">
+          <div class="mb-5 flex items-center justify-between">
+            <h2 class="text-lg font-semibold tracking-tight text-ctp-text">More posts</h2>
+            <a href="/posts/" class="text-sm font-medium text-ctp-subtext0 hover:text-ctp-text">
+              All posts →
+            </a>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            {relatedPosts.map((related) => (
+              <a
+                href={`/posts/${related.slug}/`}
+                class="group flex flex-col rounded-xl bg-ctp-surface0 p-4 transition hover:bg-ctp-surface1/70"
+              >
+                <span class="text-sm font-semibold text-ctp-text group-hover:underline">
+                  {related.title}
+                </span>
+                {related.description && (
+                  <span class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ctp-subtext0">
+                    {related.description}
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
+        </nav>
       )
     }
   </article>

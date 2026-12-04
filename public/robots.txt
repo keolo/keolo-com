@@ -12,7 +12,8 @@ Allow: /
 # Prevent indexing of internal structural paths if any exist (example paths)
 Disallow: /cgi-bin/
 Disallow: /admin/
-Disallow: /*?* # Block indexing of URLs with query parameters to avoid duplicate content
+# Block indexing of URLs with query parameters to avoid duplicate content
+Disallow: /*?*
 
 # ------------------------------------------------------------------------------
 # Block Problematic & Aggressive Crawlers/Scrapers

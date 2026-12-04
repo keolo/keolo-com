@@ -17,6 +17,22 @@ interface Props {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+
+const allProjects = await getPublishedProjects();
+const currentIndex = allProjects.findIndex((p) => p.slug === project.slug);
+const rotatedProjects =
+  currentIndex >= 0
+    ? [...allProjects.slice(currentIndex + 1), ...allProjects.slice(0, currentIndex)]
+    : allProjects.filter((p) => p.slug !== project.slug);
+const relatedProjects = rotatedProjects
+  .filter((p) => p.slug !== project.slug)
+  .slice(0, 3)
+  .map((p) => ({
+    slug: p.slug,
+    title: p.data.title,
+    role: p.data.role,
+    description: p.data.description,
+  }));
 ---
 
 <ProjectLayout
@@ -29,6 +45,7 @@ const { Content } = await render(project);
   stage={project.data.stage}
   timeline={project.data.timeline}
   outcome={project.data.outcome}
+  relatedProjects={relatedProjects}
 >
   <Content />
 </ProjectLayout>

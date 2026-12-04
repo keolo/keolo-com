@@ -1,6 +1,8 @@
 ---
 title: 'System design'
 draft: false
+description: 'System Context, Platform, and Component architecture diagrams for a compliant Electronic Health Record (EHR) appointment scheduling platform.'
+tags: ['healthcare', 'system-design', 'ehr']
 hiddenInHomeList: true
 weight: 33
 ---

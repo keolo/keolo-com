@@ -19,14 +19,31 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const isEhr = isEhrSeriesPost(post.slug);
+const allPosts = await getPublishedPosts();
 let seriesChapters: { slug: string; title: string }[] = [];
 
 if (isEhr) {
-  const allPosts = await getPublishedPosts();
   seriesChapters = allPosts
     .filter((p) => isEhrSeriesPost(p.slug) && p.slug !== 'how-to-build-an-ehr')
     .map((p) => ({ slug: p.slug, title: p.data.title }));
 }
+
+const navigablePosts = allPosts.filter(
+  (p) => !isEhrSeriesPost(p.slug) || p.slug === 'how-to-build-an-ehr'
+);
+const currentNavIndex = navigablePosts.findIndex((p) => p.slug === post.slug);
+const rotatedPosts =
+  currentNavIndex >= 0
+    ? [...navigablePosts.slice(currentNavIndex + 1), ...navigablePosts.slice(0, currentNavIndex)]
+    : navigablePosts.filter((p) => p.slug !== post.slug);
+const relatedPosts = rotatedPosts
+  .filter((p) => p.slug !== post.slug)
+  .slice(0, 3)
+  .map((p) => ({
+    slug: p.slug,
+    title: p.data.title,
+    description: p.data.description,
+  }));
 ---
 
 <PostLayout
@@ -38,6 +55,7 @@ if (isEhr) {
   seriesTitle={isEhr ? 'How to build an EHR' : undefined}
   seriesChapters={seriesChapters}
   currentSlug={post.slug}
+  relatedPosts={relatedPosts}
 >
   <Content />
 </PostLayout>
