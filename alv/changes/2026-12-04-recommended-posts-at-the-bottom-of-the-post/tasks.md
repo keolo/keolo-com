@@ -17,7 +17,7 @@ related:
 ## Task T1: Implement Content Recommendation Engine & Scoring (`src/lib/content.ts`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: []
 blocks: [T2, T3, T4]
 ```
@@ -26,11 +26,11 @@ blocks: [T2, T3, T4]
 - **Description**:
   Implement `getRecommendedPosts(currentPost, allPosts, options)` in `src/lib/content.ts`. Compute deterministic recommendation scores based on series affinity (+5), shared tag overlap (+2 per tag), and weight tie-breaking. Ensure self-exclusion, production draft exclusion, and graceful backfilling up to the requested card limit. Author unit tests in `src/lib/__tests__/content.test.ts`.
 ### Acceptance Criteria
-  - [ ] `getRecommendedPosts` function is exported from `src/lib/content.ts` with typed `RecommendedPost` interface.
-  - [ ] Never recommends the active `currentPost`.
-  - [ ] Prioritizes shared series articles (+5) and shared tag articles (+2 per match).
-  - [ ] Smoothly backfills candidates when matching articles are fewer than requested limit.
-  - [ ] Unit tests in `src/lib/__tests__/content.test.ts` pass with 100% assertion coverage.
+  - [x] `getRecommendedPosts` function is exported from `src/lib/content.ts` with typed `RecommendedPost` interface.
+  - [x] Never recommends the active `currentPost`.
+  - [x] Prioritizes shared series articles (+5) and shared tag articles (+2 per match).
+  - [x] Smoothly backfills candidates when matching articles are fewer than requested limit.
+  - [x] Unit tests in `src/lib/__tests__/content.test.ts` pass with 100% assertion coverage.
 
 ## Task T2: Author Interactive `PostCarousel.astro` Component
 
