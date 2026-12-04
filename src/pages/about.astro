@@ -27,11 +27,17 @@ const coverImage = aboutEntry.data.cover?.image
       <h1 class="mt-2 text-3xl font-bold tracking-tight text-ctp-text sm:text-5xl">
         {aboutEntry.data.title}
       </h1>
-      <img
-        src={coverImage}
-        alt="Keolo profile"
-        class="mt-8 w-full rounded-2xl object-cover shadow-xs"
-      />
+      {
+        coverImage && (
+          <img
+            src={coverImage}
+            alt="Keolo profile"
+            width="256"
+            height="256"
+            class="mt-6 aspect-square w-44 rounded-2xl object-cover shadow-md sm:w-56 md:w-64"
+          />
+        )
+      }
     </header>
 
     <div

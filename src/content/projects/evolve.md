@@ -1,6 +1,6 @@
 ---
 title: 'Evolve'
-description: 'Led a Platform Diagnostic for a biosensing/VR startup, aligning C-Suite and Engineering strategy.'
+description: 'Led a Platform Diagnostic for a neurotech startup, aligning C-Suite and Engineering strategy.'
 draft: false
 weight: 15
 showtoc: false
