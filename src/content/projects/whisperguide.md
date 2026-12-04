@@ -2,7 +2,7 @@
 title: 'WhisperGuide'
 description: 'Architected a real-time audio platform for guided breathwork with private 1:1 whispering and uninterrupted stereo music.'
 draft: false
-weight: 25
+weight: 20
 showtoc: false
 role: 'Fractional CTO & Systems Architect'
 stage: 'Real-Time Audio · Somatics & Wellness'

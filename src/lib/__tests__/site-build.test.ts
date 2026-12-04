@@ -113,6 +113,28 @@ describe('WhisperGuide case study sanitization', () => {
   });
 });
 
+describe('Circles case study sanitization', () => {
+  it('ensures Circles case study exists and is free of confidential strings', () => {
+    const circlesPath = path.join(contentDir, 'projects', 'circles.md');
+    expect(fs.existsSync(circlesPath)).toBe(true);
+
+    const content = fs.readFileSync(circlesPath, 'utf8');
+
+    // Frontmatter checks
+    expect(content).toContain("title: 'Circles'");
+    expect(content).toContain('role:');
+    expect(content).toContain('stage:');
+    expect(content).toContain('timeline:');
+    expect(content).toContain('outcome:');
+
+    // Prohibited internal strings and paths
+    const prohibitedStrings = ['circles-love', '~/repos/', '/Users/', '$'];
+    for (const prohibited of prohibitedStrings) {
+      expect(content).not.toContain(prohibited);
+    }
+  });
+});
+
 describe('production dist output (when built)', () => {
   const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
 
@@ -588,7 +610,15 @@ describe('production dist output (when built)', () => {
     expect(projectsIndexHtml).toContain('Fractional CTO');
     expect(projectsIndexHtml).toContain('Executive Technical Advisor');
 
-    for (const slug of ['alveron', 'joyo', 'evolve', 'global-peace-yes', 'riiu']) {
+    for (const slug of [
+      'evolve',
+      'alveron',
+      'whisperguide',
+      'circles',
+      'joyo',
+      'global-peace-yes',
+      'riiu',
+    ]) {
       const html = fs.readFileSync(path.join(distDir, 'projects', slug, 'index.html'), 'utf8');
       expect(html, `Missing executive summary on /projects/${slug}/`).toContain(
         'Executive project summary'
@@ -615,7 +645,6 @@ describe('production dist output (when built)', () => {
       /manifest\s+movies/i,
       /circles-love/i,
       /\bwillow\b/i,
-      /\bcircles\b/i,
       /\bDima\b/i,
       /\bSOW-001\b/i,
       /\bNet-15\b/i,

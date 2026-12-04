@@ -2,7 +2,7 @@
 title: 'Global Peace Yes'
 description: 'Building the technical infrastructure for a modern peace movement aiming to mobilize one billion voices for global peace.'
 draft: false
-weight: 20
+weight: 35
 showtoc: false
 role: 'Fractional CTO'
 stage: 'Global NGO · Civic Tech'

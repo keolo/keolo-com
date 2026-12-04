@@ -2,7 +2,7 @@
 title: 'JOYO'
 description: 'How we built and launched JOYO from scratch in 6 months as the first studio-launched product at Aliveness Ventures.'
 draft: false
-weight: 15
+weight: 30
 showtoc: false
 role: 'Fractional CTO'
 stage: '0→1 Venture Studio · AI Coaching'

@@ -2,7 +2,7 @@
 title: 'Riiu'
 description: 'Low-code livestream commerce platform delivering off-price luxury goods with same-day delivery, built in two months.'
 draft: false
-weight: 30
+weight: 40
 showtoc: false
 role: 'Technical Architect & Lead'
 stage: '0→1 Startup · Livestream Commerce'
