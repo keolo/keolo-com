@@ -1,7 +1,7 @@
 ---
 id: "proposal:2026-12-04-recommended-posts-at-the-bottom-of-the-post"
 title: "Interactive Recommended Posts Carousel at the Bottom of Post Pages"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-04"
 owner: "keolo"
@@ -10,6 +10,7 @@ related:
   - "spec:2026-12-04-recommended-posts-at-the-bottom-of-the-post"
   - "design:2026-12-04-recommended-posts-at-the-bottom-of-the-post"
   - "tasks:2026-12-04-recommended-posts-at-the-bottom-of-the-post"
+archived_at: "2026-12-05"
 ---
 
 # Proposal: Interactive Recommended Posts Carousel at the Bottom of Post Pages
