@@ -769,6 +769,11 @@ describe('production dist output (when built)', () => {
       const carouselMatch = html.match(/class="post-carousel[\s\S]*?<\/div>\s*<\/article>/);
       if (carouselMatch) {
         expect(carouselMatch[0]).not.toContain(`href="/posts/${slug}/"`);
+        // Verify stage and slide navigation properties
+        expect(carouselMatch[0]).toContain('data-post-stage');
+        expect(carouselMatch[0]).toContain('data-post-slide');
+        expect(carouselMatch[0]).toContain('data-post-prev');
+        expect(carouselMatch[0]).toContain('data-post-next');
       }
     }
   });

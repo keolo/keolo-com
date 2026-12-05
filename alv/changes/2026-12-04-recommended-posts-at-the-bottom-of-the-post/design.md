@@ -160,34 +160,35 @@ const totalPadded = String(posts.length).padStart(2, '0');
    - "All posts →" link (`/posts/`)
    - Controls HUD: Previous / Next tactile icon buttons, Slide counter (`01 / 06`)
 2. **Interactive Stage (`[data-post-carousel-stage]`)**:
-   - Container with `overflow-hidden relative touch-pan-y select-none`
-   - Slide track with transform matrix applied by spring physics
-   - Each slide contains a rich card:
-     - Aspect-ratio thumbnail container (with fallback gradient if no cover image)
-     - Tag pill badges (`text-[10px] bg-ctp-surface0 text-ctp-subtext0`)
-     - Title (`text-base font-semibold group-hover:text-ctp-lavender`)
-     - Excerpt / description (`line-clamp-2 text-xs text-ctp-subtext0`)
+   - Container with `overflow-x-auto relative flex gap-4 scroll-smooth snap-x snap-mandatory`
+   - Responsive layout: exactly two columns on desktop (`calc(50% - 0.5rem)`), one column on mobile (`100%`)
+   - Each slide contains a rich clickable card (`<a href="/posts/${slug}/">`):
+     - Aspect-ratio thumbnail container
+     - Tag pill badges (`text-[10px] bg-ctp-surface1/50 text-ctp-subtext1`)
+     - Title (`text-lg font-bold group-hover:text-ctp-lavender`)
+     - Excerpt / description (`line-clamp-3 text-sm text-ctp-subtext0`)
 3. **Indicators Bar**:
-   - Morphing pill indicators (`[data-post-carousel-dot]`) representing active index
-   - Live region (`[data-post-carousel-live]`, `aria-live="polite"`, `class="sr-only"`)
+   - Morphing pill indicators (`[data-post-dot]`) representing active index on mobile
+   - Live region (`[data-post-live]`, `aria-live="polite"`, `class="sr-only"`)
 
 ---
 
-## 3. Motion Physics & Touch Interaction
+## 3. Horizontal Scroll, Swipe & Button Navigation
 
-Utilizes `createSpringCarousel` from `src/lib/carousel-motion.ts`:
+Utilizes a CSS scroll-snap flex track enhanced with mouse drag and discrete button stepping:
 
-- **Spring parameters**: `stiffness: 280, damping: 28, mass: 1`
-- **Render loop (`onRender`)**:
-  - Computes `circularDistance(idx, position, total)`
-  - Modulates `translateX = dist * 90%`
-  - Subtle depth scaling: `scale = Math.max(0.88, 1 - absDist * 0.1)`
-  - Opacity transition: `opacity = Math.max(0, 1 - absDist * 0.5)`
-  - Pointer events disabled for non-active slides to avoid accidental clicks while swiping
-- **Touch & Mouse Drag**:
-  - `controller.attachDrag(stage)` binds pointerdown, pointermove, pointerup, pointercancel
-  - Distinguishes between tap/click on links versus drag displacement
-  - Snaps to nearest slide when drag ends below velocity threshold
+- **Two-Column Desktop / One-Column Mobile Flow**:
+  - Desktop viewports (`sm:` >= 640px) fit exactly 2 columns side by side (`flex: 0 0 calc(50% - 0.5rem)` with `gap-4`).
+  - Mobile viewports (< 640px) fit 1 column (`flex: 0 0 100%`).
+- **Full Clickability**:
+  - Any visible card in the carousel has active pointer events and is directly clickable to navigate to `/posts/${slug}/`.
+- **Swipe & Drag Interactions**:
+  - Mobile touch screens and laptop trackpads scroll natively with hardware acceleration and momentum via `overflow-x: auto; scroll-snap-type: x mandatory`.
+  - Desktop mouse users can click-and-drag horizontally to swipe between cards.
+  - Drag displacement is distinguished from clicks (>6px) so that dragging smoothly scrolls without triggering link navigation, while clicking opens the post immediately.
+- **Chevron Buttons & Keyboard**:
+  - Previous / Next buttons smoothly step to the previous/next slide with wrap-around support.
+  - ArrowLeft / ArrowRight step cards; Home / End jump to start and end.
 
 ---
 

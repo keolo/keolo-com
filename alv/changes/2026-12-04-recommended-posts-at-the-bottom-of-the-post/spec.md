@@ -37,23 +37,21 @@ The feature replaces the legacy static 3-column text grid with a high-craft, tou
 
 ### Scenario 2: Rich Card Presentation & Metadata Rendering
 - **Given** a post card inside the recommended carousel
-- **When** the card renders in the viewport
-- **Then** it presents rich visual and editorial metadata:
+- **When** the cards render in the viewport
+- **Then** they fit cleanly in two columns on desktop viewports (`sm:` and above) and one column on mobile
+- **And** each card presents rich visual and editorial metadata:
   - Post title as a semantic link to `/posts/${slug}/`
   - Post description truncated gracefully (line-clamp-2)
   - Optional cover image thumbnail (if defined in post frontmatter) rendered with responsive sizing and `loading="lazy"`
-  - Topic tags rendered as subtle Catppuccin badge pills (`bg-ctp-surface0`, `text-ctp-subtext0`)
-- **And** clicking or tapping anywhere on the card navigates directly to the target post route.
+  - Topic tags rendered as subtle Catppuccin badge pills (`bg-ctp-surface1/50`, `text-ctp-subtext1`)
+- **And** any visible post is immediately clickable to navigate directly to `/posts/${slug}/`.
 
-### Scenario 3: Fluid Spring-Physics Carousel & Touch/Drag Interaction
+### Scenario 3: Horizontal Scroll Carousel & Swipe / Button Navigation
 - **Given** the `PostCarousel` component is rendered with 2 or more recommended posts
-- **When** the visitor interacts with the carousel via mouse drag or mobile touch swipe on the stage
-- **Then** the track responds with instantaneous 1:1 displacement tracking the pointer position
-- **When** the pointer is released (pointerup / touchend)
-- **Then** `carousel-motion.ts` evaluates gesture velocity and displacement threshold:
-  - If threshold is exceeded, the carousel advances (`step(1)` or `step(-1)`) to the next/previous card using critically damped spring physics (`stiffness: 280, damping: 28`)
-  - Otherwise, it snaps back smoothly to the current card without overshoot
-- **And** previous/next floating chevron buttons allow discrete single-card stepping with tactile hover and active states
+- **When** the visitor interacts with the carousel via mobile touch swipe, trackpad swipe, or mouse click-and-drag on the stage
+- **Then** the track horizontally scrolls smoothly with CSS scroll snapping to each slide boundary
+- **And** dragging with a mouse allows swiping while distinguishing intentional drags (>6px) from standard clicks to prevent accidental navigation
+- **And** previous/next chevron buttons smoothly scroll and step horizontally through the cards with wrap-around support
 - **And** a formatted counter (e.g., `01 / 06`) and morphing pill indicators reflect the active slide index in real time.
 
 ### Scenario 4: Keyboard Navigation & ARIA Accessibility Compliance
@@ -95,5 +93,5 @@ The feature replaces the legacy static 3-column text grid with a high-craft, tou
 | :--- | :--- | :--- | :--- |
 | **D1: Branch 1 (Recommendation Algorithm)** | Articles currently use naive circular rotation from an arbitrary index, which recommends unrelated topics (e.g. Go syntax inside an EHR post) and limits cards to 3. | Implement a deterministic content-scoring algorithm in `src/lib/content.ts` evaluating series affinity (+5), shared tag overlap (+2), and weight backfill up to 6 posts. | Generates contextually relevant suggestions that keep readers engaged in topical threads while ensuring zero self-recommendation and resilient fallbacks. |
 | **D2: Branch 2 (Carousel Architecture)** | Need a dedicated carousel for article posts. We could either shoehorn posts into `Carousel.astro` (built specifically for image galleries and lightboxes) or write an external dependency. | Author a purpose-built `src/components/PostCarousel.astro` leveraging the existing, battle-tested `src/lib/carousel-motion.ts` spring engine. | Avoids heavy third-party npm dependencies (Swiper, Splide), maintains site visual consistency (Catppuccin tokens), and optimizes specifically for article card layouts without gallery lightbox overhead. |
-| **D3: Branch 3 (Responsive Layout Strategy)** | Displaying 6 cards on mobile via a static grid causes excessive vertical scrolling; desktop viewports have ample width for multi-card preview. | Adopt a responsive spring track with peeking card hints: single focused card with peeking margins on mobile (<640px) and multi-card / peeking card flow on desktop (>=640px). | Maximizes readability on mobile without taking up vertical viewport space while giving desktop readers an editorial browsing experience with clear visual cues of additional cards. |
+| **D3: Branch 3 (Responsive Layout Strategy)** | Displaying 6 cards on mobile via a static grid causes excessive vertical scrolling; desktop viewports have ample width for multi-card preview. | Adopt a 2-column horizontal scroll layout for desktop/tablet (`min-width: 640px`) and 1-column layout for mobile (<640px) with CSS scroll snap. | Guarantees clear visibility of two columns on desktop and a focused single-column view on mobile, ensuring every visible post is fully clickable and easily navigable via swiping or buttons. |
 | **D4: Branch 4 (Accessibility & Fallback Strategy)** | Pure JavaScript carousels can leave users with blank or broken sections if JS fails, and carousels often create accessibility traps for screen readers. | Design with progressive enhancement: semantic CSS scroll-snap flex track as the base layout with JavaScript progressive enhancement for spring drag physics, plus strict ARIA attributes and keyboard handlers. | Guarantees 100% crawlability for search engines, instant no-JS usability, full W3C ARIA carousel compliance, and flawless reduced-motion behavior. |

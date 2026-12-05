@@ -78,18 +78,20 @@ const totalPadded = String(posts.length).padStart(2, '0');
 
       {/* Stage */}
       <div
-        class="post-carousel-stage relative -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-y select-none"
+        class="post-carousel-stage relative flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-1 select-none"
         data-post-stage
       >
         {posts.map((post, idx) => (
           <div
             class="post-carousel-slide"
             data-post-slide={idx}
-            aria-hidden={idx === 0 ? 'false' : 'true'}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${idx + 1} of ${posts.length}`}
           >
             <a
               href={`/posts/${post.slug}/`}
-              class="group block h-full overflow-hidden rounded-2xl bg-ctp-surface0/50 border border-ctp-surface1 transition hover:bg-ctp-surface0 hover:border-ctp-surface2 focus:outline-none focus:ring-2 focus:ring-ctp-lavender focus:ring-offset-2 focus:ring-offset-ctp-base"
+              class="group flex flex-1 flex-col h-full overflow-hidden rounded-2xl bg-ctp-surface0/50 border border-ctp-surface1 transition hover:bg-ctp-surface0 hover:border-ctp-surface2 focus:outline-none focus:ring-2 focus:ring-ctp-lavender focus:ring-offset-2 focus:ring-offset-ctp-base cursor-pointer"
               draggable="false"
             >
               {post.data.cover?.image && (
@@ -107,7 +109,7 @@ const totalPadded = String(posts.length).padStart(2, '0');
                   />
                 </div>
               )}
-              <div class="flex flex-col p-5 h-full">
+              <div class="flex flex-1 flex-col p-5">
                 {post.data.tags && post.data.tags.length > 0 && (
                   <div class="mb-3 flex flex-wrap gap-1.5">
                     {post.data.tags.slice(0, 3).map((tag: string) => (
@@ -160,116 +162,107 @@ const totalPadded = String(posts.length).padStart(2, '0');
 }
 
 <style>
-  /* No-JS Native CSS Scroll-Snap Fallback */
   .post-carousel-stage {
     display: flex;
-    gap: 1.25rem;
+    gap: 1rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.5rem; /* padding for focus rings */
+    touch-action: pan-x pan-y;
+    padding-top: 0.25rem;
+    padding-bottom: 0.5rem;
   }
   .post-carousel-stage::-webkit-scrollbar {
     display: none;
   }
+
   .post-carousel-slide {
-    flex: 0 0 85%;
-    scroll-snap-align: center;
-    position: relative;
-    max-width: 400px;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    display: flex;
+    flex-direction: column;
   }
 
   @media (min-width: 640px) {
     .post-carousel-slide {
-      flex: 0 0 calc(50% - 0.625rem);
-      scroll-snap-align: start;
-    }
-  }
-  @media (min-width: 768px) {
-    .post-carousel-slide {
-      flex: 0 0 calc(33.333% - 0.833rem);
+      flex: 0 0 calc(50% - 0.5rem);
+      width: calc(50% - 0.5rem);
     }
   }
 
-  /* JS-enabled Spring Physics Mode */
-  [data-post-carousel][data-carousel-ready='true'] .post-carousel-stage {
-    display: block;
-    overflow: hidden;
-    height: 420px; /* will be synced via JS */
-    gap: 0;
-    padding-bottom: 0;
-  }
-  [data-post-carousel][data-carousel-ready='true'] .post-carousel-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 85%;
-    max-width: 380px;
-    margin-left: auto;
-    margin-right: auto;
-    right: 0; /* center trick with left: 0, right: 0, margin: auto */
-    /* actually we can just center it and apply transforms */
-    left: 50%;
-    right: auto;
-    margin-left: -42.5%;
+  .post-carousel-stage.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+    scroll-behavior: auto !important;
+    scroll-snap-type: none !important;
   }
 
-  @media (min-width: 640px) {
-    [data-post-carousel][data-carousel-ready='true'] .post-carousel-slide {
-      width: 320px;
-      margin-left: -160px;
-    }
+  .post-carousel-stage.is-dragging a {
+    pointer-events: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .post-carousel-slide {
-      transition: none !important;
+    .post-carousel-stage {
+      scroll-behavior: auto !important;
     }
   }
 </style>
 
 <script>
-  import {
-    circularDistance,
-    createSpringCarousel,
-    formatSlideCounter,
-  } from '../lib/carousel-motion';
+  import { formatSlideCounter } from '../lib/carousel-motion';
 
   function initPostCarousels() {
     const roots = document.querySelectorAll<HTMLElement>('[data-post-carousel]');
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     roots.forEach((root) => {
-      if (root.dataset.carouselReady === 'true') return;
+      if (root.dataset.carouselInitialized === 'true') return;
+      root.dataset.carouselInitialized = 'true';
 
       const stage = root.querySelector<HTMLElement>('[data-post-stage]');
       const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-post-slide]'));
-      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-post-dot]'));
+      const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-post-dot]'));
       const counterEl = root.querySelector<HTMLElement>('[data-post-counter]');
       const liveEl = root.querySelector<HTMLElement>('[data-post-live]');
+      const prevBtn = root.querySelector<HTMLElement>('[data-post-prev]');
+      const nextBtn = root.querySelector<HTMLElement>('[data-post-next]');
 
       const total = slides.length;
       if (!stage || total === 0) return;
 
-      // Enhance markup for JS mode
-      root.dataset.carouselReady = 'true';
+      const reducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-      function syncHeight() {
-        if (!stage) return;
-        let maxHeight = 0;
-        slides.forEach((slide) => {
-          // Temporarily remove absolute positioning to measure natural height if needed
-          // Or just measure height assuming content determines it
-          const h = slide.offsetHeight;
-          if (h > maxHeight) maxHeight = h;
-        });
-        if (maxHeight > 0) {
-          stage.style.height = `${maxHeight}px`;
-        }
+      function getScrollBehavior(): ScrollBehavior {
+        return reducedMotion ? 'auto' : 'smooth';
       }
 
-      function updateMetadata(activeIndex: number) {
+      function updateMetadata() {
+        if (!stage) return;
+        const currentLeft = stage.scrollLeft;
+        const stageWidth = stage.clientWidth;
+        let activeIndex = 0;
+        let minDiff = Infinity;
+
+        slides.forEach((slide, idx) => {
+          const diff = Math.abs(slide.offsetLeft - currentLeft);
+          if (diff < minDiff) {
+            minDiff = diff;
+            activeIndex = idx;
+          }
+
+          const slideLeft = slide.offsetLeft;
+          const slideRight = slideLeft + slide.offsetWidth;
+          const isVisible =
+            slideRight > currentLeft + 5 && slideLeft < currentLeft + stageWidth - 5;
+          slide.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+        });
+
         if (counterEl) {
           counterEl.textContent = formatSlideCounter(activeIndex, total);
         }
@@ -289,89 +282,161 @@ const totalPadded = String(posts.length).padStart(2, '0');
         });
       }
 
-      // We want responsive spacing
-      function getOffsetFactor() {
-        if (window.innerWidth < 640) return 105;
-        if (window.innerWidth < 768) return 110;
-        return 105;
+      function scrollToSlide(index: number) {
+        if (!stage || !slides[index]) return;
+        stage.scrollTo({
+          left: slides[index].offsetLeft,
+          behavior: getScrollBehavior(),
+        });
       }
 
-      const controller = createSpringCarousel({
-        total,
-        spring: { stiffness: 280, damping: 28, mass: 1 },
-        reducedMotion,
-        onRender: (position, activeIndex) => {
-          const offsetFactor = getOffsetFactor();
-          slides.forEach((slide, idx) => {
-            const dist = circularDistance(idx, position, total);
-            const absDist = Math.abs(dist);
-            // Hide slides that are too far
-            const visible = absDist < 3;
+      function getTargetSlideIndex(direction: 1 | -1): number {
+        if (!stage) return 0;
+        const currentLeft = stage.scrollLeft;
+        const maxScroll = stage.scrollWidth - stage.clientWidth;
+        const tolerance = 10;
 
-            if (!visible) {
-              slide.style.opacity = '0';
-              slide.style.pointerEvents = 'none';
-              slide.style.transform = `translate3d(${dist > 0 ? 300 : -300}%, 0, 0)`;
-              slide.setAttribute('aria-hidden', 'true');
-              return;
+        if (direction === 1) {
+          if (currentLeft >= maxScroll - tolerance) {
+            return 0; // Wrap to start
+          }
+          for (let i = 0; i < slides.length; i++) {
+            if (slides[i].offsetLeft > currentLeft + tolerance) {
+              return i;
             }
+          }
+          return 0;
+        } else {
+          if (currentLeft <= tolerance) {
+            return slides.length - 1; // Wrap to end
+          }
+          for (let i = slides.length - 1; i >= 0; i--) {
+            if (slides[i].offsetLeft < currentLeft - tolerance) {
+              return i;
+            }
+          }
+          return slides.length - 1;
+        }
+      }
 
-            const translateX = dist * offsetFactor;
-            // Slight scale down for non-active slides
-            const scale = Math.max(0.85, 1 - absDist * 0.05);
-            // Less opacity for distant slides
-            const opacity = Math.max(0, 1 - absDist * 0.4);
+      function stepSlide(direction: 1 | -1) {
+        const nextIndex = getTargetSlideIndex(direction);
+        scrollToSlide(nextIndex);
+      }
 
-            slide.style.transform = `translate3d(${translateX}%, 0, 0) scale(${scale.toFixed(4)})`;
-            slide.style.opacity = opacity.toFixed(3);
-            slide.style.pointerEvents = absDist < 0.5 ? 'auto' : 'none';
-            slide.setAttribute('aria-hidden', idx === activeIndex ? 'false' : 'true');
-            slide.style.zIndex = String(Math.round(10 - absDist));
-          });
-        },
-        onActiveChange: updateMetadata,
+      // Step Buttons
+      prevBtn?.addEventListener('click', () => stepSlide(-1));
+      nextBtn?.addEventListener('click', () => stepSlide(1));
+
+      // Dots
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => scrollToSlide(idx));
       });
 
-      // Measure height when images load
-      syncHeight();
-      setTimeout(syncHeight, 100);
-      if ('ResizeObserver' in window) {
-        const ro = new ResizeObserver(syncHeight);
-        slides.forEach((s) => ro.observe(s));
-      }
-
-      if (total > 1) {
-        controller.attachDrag(stage);
-      }
-
-      root.querySelector('[data-post-prev]')?.addEventListener('click', () => controller.step(-1));
-      root.querySelector('[data-post-next]')?.addEventListener('click', () => controller.step(1));
-      dots.forEach((dot, i) => dot.addEventListener('click', () => controller.goTo(i)));
-
+      // Keyboard navigation
       root.addEventListener('keydown', (event) => {
-        // Prevent interfering with input elements if any
         if ((event.target as HTMLElement).tagName.match(/INPUT|TEXTAREA|SELECT/)) return;
 
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
-          controller.step(-1);
+          stepSlide(-1);
         } else if (event.key === 'ArrowRight') {
           event.preventDefault();
-          controller.step(1);
+          stepSlide(1);
         } else if (event.key === 'Home') {
           event.preventDefault();
-          controller.goTo(0);
+          scrollToSlide(0);
         } else if (event.key === 'End') {
           event.preventDefault();
-          controller.goTo(total - 1);
+          scrollToSlide(slides.length - 1);
         }
       });
+
+      // Scroll listener to update HUD & dots
+      let scrollRaf: number | null = null;
+      stage.addEventListener(
+        'scroll',
+        () => {
+          if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);
+          scrollRaf = requestAnimationFrame(() => {
+            updateMetadata();
+            scrollRaf = null;
+          });
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', updateMetadata, { passive: true });
+
+      // Mouse click-and-drag swiping support
+      let isPointerDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let hasDragged = false;
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        isPointerDown = true;
+        hasDragged = false;
+        startX = e.clientX;
+        startScrollLeft = stage.scrollLeft;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isPointerDown || !stage) return;
+        const dx = e.clientX - startX;
+        if (!hasDragged && Math.abs(dx) > 6) {
+          hasDragged = true;
+          stage.classList.add('is-dragging');
+        }
+        if (hasDragged) {
+          stage.scrollLeft = startScrollLeft - dx;
+        }
+      });
+
+      const handlePointerUp = () => {
+        if (!isPointerDown || !stage) return;
+        isPointerDown = false;
+        if (hasDragged) {
+          stage.classList.remove('is-dragging');
+          // Snap to the closest slide
+          const currentLeft = stage.scrollLeft;
+          let closestIndex = 0;
+          let minDiff = Infinity;
+          slides.forEach((slide, idx) => {
+            const diff = Math.abs(slide.offsetLeft - currentLeft);
+            if (diff < minDiff) {
+              minDiff = diff;
+              closestIndex = idx;
+            }
+          });
+          scrollToSlide(closestIndex);
+        }
+      };
+
+      window.addEventListener('pointerup', handlePointerUp);
+      window.addEventListener('pointercancel', handlePointerUp);
+
+      // Prevent link navigation if the user was dragging to swipe
+      stage.addEventListener(
+        'click',
+        (e) => {
+          if (hasDragged) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasDragged = false;
+          }
+        },
+        true
+      );
+
+      // Initial metadata sync
+      updateMetadata();
     });
   }
 
   // Support Astro View Transitions
   document.addEventListener('astro:page-load', initPostCarousels);
-  // Also run on standard load
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initPostCarousels);
   } else {
