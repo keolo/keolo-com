@@ -1,0 +1,445 @@
+---
+import type { RecommendedPost } from '../lib/content';
+
+export interface Props {
+  posts: RecommendedPost[];
+  id?: string;
+}
+
+const { posts, id = 'post-carousel' } = Astro.props;
+const totalPadded = String(posts.length).padStart(2, '0');
+---
+
+{
+  posts.length > 0 && (
+    <div
+      class="post-carousel group/carousel my-10 focus:outline-none"
+      data-post-carousel={id}
+      tabindex="0"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Recommended posts"
+    >
+      <div class="mb-5 flex items-center justify-between">
+        <h2 class="text-xl font-bold tracking-tight text-ctp-text">Recommended for you</h2>
+
+        {/* Controls HUD */}
+        {posts.length > 1 && (
+          <div class="flex items-center gap-3">
+            <span
+              data-post-counter
+              class="font-mono text-sm tracking-wider text-ctp-overlay1 hidden sm:block"
+            >
+              01 / {totalPadded}
+            </span>
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                data-post-prev
+                aria-label="Previous post"
+                class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0 text-ctp-text transition hover:bg-ctp-surface1 active:scale-95"
+              >
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-post-next
+                aria-label="Next post"
+                class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-ctp-surface0 text-ctp-text transition hover:bg-ctp-surface1 active:scale-95"
+              >
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div class="sr-only" aria-live="polite" data-post-live>
+        Post 1 of {posts.length}
+      </div>
+
+      {/* Stage */}
+      <div
+        class="post-carousel-stage relative flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-1 select-none"
+        data-post-stage
+      >
+        {posts.map((post, idx) => (
+          <div
+            class="post-carousel-slide"
+            data-post-slide={idx}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${idx + 1} of ${posts.length}`}
+          >
+            <a
+              href={`/posts/${post.slug}/`}
+              class="group flex flex-1 flex-col h-full overflow-hidden rounded-2xl bg-ctp-surface0/50 border border-ctp-surface1 transition hover:bg-ctp-surface0 hover:border-ctp-surface2 focus:outline-none focus:ring-2 focus:ring-ctp-lavender focus:ring-offset-2 focus:ring-offset-ctp-base cursor-pointer"
+              draggable="false"
+            >
+              {post.data.cover?.image && (
+                <div class="aspect-video w-full overflow-hidden bg-ctp-crust">
+                  <img
+                    src={
+                      post.data.cover.image.startsWith('/')
+                        ? post.data.cover.image
+                        : `/${post.data.cover.image}`
+                    }
+                    alt={post.data.title}
+                    class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    draggable="false"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="flex flex-1 flex-col p-5">
+                {post.data.tags && post.data.tags.length > 0 && (
+                  <div class="mb-3 flex flex-wrap gap-1.5">
+                    {post.data.tags.slice(0, 3).map((tag: string) => (
+                      <span class="rounded-md bg-ctp-surface1/50 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-ctp-subtext1 uppercase">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <h3 class="mb-2 text-lg font-bold leading-snug text-ctp-text group-hover:text-ctp-lavender transition-colors line-clamp-2">
+                  {post.data.title}
+                </h3>
+                {post.data.description && (
+                  <p class="text-sm leading-relaxed text-ctp-subtext0 line-clamp-3">
+                    {post.data.description}
+                  </p>
+                )}
+              </div>
+            </a>
+          </div>
+        ))}
+      </div>
+
+      {/* Morphing Pill Indicators for mobile */}
+      {posts.length > 1 && (
+        <div
+          class="mt-6 flex items-center justify-center gap-1.5 sm:hidden"
+          role="tablist"
+          aria-label="Post slides"
+        >
+          {posts.map((_, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-post-dot={idx}
+              aria-label={`View post ${idx + 1}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'h-1.5 cursor-pointer rounded-full transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-lavender',
+                idx === 0
+                  ? 'is-active w-6 bg-ctp-lavender'
+                  : 'w-1.5 bg-ctp-surface2 hover:bg-ctp-overlay1',
+              ]}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .post-carousel-stage {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    padding-top: 0.25rem;
+    padding-bottom: 0.5rem;
+  }
+  .post-carousel-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .post-carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 640px) {
+    .post-carousel-slide {
+      flex: 0 0 calc(50% - 0.5rem);
+      width: calc(50% - 0.5rem);
+    }
+  }
+
+  .post-carousel-stage.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+    scroll-behavior: auto !important;
+    scroll-snap-type: none !important;
+  }
+
+  .post-carousel-stage.is-dragging a {
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-carousel-stage {
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<script>
+  import { formatSlideCounter } from '../lib/carousel-motion';
+
+  function initPostCarousels() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-post-carousel]');
+
+    roots.forEach((root) => {
+      if (root.dataset.carouselInitialized === 'true') return;
+      root.dataset.carouselInitialized = 'true';
+
+      const stage = root.querySelector<HTMLElement>('[data-post-stage]');
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-post-slide]'));
+      const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-post-dot]'));
+      const counterEl = root.querySelector<HTMLElement>('[data-post-counter]');
+      const liveEl = root.querySelector<HTMLElement>('[data-post-live]');
+      const prevBtn = root.querySelector<HTMLElement>('[data-post-prev]');
+      const nextBtn = root.querySelector<HTMLElement>('[data-post-next]');
+
+      const total = slides.length;
+      if (!stage || total === 0) return;
+
+      const reducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+      function getScrollBehavior(): ScrollBehavior {
+        return reducedMotion ? 'auto' : 'smooth';
+      }
+
+      function updateMetadata() {
+        if (!stage) return;
+        const currentLeft = stage.scrollLeft;
+        const stageWidth = stage.clientWidth;
+        let activeIndex = 0;
+        let minDiff = Infinity;
+
+        slides.forEach((slide, idx) => {
+          const diff = Math.abs(slide.offsetLeft - currentLeft);
+          if (diff < minDiff) {
+            minDiff = diff;
+            activeIndex = idx;
+          }
+
+          const slideLeft = slide.offsetLeft;
+          const slideRight = slideLeft + slide.offsetWidth;
+          const isVisible =
+            slideRight > currentLeft + 5 && slideLeft < currentLeft + stageWidth - 5;
+          slide.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+        });
+
+        if (counterEl) {
+          counterEl.textContent = formatSlideCounter(activeIndex, total);
+        }
+        if (liveEl) {
+          liveEl.textContent = `Post ${activeIndex + 1} of ${total}`;
+        }
+
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIndex;
+          dot.setAttribute('aria-selected', String(isActive));
+          dot.classList.toggle('is-active', isActive);
+          dot.classList.toggle('w-6', isActive);
+          dot.classList.toggle('bg-ctp-lavender', isActive);
+          dot.classList.toggle('w-1.5', !isActive);
+          dot.classList.toggle('bg-ctp-surface2', !isActive);
+          dot.classList.toggle('hover:bg-ctp-overlay1', !isActive);
+        });
+      }
+
+      function scrollToSlide(index: number) {
+        if (!stage || !slides[index]) return;
+        stage.scrollTo({
+          left: slides[index].offsetLeft,
+          behavior: getScrollBehavior(),
+        });
+      }
+
+      function getTargetSlideIndex(direction: 1 | -1): number {
+        if (!stage) return 0;
+        const currentLeft = stage.scrollLeft;
+        const maxScroll = stage.scrollWidth - stage.clientWidth;
+        const tolerance = 10;
+
+        if (direction === 1) {
+          if (currentLeft >= maxScroll - tolerance) {
+            return 0; // Wrap to start
+          }
+          for (let i = 0; i < slides.length; i++) {
+            if (slides[i].offsetLeft > currentLeft + tolerance) {
+              return i;
+            }
+          }
+          return 0;
+        } else {
+          if (currentLeft <= tolerance) {
+            return slides.length - 1; // Wrap to end
+          }
+          for (let i = slides.length - 1; i >= 0; i--) {
+            if (slides[i].offsetLeft < currentLeft - tolerance) {
+              return i;
+            }
+          }
+          return slides.length - 1;
+        }
+      }
+
+      function stepSlide(direction: 1 | -1) {
+        const nextIndex = getTargetSlideIndex(direction);
+        scrollToSlide(nextIndex);
+      }
+
+      // Step Buttons
+      prevBtn?.addEventListener('click', () => stepSlide(-1));
+      nextBtn?.addEventListener('click', () => stepSlide(1));
+
+      // Dots
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => scrollToSlide(idx));
+      });
+
+      // Keyboard navigation
+      root.addEventListener('keydown', (event) => {
+        if ((event.target as HTMLElement).tagName.match(/INPUT|TEXTAREA|SELECT/)) return;
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stepSlide(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepSlide(1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          scrollToSlide(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          scrollToSlide(slides.length - 1);
+        }
+      });
+
+      // Scroll listener to update HUD & dots
+      let scrollRaf: number | null = null;
+      stage.addEventListener(
+        'scroll',
+        () => {
+          if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);
+          scrollRaf = requestAnimationFrame(() => {
+            updateMetadata();
+            scrollRaf = null;
+          });
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', updateMetadata, { passive: true });
+
+      // Mouse click-and-drag swiping support
+      let isPointerDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let hasDragged = false;
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        isPointerDown = true;
+        hasDragged = false;
+        startX = e.clientX;
+        startScrollLeft = stage.scrollLeft;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isPointerDown || !stage) return;
+        const dx = e.clientX - startX;
+        if (!hasDragged && Math.abs(dx) > 6) {
+          hasDragged = true;
+          stage.classList.add('is-dragging');
+        }
+        if (hasDragged) {
+          stage.scrollLeft = startScrollLeft - dx;
+        }
+      });
+
+      const handlePointerUp = () => {
+        if (!isPointerDown || !stage) return;
+        isPointerDown = false;
+        if (hasDragged) {
+          stage.classList.remove('is-dragging');
+          // Snap to the closest slide
+          const currentLeft = stage.scrollLeft;
+          let closestIndex = 0;
+          let minDiff = Infinity;
+          slides.forEach((slide, idx) => {
+            const diff = Math.abs(slide.offsetLeft - currentLeft);
+            if (diff < minDiff) {
+              minDiff = diff;
+              closestIndex = idx;
+            }
+          });
+          scrollToSlide(closestIndex);
+        }
+      };
+
+      window.addEventListener('pointerup', handlePointerUp);
+      window.addEventListener('pointercancel', handlePointerUp);
+
+      // Prevent link navigation if the user was dragging to swipe
+      stage.addEventListener(
+        'click',
+        (e) => {
+          if (hasDragged) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasDragged = false;
+          }
+        },
+        true
+      );
+
+      // Initial metadata sync
+      updateMetadata();
+    });
+  }
+
+  // Support Astro View Transitions
+  document.addEventListener('astro:page-load', initPostCarousels);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPostCarousels);
+  } else {
+    initPostCarousels();
+  }
+</script>

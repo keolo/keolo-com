@@ -2,6 +2,8 @@
 import BaseLayout from './BaseLayout.astro';
 import SeriesNav, { type SeriesChapter } from '../components/SeriesNav.astro';
 import TextHighlighter from '../components/TextHighlighter.astro';
+import PostCarousel from '../components/PostCarousel.astro';
+import type { RecommendedPost } from '../lib/content';
 
 export interface RelatedPost {
   slug: string;
@@ -19,6 +21,7 @@ export interface Props {
   seriesChapters?: SeriesChapter[];
   currentSlug?: string;
   relatedPosts?: RelatedPost[];
+  recommendedPosts?: RecommendedPost[];
 }
 
 const {
@@ -31,6 +34,7 @@ const {
   seriesChapters = [],
   currentSlug = '',
   relatedPosts = [],
+  recommendedPosts = [],
 } = Astro.props;
 
 const seoTitle =
@@ -113,32 +117,36 @@ const normalizedCover = coverImage
     }
 
     {
-      relatedPosts.length > 0 && (
-        <nav aria-label="More posts" class="mt-14 border-t border-ctp-surface0 pt-10">
-          <div class="mb-5 flex items-center justify-between">
-            <h2 class="text-lg font-semibold tracking-tight text-ctp-text">More posts</h2>
-            <a href="/posts/" class="text-sm font-medium text-ctp-subtext0 hover:text-ctp-text">
-              All posts →
-            </a>
-          </div>
-          <div class="grid gap-4 sm:grid-cols-3">
-            {relatedPosts.map((related) => (
-              <a
-                href={`/posts/${related.slug}/`}
-                class="group flex flex-col rounded-xl bg-ctp-surface0 p-4 transition hover:bg-ctp-surface1/70"
-              >
-                <span class="text-sm font-semibold text-ctp-text group-hover:underline">
-                  {related.title}
-                </span>
-                {related.description && (
-                  <span class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ctp-subtext0">
-                    {related.description}
-                  </span>
-                )}
+      recommendedPosts.length > 0 ? (
+        <PostCarousel posts={recommendedPosts} />
+      ) : (
+        relatedPosts.length > 0 && (
+          <nav aria-label="More posts" class="mt-14 border-t border-ctp-surface0 pt-10">
+            <div class="mb-5 flex items-center justify-between">
+              <h2 class="text-lg font-semibold tracking-tight text-ctp-text">More posts</h2>
+              <a href="/posts/" class="text-sm font-medium text-ctp-subtext0 hover:text-ctp-text">
+                All posts →
               </a>
-            ))}
-          </div>
-        </nav>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              {relatedPosts.map((related) => (
+                <a
+                  href={`/posts/${related.slug}/`}
+                  class="group flex flex-col rounded-xl bg-ctp-surface0 p-4 transition hover:bg-ctp-surface1/70"
+                >
+                  <span class="text-sm font-semibold text-ctp-text group-hover:underline">
+                    {related.title}
+                  </span>
+                  {related.description && (
+                    <span class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ctp-subtext0">
+                      {related.description}
+                    </span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )
       )
     }
   </article>
