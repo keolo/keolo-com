@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-12-03-a-case-study-for-whisperguide-ensure-it-lacks"
 title: "Project Case Study: WhisperGuide (Real-Time Audio for Guided Breathwork)"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-03"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-12-05"
 ---
 
 # Proposal: Project Case Study: WhisperGuide (Real-Time Audio for Guided Breathwork)
