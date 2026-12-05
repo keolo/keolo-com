@@ -469,6 +469,7 @@ describe('production dist output (when built)', () => {
       expect(indexHtml).toContain('Aliveness Ventures');
       expect(indexHtml).toContain('reliable releases');
       expect(indexHtml).toContain('https://aliveness.ventures');
+      expect(indexHtml).toContain('Los Angeles');
 
       // Hero badge and CTA buttons start hidden and reveal
       expect(indexHtml).toContain('id="hero-cta-container"');
