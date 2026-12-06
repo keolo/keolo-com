@@ -5,6 +5,8 @@ description: 'System Context, Platform, and Component architecture diagrams for 
 tags: ['healthcare', 'system-design', 'ehr']
 hiddenInHomeList: true
 weight: 33
+cover:
+  image: 'images/covers/ehr-system-design.webp'
 ---
 
 Designing a system for an Electronic Health Record (EHR) involves several key components to ensure it meets the needs of healthcare providers, complies with regulatory requirements, and maintains the privacy and security of patient data. **For this tutorial, we'll focus on the Appointment Scheduling feature within the EHR application**.

@@ -5,6 +5,8 @@ description: 'Why monorepos and multi-repos break down under AI agent workflows,
 tags: ['System Architecture', 'Engineering Leadership', 'AI', 'Compliance']
 hiddenInHomeList: true
 weight: 5
+cover:
+  image: 'images/covers/choosing-a-meta-repo-architecture.webp'
 ---
 
 Ask ten engineers how to structure source code, and you will get eleven different answers. The debate between monorepos and multi-repos has run for over a decade. But when you are coordinating AI agent workflows, strict data compliance, and multi-tenant IP boundaries, both models show real cracks. That is why we settled on a third option: the meta-repo.

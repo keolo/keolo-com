@@ -5,6 +5,8 @@ description: 'How to run Event Storming, Domain Modeling, Example Mapping, and p
 tags: ['healthcare', 'domain-driven-design', 'ehr']
 hiddenInHomeList: true
 weight: 32
+cover:
+  image: 'images/covers/ehr-discovery-and-planning.webp'
 ---
 
 The first step towards delivering a successful project is **Discovery & Planning**. This phase involves understanding the business domain, defining the scope, and identifying the key events, interactions, and workflows that need to be implemented.
