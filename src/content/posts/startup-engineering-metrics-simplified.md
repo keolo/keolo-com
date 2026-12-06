@@ -5,6 +5,8 @@ description: 'A practical engineering dashboard for early-stage startups (5–50
 tags: ['Engineering Leadership', 'Startups', 'Engineering Metrics']
 hiddenInHomeList: true
 weight: 10
+cover:
+  image: 'images/covers/startup-engineering-metrics.webp'
 ---
 
 # The no-BS engineering dashboard for early-stage startups

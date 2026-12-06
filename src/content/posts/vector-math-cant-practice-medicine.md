@@ -5,6 +5,8 @@ weight: 4
 description: 'Why standard RAG is a regulatory liability for clinical AI startups—and the auditable retrieval and reasoning architectures healthcare actually requires.'
 tags: ['HealthTech', 'Clinical AI', 'System Architecture', 'HIPAA', 'RAG']
 hiddenInHomeList: true
+cover:
+  image: 'images/covers/vector-math-cant-practice-medicine.webp'
 ---
 
 ## Why 90% of clinical AI startups are regulatory timebombs; and the architecture you actually have to build.

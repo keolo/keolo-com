@@ -5,6 +5,8 @@ weight: 1
 description: "Velocity is cheap when AI writes the code; safety isn't. Here’s how progressive rigor and automated circuit breakers keep both in balance."
 tags:
   ['AI', 'Software Engineering', 'Product Engineering System', 'AI SDLC', 'Engineering Leadership']
+cover:
+  image: 'images/covers/planned-vs-unplanned-work.webp'
 ---
 
 When writing code becomes nearly free, the economic foundation of software engineering flips.

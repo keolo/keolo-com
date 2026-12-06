@@ -5,6 +5,8 @@ weight: 5
 hiddenInHomeList: true
 description: 'Confusing AI harnesses with guardrails burns startup runway. Here is an architectural breakdown of why AI agents need a robust harness to survive production.'
 tags: ['AI', 'Agentic AI', 'System Architecture', 'Startups', 'Engineering Leadership']
+cover:
+  image: 'images/covers/ai-harness-vs-guardrails.webp'
 ---
 
 If you are a founder building with AI, you have probably heard "guardrails" and "harnesses" as interchangeable buzzwords.

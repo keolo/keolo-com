@@ -32,7 +32,7 @@ The core challenge was translating complex, low-level systems risks into clear e
 
 ## Diagnostic methodology
 
-Rather than advising from slide decks, I embedded with both executive leadership and engineering over four weeks to audit the platform across three pillars:
+Rather than advising from slide decks, I embedded with both executive leadership and engineering to audit the platform across three pillars:
 
 1. **The Code & Architecture**: Audited biometric data acquisition, Unity real-time processing, cloud telemetry pipelines, security boundaries, and time-series data export paths.
 2. **The Workflow**: Mapped the end-to-end operator and participant journey from session onboarding and device setup through live monitoring and post-session export.
