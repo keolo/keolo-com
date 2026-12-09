@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MotionReveal from '../components/MotionReveal.astro';
 import HeroAsciiBackground from '../components/HeroAsciiBackground.astro';
 import BrandLogo from '../components/BrandLogo.astro';
+import SocialIconLinks from '../components/SocialIconLinks.astro';
 import { getPublishedPosts, getPublishedProjects, isEhrSeriesPost } from '../lib/content';
 
 const allPosts = await getPublishedPosts();
@@ -244,6 +245,9 @@ const engagementModels = [
             >
               How I Work &amp; Engagement Models
             </a>
+            <span class="hidden h-5 w-px bg-ctp-surface2/50 sm:mx-1 sm:block" aria-hidden="true"
+            ></span>
+            <SocialIconLinks />
           </div>
           <noscript>
             <style>

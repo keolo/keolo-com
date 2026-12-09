@@ -327,6 +327,32 @@ describe('production dist output (when built)', () => {
     }
   );
 
+  it.skipIf(!hasDist)('verifies homepage hero social icon links', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    const ctaIdx = indexHtml.indexOf('id="hero-cta-container"');
+    expect(ctaIdx).toBeGreaterThan(-1);
+
+    const socialLinksIdx = indexHtml.indexOf('data-hero-social-links', ctaIdx);
+    expect(socialLinksIdx).toBeGreaterThan(-1);
+
+    const ctaEndIdx = indexHtml.indexOf('</div>', socialLinksIdx);
+    const socialLinksStr = indexHtml.substring(socialLinksIdx, ctaEndIdx);
+
+    expect(socialLinksStr).toContain('href="https://www.linkedin.com/in/keolo"');
+    expect(socialLinksStr).toContain('aria-label="LinkedIn profile"');
+
+    expect(socialLinksStr).toContain('href="https://github.com/keolo"');
+    expect(socialLinksStr).toContain('aria-label="GitHub profile"');
+
+    expect(socialLinksStr).toContain('target="_blank"');
+    expect(socialLinksStr).toContain('rel="noopener noreferrer"');
+
+    expect(socialLinksStr).toContain('<svg');
+    expect(socialLinksStr).toContain('aria-hidden="true"');
+    expect(socialLinksStr).toContain('focusable="false"');
+  });
+
   it.skipIf(!hasDist)('verifies homepage hero tokens and header placement', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 

@@ -17,7 +17,7 @@ related:
 ## Task T1: Create `SocialIconLinks.astro` Component
 
 ```yaml
-status: TODO
+status: COMPLETED
 blocked_by: []
 blocks: [T2, T3]
 ```
@@ -26,10 +26,10 @@ blocks: [T2, T3]
 - **Description**:
   Create `src/components/SocialIconLinks.astro` rendering subtle, borderless LinkedIn (`https://www.linkedin.com/in/keolo`) and GitHub (`https://github.com/keolo`) inline SVG icon links. Style with Catppuccin Frappé muted tokens (`text-ctp-overlay1`, `hover:bg-ctp-surface1/50`, `hover:text-ctp-text`), `44×44px` (`h-11 w-11`) hit targets, `18×18px` crisp `currentColor` SVGs (`aria-hidden="true"`, `focusable="false"`), `target="_blank" rel="noopener noreferrer"`, descriptive `aria-label` and `title` attributes, and accessible `focus-visible` rings.
 ### Acceptance Criteria
-  - [ ] `src/components/SocialIconLinks.astro` exists and exports clean Astro markup with optional `class` prop.
-  - [ ] LinkedIn and GitHub links point to canonical URLs (`https://www.linkedin.com/in/keolo` and `https://github.com/keolo`) with `target="_blank"` and `rel="noopener noreferrer"`.
-  - [ ] Icons are compact `18×18px` inline SVGs with `aria-hidden="true"` inside `44×44px` (`h-11 w-11`) interactive anchors.
-  - [ ] Styling uses muted `text-ctp-overlay1` resting state and `hover:bg-ctp-surface1/50 hover:text-ctp-text` hover state with `focus-visible` ring.
+  - [x] `src/components/SocialIconLinks.astro` exists and exports clean Astro markup with optional `class` prop.
+  - [x] LinkedIn and GitHub links point to canonical URLs (`https://www.linkedin.com/in/keolo` and `https://github.com/keolo`) with `target="_blank"` and `rel="noopener noreferrer"`.
+  - [x] Icons are compact `18×18px` inline SVGs with `aria-hidden="true"` inside `44×44px` (`h-11 w-11`) interactive anchors.
+  - [x] Styling uses muted `text-ctp-overlay1` resting state and `hover:bg-ctp-surface1/50 hover:text-ctp-text` hover state with `focus-visible` ring.
 
 ## Task T2: Integrate `SocialIconLinks` into Homepage Hero (`src/pages/index.astro`)
 
