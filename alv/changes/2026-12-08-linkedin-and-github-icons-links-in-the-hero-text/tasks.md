@@ -34,7 +34,7 @@ blocks: [T2, T3]
 ## Task T2: Integrate `SocialIconLinks` into Homepage Hero (`src/pages/index.astro`)
 
 ```yaml
-status: TODO
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3]
 ```
@@ -43,10 +43,10 @@ blocks: [T3]
 - **Description**:
   Import and render `<SocialIconLinks />` inside `#hero-cta-container` in `src/pages/index.astro`, immediately after the secondary CTA button and separated on `sm:`+ viewports by a subtle hairline divider (`hidden h-5 w-px bg-ctp-surface2/50 sm:mx-1 sm:block`). Verify that the links inherit `.hero-reveal` Beat 2 choreography, wrap cleanly on mobile, and remain visible under `<noscript>` and `prefers-reduced-motion: reduce`.
 ### Acceptance Criteria
-  - [ ] `<SocialIconLinks />` is rendered inside `#hero-cta-container` in `src/pages/index.astro`.
-  - [ ] A subtle vertical divider (`bg-ctp-surface2/50`) separates the CTA buttons and social links on `sm:`+ viewports without cluttering mobile wrapping.
-  - [ ] No new CSS keyframes, third-party dependencies, or client-side scripts are introduced.
-  - [ ] Visual hierarchy keeps the social links clearly subordinate to both hero CTA buttons.
+  - [x] `<SocialIconLinks />` is rendered inside `#hero-cta-container` in `src/pages/index.astro`.
+  - [x] A subtle vertical divider (`bg-ctp-surface2/50`) separates the CTA buttons and social links on `sm:`+ viewports without cluttering mobile wrapping.
+  - [x] No new CSS keyframes, third-party dependencies, or client-side scripts are introduced.
+  - [x] Visual hierarchy keeps the social links clearly subordinate to both hero CTA buttons.
 
 ## Task T3: Add Build Verification Tests & Run Full Quality Checks
 
