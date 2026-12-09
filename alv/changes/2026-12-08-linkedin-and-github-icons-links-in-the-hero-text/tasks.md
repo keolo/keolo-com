@@ -51,7 +51,7 @@ blocks: [T3]
 ## Task T3: Add Build Verification Tests & Run Full Quality Checks
 
 ```yaml
-status: TODO
+status: COMPLETED
 blocked_by: [T1, T2]
 blocks: []
 ```
@@ -60,8 +60,8 @@ blocks: []
 - **Description**:
   Add build-output assertions in `src/lib/__tests__/site-build.test.ts` verifying that `dist/index.html` includes the LinkedIn and GitHub icon links inside `#hero-cta-container` with canonical URLs, `target="_blank"`, `rel="noopener noreferrer"`, `aria-label`, and `aria-hidden="true"` SVGs. Run `pnpm run check`, `pnpm run build`, `pnpm run test`, `pnpm run lint`, and `pnpm run format:check`.
 ### Acceptance Criteria
-  - [ ] `src/lib/__tests__/site-build.test.ts` asserts LinkedIn and GitHub hero links, security attributes, and accessibility semantics in `dist/index.html`.
-  - [ ] `pnpm run check` passes with 0 errors.
-  - [ ] `pnpm run build` succeeds cleanly.
-  - [ ] `pnpm run test` passes all unit and build integration tests.
-  - [ ] `pnpm run lint` and `pnpm run format:check` pass with 0 issues.
+  - [x] `src/lib/__tests__/site-build.test.ts` asserts LinkedIn and GitHub hero links, security attributes, and accessibility semantics in `dist/index.html`.
+  - [x] `pnpm run check` passes with 0 errors.
+  - [x] `pnpm run build` succeeds cleanly.
+  - [x] `pnpm run test` passes all unit and build integration tests.
+  - [x] `pnpm run lint` and `pnpm run format:check` pass with 0 issues.

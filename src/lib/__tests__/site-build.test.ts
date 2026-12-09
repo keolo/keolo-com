@@ -804,4 +804,22 @@ describe('production dist output (when built)', () => {
       }
     }
   });
+
+  it.skipIf(!hasDist)('verifies subtle LinkedIn and GitHub icon links in homepage hero', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    expect(indexHtml).toContain('id="hero-cta-container"');
+
+    // Extract everything within hero-cta-container
+    const ctaMatch = indexHtml.match(/id="hero-cta-container"[^>]*>([\s\S]*?)<\/div>/);
+    const ctaHtml = ctaMatch ? ctaMatch[0] : '';
+
+    expect(ctaHtml).toContain('https://www.linkedin.com/in/keolo');
+    expect(ctaHtml).toContain('https://github.com/keolo');
+    expect(ctaHtml).toContain('target="_blank"');
+    expect(ctaHtml).toContain('rel="noopener noreferrer"');
+    expect(ctaHtml).toContain('aria-label');
+    expect(ctaHtml).toContain('aria-hidden="true"');
+    expect(ctaHtml).toContain('<svg');
+  });
 });
