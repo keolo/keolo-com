@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-11-28-the-color-theme-of-the-site-feedback-is-that-the"
 title: "Catppuccin Mocha Color Theme, Visual Assets & Design System"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-11-28"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-12-09"
 ---
 
 # Proposal: Catppuccin Mocha Color Theme, Visual Assets & Design System

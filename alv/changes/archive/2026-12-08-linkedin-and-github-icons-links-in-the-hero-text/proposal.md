@@ -1,7 +1,7 @@
 ---
 id: "proposal:2026-12-08-linkedin-and-github-icons-links-in-the-hero-text"
 title: "Subtle LinkedIn and GitHub Icon Links in Homepage Hero"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-08"
 owner: "keolo"
@@ -10,6 +10,7 @@ related:
   - "spec:2026-12-08-linkedin-and-github-icons-links-in-the-hero-text"
   - "design:2026-12-08-linkedin-and-github-icons-links-in-the-hero-text"
   - "tasks:2026-12-08-linkedin-and-github-icons-links-in-the-hero-text"
+archived_at: "2026-12-09"
 ---
 
 # Proposal: Subtle LinkedIn and GitHub Icon Links in Homepage Hero

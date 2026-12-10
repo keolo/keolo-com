@@ -17,7 +17,7 @@ related:
 ## Task T1: Remove Stale Duplicate Directories Already Archived
 
 ```yaml
-status: IN PROGRESS
+status: COMPLETED
 blocked_by: []
 blocks: [T4]
 ```
@@ -26,14 +26,14 @@ blocks: [T4]
 - **Description**:
   Verify once more via `diff -rq` that `alv/changes/2026-12-01-alveron-i-m-renaming-it-from-aliveness-dev-as` and `alv/changes/2026-12-02-simplify-hero-animations` have no unique content compared to their `alv/changes/archive/` counterparts, then remove both stale duplicate directories from `alv/changes/`. Leave the canonical archived copies in `alv/changes/archive/` untouched.
 ### Acceptance Criteria
-  - [ ] `alv/changes/2026-12-01-alveron-i-m-renaming-it-from-aliveness-dev-as` no longer exists in `alv/changes/`.
-  - [ ] `alv/changes/2026-12-02-simplify-hero-animations` no longer exists in `alv/changes/`.
-  - [ ] Both canonical copies in `alv/changes/archive/` remain intact with `status: "completed"` and `archived_at: "2026-12-04"`.
+  - [x] `alv/changes/2026-12-01-alveron-i-m-renaming-it-from-aliveness-dev-as` no longer exists in `alv/changes/`.
+  - [x] `alv/changes/2026-12-02-simplify-hero-animations` no longer exists in `alv/changes/`.
+  - [x] Both canonical copies in `alv/changes/archive/` remain intact with `status: "completed"` and `archived_at: "2026-12-04"`.
 
 ## Task T2: Move Pre-Marked Completed Changes into Archive
 
 ```yaml
-status: IN PROGRESS
+status: COMPLETED
 blocked_by: []
 blocks: [T4]
 ```
@@ -42,14 +42,14 @@ blocks: [T4]
 - **Description**:
   Move `alv/changes/2026-12-03-a-case-study-for-whisperguide-ensure-it-lacks` and `alv/changes/2026-12-04-recommended-posts-at-the-bottom-of-the-post` into `alv/changes/archive/`, preserving all files and their existing `proposal.md` frontmatter (`status: "completed"`, `archived_at: "2026-12-05"`).
 ### Acceptance Criteria
-  - [ ] `alv/changes/archive/2026-12-03-a-case-study-for-whisperguide-ensure-it-lacks/` exists with all 4 artifacts and `archived_at: "2026-12-05"`.
-  - [ ] `alv/changes/archive/2026-12-04-recommended-posts-at-the-bottom-of-the-post/` exists with all 4 artifacts and `archived_at: "2026-12-05"`.
-  - [ ] Neither directory remains in `alv/changes/`.
+  - [x] `alv/changes/archive/2026-12-03-a-case-study-for-whisperguide-ensure-it-lacks/` exists with all 4 artifacts and `archived_at: "2026-12-05"`.
+  - [x] `alv/changes/archive/2026-12-04-recommended-posts-at-the-bottom-of-the-post/` exists with all 4 artifacts and `archived_at: "2026-12-05"`.
+  - [x] Neither directory remains in `alv/changes/`.
 
 ## Task T3: Update Archive Metadata & Move Remaining Completed Changes
 
 ```yaml
-status: IN PROGRESS
+status: COMPLETED
 blocked_by: []
 blocks: [T4]
 ```
@@ -62,14 +62,14 @@ blocks: [T4]
   - `2026-12-01-completely-rethink-critique-pressure-test-and` (update `proposal.md`; preserve `external-profiles-copy.md`)
   - `2026-12-08-linkedin-and-github-icons-links-in-the-hero-text` (update `proposal.md`)
 ### Acceptance Criteria
-  - [ ] All 4 directories exist in `alv/changes/archive/` with all original files preserved (including `design-system.html` and `external-profiles-copy.md`).
-  - [ ] Each change's primary artifact (`proposal.md`, or `spec.md` for `2026-11-30-*`) has `status: "completed"` and `archived_at: "2026-12-09"`.
-  - [ ] None of the 4 directories remain in `alv/changes/`.
+  - [x] All 4 directories exist in `alv/changes/archive/` with all original files preserved (including `design-system.html` and `external-profiles-copy.md`).
+  - [x] Each change's primary artifact (`proposal.md`, or `spec.md` for `2026-11-30-*`) has `status: "completed"` and `archived_at: "2026-12-09"`.
+  - [x] None of the 4 directories remain in `alv/changes/`.
 
 ## Task T4: Verify Archive Integrity & Run Site Quality Gates
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2, T3]
 blocks: []
 ```
@@ -78,7 +78,7 @@ blocks: []
 - **Description**:
   Audit `alv/changes/` and `alv/changes/archive/` to confirm directory counts, zero duplicates, active change preservation (`2026-12-09-archive-old-changes`), and 14/14 archive frontmatter compliance. Run `pnpm run check`, `pnpm run build`, and `pnpm run test` to confirm zero regressions.
 ### Acceptance Criteria
-  - [ ] `alv/changes/` contains only `archive/` and `2026-12-09-archive-old-changes/`.
-  - [ ] `alv/changes/archive/` contains exactly 14 directories with zero overlap with `alv/changes/`.
-  - [ ] All 14 archived changes have `status: "completed"` and a valid `archived_at: "YYYY-MM-DD"` in their primary artifact.
-  - [ ] `pnpm run check`, `pnpm run build`, and `pnpm run test` pass with 0 errors.
+  - [x] `alv/changes/` contains only `archive/` and `2026-12-09-archive-old-changes/`.
+  - [x] `alv/changes/archive/` contains exactly 14 directories with zero overlap with `alv/changes/`.
+  - [x] All 14 archived changes have `status: "completed"` and a valid `archived_at: "YYYY-MM-DD"` in their primary artifact.
+  - [x] `pnpm run check`, `pnpm run build`, and `pnpm run test` pass with 0 errors.
