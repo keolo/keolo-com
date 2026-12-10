@@ -1,12 +1,13 @@
 ---
 id: "spec:2026-11-30-change-from-the-mocha-to-macchiato-color-scheme"
 title: "Behavioral Specification: Migrate Site Color Scheme from Catppuccin Mocha to Catppuccin Macchiato"
-status: "draft"
+status: "completed"
 tier: "micro"
 created: "2026-11-30"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-12-09"
 ---
 
 # Behavioral Specification: Migrate Site Color Scheme from Catppuccin Mocha to Catppuccin Macchiato

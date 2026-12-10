@@ -1,7 +1,7 @@
 ---
 id: "proposal:2026-12-01-completely-rethink-critique-pressure-test-and"
 title: "Fractional CTO Positioning, Content Architecture & Proof-Point Refactor"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-01"
 owner: "keolo"
@@ -10,6 +10,7 @@ related:
   - "spec:2026-12-01-completely-rethink-critique-pressure-test-and"
   - "design:2026-12-01-completely-rethink-critique-pressure-test-and"
   - "tasks:2026-12-01-completely-rethink-critique-pressure-test-and"
+archived_at: "2026-12-09"
 ---
 
 # Proposal: Fractional CTO Positioning, Content Architecture & Proof-Point Refactor
