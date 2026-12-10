@@ -327,6 +327,32 @@ describe('production dist output (when built)', () => {
     }
   );
 
+  it.skipIf(!hasDist)('verifies homepage hero social icon links', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    const ctaIdx = indexHtml.indexOf('id="hero-cta-container"');
+    expect(ctaIdx).toBeGreaterThan(-1);
+
+    const socialLinksIdx = indexHtml.indexOf('data-hero-social-links', ctaIdx);
+    expect(socialLinksIdx).toBeGreaterThan(-1);
+
+    const ctaEndIdx = indexHtml.indexOf('</div>', socialLinksIdx);
+    const socialLinksStr = indexHtml.substring(socialLinksIdx, ctaEndIdx);
+
+    expect(socialLinksStr).toContain('href="https://www.linkedin.com/in/keolo"');
+    expect(socialLinksStr).toContain('aria-label="LinkedIn profile"');
+
+    expect(socialLinksStr).toContain('href="https://github.com/keolo"');
+    expect(socialLinksStr).toContain('aria-label="GitHub profile"');
+
+    expect(socialLinksStr).toContain('target="_blank"');
+    expect(socialLinksStr).toContain('rel="noopener noreferrer"');
+
+    expect(socialLinksStr).toContain('<svg');
+    expect(socialLinksStr).toContain('aria-hidden="true"');
+    expect(socialLinksStr).toContain('focusable="false"');
+  });
+
   it.skipIf(!hasDist)('verifies homepage hero tokens and header placement', () => {
     const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
@@ -777,5 +803,23 @@ describe('production dist output (when built)', () => {
         expect(carouselMatch[0]).toContain('data-post-next');
       }
     }
+  });
+
+  it.skipIf(!hasDist)('verifies subtle LinkedIn and GitHub icon links in homepage hero', () => {
+    const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+    expect(indexHtml).toContain('id="hero-cta-container"');
+
+    // Extract everything within hero-cta-container
+    const ctaMatch = indexHtml.match(/id="hero-cta-container"[^>]*>([\s\S]*?)<\/div>/);
+    const ctaHtml = ctaMatch ? ctaMatch[0] : '';
+
+    expect(ctaHtml).toContain('https://www.linkedin.com/in/keolo');
+    expect(ctaHtml).toContain('https://github.com/keolo');
+    expect(ctaHtml).toContain('target="_blank"');
+    expect(ctaHtml).toContain('rel="noopener noreferrer"');
+    expect(ctaHtml).toContain('aria-label');
+    expect(ctaHtml).toContain('aria-hidden="true"');
+    expect(ctaHtml).toContain('<svg');
   });
 });
