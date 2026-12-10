@@ -17,7 +17,7 @@ related:
 ## Task T1: Remove Stale Duplicate Directories Already Archived
 
 ```yaml
-status: PENDING
+status: IN PROGRESS
 blocked_by: []
 blocks: [T4]
 ```
@@ -33,7 +33,7 @@ blocks: [T4]
 ## Task T2: Move Pre-Marked Completed Changes into Archive
 
 ```yaml
-status: PENDING
+status: IN PROGRESS
 blocked_by: []
 blocks: [T4]
 ```
@@ -49,7 +49,7 @@ blocks: [T4]
 ## Task T3: Update Archive Metadata & Move Remaining Completed Changes
 
 ```yaml
-status: PENDING
+status: IN PROGRESS
 blocked_by: []
 blocks: [T4]
 ```
