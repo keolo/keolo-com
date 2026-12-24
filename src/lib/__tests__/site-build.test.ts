@@ -62,7 +62,7 @@ describe('Evolve case study sanitization', () => {
 });
 
 describe('Alveron case study sanitization', () => {
-  it('ensures Alveron case study exists and is free of legacy names and internal IDs', () => {
+  it('ensures Alveron case study exists, verifies positioning, and is free of legacy names and internal IDs', () => {
     const alveronPath = path.join(contentDir, 'projects', 'alveron.md');
     expect(fs.existsSync(alveronPath)).toBe(true);
 
@@ -71,10 +71,31 @@ describe('Alveron case study sanitization', () => {
     // Frontmatter checks
     expect(content).toContain("title: 'Alveron'");
 
+    // Positive assertions for positioning
+    expect(content).toContain('https://www.alveron.ai');
+    expect(content).toContain('Apache 2.0');
+    expect(content).toContain('Product Engineering Control Plane');
+
     // Prohibited strings
     const prohibitedStrings = ['Aliveness Dev', 'aliveness-dev', '~/repos/', '/Users/', 'PES-'];
     for (const prohibited of prohibitedStrings) {
       expect(content).not.toContain(prohibited);
+    }
+
+    // Tech-stack-free guardrails via word boundaries
+    const prohibitedRegexes = [
+      /##\s+Tech Stack/i,
+      /\bGo\b/,
+      /\bTypeScript\b/i,
+      /\bRestate\b/i,
+      /\bGoogle CEL\b|\bCEL\b/,
+      /\bBubbletea\b/i,
+      /\bmicroVMs?\b/i,
+      /\bworktrees?\b/i,
+      /\bProtobuf\b|\bgRPC\b/i,
+    ];
+    for (const regex of prohibitedRegexes) {
+      expect(content).not.toMatch(regex);
     }
   });
 });
@@ -822,4 +843,41 @@ describe('production dist output (when built)', () => {
     expect(ctaHtml).toContain('aria-hidden="true"');
     expect(ctaHtml).toContain('<svg');
   });
+
+  it.skipIf(!hasDist)(
+    'verifies exact 2 inline Pele diagrams on Alveron case study without tech-stack leakage',
+    () => {
+      const alveronHtmlPath = path.join(distDir, 'projects', 'alveron', 'index.html');
+      expect(fs.existsSync(alveronHtmlPath)).toBe(true);
+      const html = fs.readFileSync(alveronHtmlPath, 'utf8');
+
+      const figureMatches =
+        html.match(/<figure class="mermaid-diagram pele"[\s\S]*?<\/figure>/g) || [];
+      expect(figureMatches.length).toBe(2);
+
+      const prohibitedDiagramRegexes = [
+        /\bGo\b/,
+        /\bTypeScript\b/i,
+        /\bRestate\b/i,
+        /\bGoogle CEL\b|\bCEL\b/,
+        /\bBubbletea\b/i,
+        /\bmicroVMs?\b/i,
+        /\bworktrees?\b/i,
+        /\bProtobuf\b|\bgRPC\b/i,
+      ];
+
+      for (const figure of figureMatches) {
+        expect(figure).toContain('<svg');
+        expect(figure).not.toContain('&lt;');
+        expect(figure).not.toContain('&gt;');
+        for (const regex of prohibitedDiagramRegexes) {
+          expect(figure).not.toMatch(regex);
+        }
+      }
+
+      // Verify no client-side diagram scripts
+      expect(html.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
+      expect(html.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+    }
+  );
 });
