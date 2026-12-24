@@ -40,7 +40,7 @@ blocks: [T2, T3]
 ## Task T2: Extend Automated Sanitization & Positioning Tests (`src/lib/__tests__/site-build.test.ts`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3]
 ```
@@ -53,8 +53,8 @@ blocks: [T3]
   - Exact 2-diagram inline Pele `<figure class="mermaid-diagram pele">` verification on `dist/projects/alveron/index.html`.
   - Continued enforcement of legacy-name and local-path sanitization (`Aliveness Dev`, `aliveness-dev`, `~/repos/`, `/Users/`, `PES-`).
 ### Acceptance Criteria
-  - [ ] New positive and negative assertions are added cleanly to `src/lib/__tests__/site-build.test.ts`.
-  - [ ] `pnpm run test` passes all unit and build-output assertions including Pele SVG rendering and executive metadata checks for `/projects/alveron/`.
+  - [x] New positive and negative assertions are added cleanly to `src/lib/__tests__/site-build.test.ts`.
+  - [x] `pnpm run test` passes all unit and build-output assertions including Pele SVG rendering and executive metadata checks for `/projects/alveron/`.
 
 ## Task T3: Run Full Build, Diagram, Syndication & Quality Verification
 
