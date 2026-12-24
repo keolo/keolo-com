@@ -59,7 +59,7 @@ blocks: [T3]
 ## Task T3: Run Full Build, Diagram, Syndication & Quality Verification
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2]
 blocks: []
 ```
@@ -68,6 +68,6 @@ blocks: []
 - **Description**:
   Run the full verification suite (`pnpm run check`, `pnpm run lint`, `pnpm run build`, `pnpm run test`) and inspect compiled outputs (`dist/projects/alveron/index.html`, `dist/llms.txt`, `dist/llms-full.txt`) to confirm Pele inline SVG compilation, zero escaped HTML artifacts, clean LLM syndication, and zero tech-stack or legacy-name leakage.
 ### Acceptance Criteria
-  - [ ] `pnpm run check`, `pnpm run lint`, `pnpm run build`, and `pnpm run test` all pass with zero errors.
-  - [ ] `dist/projects/alveron/index.html` contains inline Pele `<svg>` diagrams with zero client-side diagram scripts and zero tech-stack labels.
-  - [ ] `dist/llms.txt` and `dist/llms-full.txt` reflect the updated Alveron positioning with zero prohibited strings.
+  - [x] `pnpm run check`, `pnpm run lint`, `pnpm run build`, and `pnpm run test` all pass with zero errors.
+  - [x] `dist/projects/alveron/index.html` contains inline Pele `<svg>` diagrams with zero client-side diagram scripts and zero tech-stack labels.
+  - [x] `dist/llms.txt` and `dist/llms-full.txt` reflect the updated Alveron positioning with zero prohibited strings.
