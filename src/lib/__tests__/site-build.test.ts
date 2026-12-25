@@ -75,6 +75,10 @@ describe('Alveron case study sanitization', () => {
     expect(content).toContain('https://www.alveron.ai');
     expect(content).toContain('Apache 2.0');
     expect(content).toContain('Product Engineering Control Plane');
+    expect(content).toContain(
+      '**deterministic state, governance, sandboxing, and [multi-repo](/posts/choosing-a-meta-repo-architecture/) lifecycle coordination**'
+    );
+    expect(content.match(/\/posts\/choosing-a-meta-repo-architecture\//g)?.length).toBe(1);
 
     // Prohibited strings
     const prohibitedStrings = ['Aliveness Dev', 'aliveness-dev', '~/repos/', '/Users/', 'PES-'];
@@ -878,6 +882,27 @@ describe('production dist output (when built)', () => {
       // Verify no client-side diagram scripts
       expect(html.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
       expect(html.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+    }
+  );
+
+  it.skipIf(!hasDist)(
+    'verifies Alveron case study links "multi-repo" to the meta-repo blog post',
+    () => {
+      const alveronHtmlPath = path.join(distDir, 'projects', 'alveron', 'index.html');
+      expect(fs.existsSync(alveronHtmlPath)).toBe(true);
+      const html = fs.readFileSync(alveronHtmlPath, 'utf8');
+
+      expect(html).toMatch(
+        /<strong\b[^>]*>[^<]*<a\b[^>]*href="\/posts\/choosing-a-meta-repo-architecture\/"[^>]*>multi-repo<\/a>[^<]*<\/strong>/
+      );
+
+      const metaRepoPath = path.join(
+        distDir,
+        'posts',
+        'choosing-a-meta-repo-architecture',
+        'index.html'
+      );
+      expect(fs.existsSync(metaRepoPath)).toBe(true);
     }
   );
 });

@@ -32,7 +32,7 @@ blocks: [T2, T3]
 ## Task T2: Add Source & Built-HTML Link Assertions (`src/lib/__tests__/site-build.test.ts`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3]
 ```
@@ -43,8 +43,8 @@ blocks: [T3]
   - In `Alveron case study sanitization`, assert `content` contains `**deterministic state, governance, sandboxing, and [multi-repo](/posts/choosing-a-meta-repo-architecture/) lifecycle coordination**` and that `/posts/choosing-a-meta-repo-architecture/` occurs **exactly once**.
   - Add a dedicated `it.skipIf(!hasDist)` test (`verifies Alveron case study links "multi-repo" to the meta-repo blog post`) asserting that `dist/projects/alveron/index.html` matches `/<strong\b[^>]*>[^<]*<a\b[^>]*href="\/posts\/choosing-a-meta-repo-architecture\/"[^>]*>multi-repo<\/a>[^<]*<\/strong>/` and that `dist/posts/choosing-a-meta-repo-architecture/index.html` exists.
 ### Acceptance Criteria
-  - [ ] Source Markdown phrase-level link placement and exact-once occurrence assertions are added to `Alveron case study sanitization` in `src/lib/__tests__/site-build.test.ts`.
-  - [ ] Dedicated `hasDist` test verifies the attribute-tolerant anchor inside `<strong\b[^>]*>` in `dist/projects/alveron/index.html` and the existence of `dist/posts/choosing-a-meta-repo-architecture/index.html`.
+  - [x] Source Markdown phrase-level link placement and exact-once occurrence assertions are added to `Alveron case study sanitization` in `src/lib/__tests__/site-build.test.ts`.
+  - [x] Dedicated `hasDist` test verifies the attribute-tolerant anchor inside `<strong\b[^>]*>` in `dist/projects/alveron/index.html` and the existence of `dist/posts/choosing-a-meta-repo-architecture/index.html`.
 
 ## Task T3: Run Full Build, Check, Lint, and Test Verification
 
