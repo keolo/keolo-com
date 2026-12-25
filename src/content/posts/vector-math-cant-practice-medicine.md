@@ -17,7 +17,7 @@ When I look under the hood to see how they built it, 90% of them are using stand
 
 I usually pause the meeting right there.
 
-If you’re building anything that touches HIPAA data, syncs with an EHR, or risks FDA scrutiny, standard RAG is a massive liability. It’s an un-auditable approach masquerading as a clinical architecture.
+If you’re building anything that touches HIPAA data, [syncs with an EHR](/posts/how-to-build-an-ehr/), or risks FDA scrutiny, standard RAG is a massive liability. It’s an un-auditable approach masquerading as a clinical architecture.
 
 I’ve spent decades building technology across a broad array of startups in highly regulated environments. The stakes in healthcare are fundamentally different. A hallucination in an ad-targeting algorithm loses a few cents; a hallucination in clinical decision support risks a person's life.
 
@@ -67,7 +67,7 @@ So, what do you actually build?
 
 You don't pick just one. If I'm architecting a clinically grounded AI platform today, I use a **Constrained Agentic GraphRAG** approach.
 
-You use GraphRAG as your core memory and retrieval engine. That is your source of truth. Then, you use an agentic framework to handle the workflow; but you strip away the LLM's autonomy. You build "State-Machine Agents." The execution path is hardcoded and deterministic. The agent can't decide to skip a safety check, but it can use the LLM's synthesis capabilities to translate the graph's rigid data into a human-readable clinical summary.
+You use GraphRAG as your core memory and retrieval engine. That is your source of truth. Then, you use an agentic framework to handle the workflow; but you strip away the LLM's autonomy. You build "[State-Machine Agents](/posts/ai-harness-vs-guardrails/)." The execution path is hardcoded and deterministic. The agent can't decide to skip a safety check, but it can use the LLM's synthesis capabilities to translate the graph's rigid data into a human-readable clinical summary.
 
 Finally, you put a secondary "Recitation Checker" LLM at the very end of the pipeline. If a claim in the final output cannot be mapped back to a specific node in the graph, it gets redacted before the clinician ever sees it.
 

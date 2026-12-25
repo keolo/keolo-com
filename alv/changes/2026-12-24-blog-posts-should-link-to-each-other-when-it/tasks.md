@@ -17,7 +17,7 @@ related:
 ## Task T1: Add Cross-Links Across the Agentic Engineering System Posts
 
 ```yaml
-status: PENDING
+status: IN PROGRESS
 blocked_by: []
 blocks: [T3, T4]
 ```
@@ -36,7 +36,7 @@ blocks: [T3, T4]
 ## Task T2: Add Cross-Links Across Healthcare, EHR Series, and Metrics Posts
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: []
 blocks: [T3, T4]
 ```
@@ -49,8 +49,8 @@ blocks: [T3, T4]
   - `src/content/posts/how-to-build-an-ehr/introduction.md`: link `DORA Metrics` → `/posts/startup-engineering-metrics-simplified/`.
   - `src/content/posts/how-to-build-an-ehr/discovery-and-planning.md`: link `acceptance testing` → `/posts/spec-driven-development/`.
 ### Acceptance Criteria
-  - [ ] All 6 curated inline links are added with canonical `/posts/<slug>/` trailing-slash URLs.
-  - [ ] `composition-inheritance.md`, `how-to-build-an-ehr/system-design.md`, and all 6 `draft: true` posts remain completely unmodified.
+  - [x] All 6 curated inline links are added with canonical `/posts/<slug>/` trailing-slash URLs.
+  - [x] `composition-inheritance.md`, `how-to-build-an-ehr/system-design.md`, and all 6 `draft: true` posts remain completely unmodified.
 
 ## Task T3: Add Source & Built-HTML Blog Cross-Link Integrity Tests (`src/lib/__tests__/site-build.test.ts`)
 

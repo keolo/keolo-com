@@ -101,18 +101,18 @@ Connecting engineering effort directly to business outcomes is where engineering
 
 Engineering investments typically drive business impact across key operational categories:
 
-| **Category**                 | **Business Impact**                 | **Engineering Examples**                                                  |
-| :--------------------------- | :---------------------------------- | :------------------------------------------------------------------------ |
-| **Revenue generation**       | Directly increases sales            | E-commerce, pricing optimization, recommendation engines, lead generation |
-| **Workflow automation**      | Increases productivity              | Invoice processing, document automation, RPA, AI agents                   |
-| **Decision intelligence**    | Improves business decisions         | Dashboards, forecasting, BI, executive reporting                          |
-| **Customer experience**      | Improves retention and satisfaction | Customer portals, chatbots, self-service, onboarding                      |
-| **Sales enablement**         | Helps sales close deals             | CRM enhancements, proposal automation, CPQ                                |
-| **Marketing technology**     | Acquires customers efficiently      | Attribution, campaign optimization, personalization                       |
-| **Financial operations**     | Saves money and reduces errors      | Accounting automation, expense management, budgeting                      |
-| **Risk & compliance**        | Avoids fines and operational risk   | Audit trails, security monitoring, compliance reporting                   |
-| **Supply chain & logistics** | Optimizes operations                | Inventory management, route optimization, demand planning                 |
-| **Developer productivity**   | Multiplies engineering output       | CI/CD, internal platforms, AI coding assistants                           |
+| **Category**                 | **Business Impact**                 | **Engineering Examples**                                                                    |
+| :--------------------------- | :---------------------------------- | :------------------------------------------------------------------------------------------ |
+| **Revenue generation**       | Directly increases sales            | E-commerce, pricing optimization, recommendation engines, lead generation                   |
+| **Workflow automation**      | Increases productivity              | Invoice processing, document automation, RPA, [AI agents](/posts/ai-harness-vs-guardrails/) |
+| **Decision intelligence**    | Improves business decisions         | Dashboards, forecasting, BI, executive reporting                                            |
+| **Customer experience**      | Improves retention and satisfaction | Customer portals, chatbots, self-service, onboarding                                        |
+| **Sales enablement**         | Helps sales close deals             | CRM enhancements, proposal automation, CPQ                                                  |
+| **Marketing technology**     | Acquires customers efficiently      | Attribution, campaign optimization, personalization                                         |
+| **Financial operations**     | Saves money and reduces errors      | Accounting automation, expense management, budgeting                                        |
+| **Risk & compliance**        | Avoids fines and operational risk   | Audit trails, security monitoring, compliance reporting                                     |
+| **Supply chain & logistics** | Optimizes operations                | Inventory management, route optimization, demand planning                                   |
+| **Developer productivity**   | Multiplies engineering output       | CI/CD, internal platforms, [AI coding assistants](/posts/spec-driven-development/)          |
 
 **Do measure:**
 
