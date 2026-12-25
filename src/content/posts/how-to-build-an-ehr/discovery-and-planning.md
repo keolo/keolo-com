@@ -113,7 +113,7 @@ Next, let’s map out the various examples and scenarios for the above [Appointm
 
 ### Gherkin scenarios
 
-> Gherkin scenarios are written in a structured format that is easy to understand and can be used for manual testing, automated testing, and acceptance testing.
+> Gherkin scenarios are written in a structured format that is easy to understand and can be used for manual testing, automated testing, and [acceptance testing](/posts/spec-driven-development/).
 
 Here are some example scenarios based on the Example Mapping:
 

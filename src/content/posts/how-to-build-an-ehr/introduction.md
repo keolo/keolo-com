@@ -37,7 +37,7 @@ Building a high-performing team is as crucial as the technical aspects. We will 
 - **Psychological Safety**: Creating an environment where team members feel safe to take risks and share ideas.
 - **Radical Candor**: Encouraging open, honest, and empathetic communication.
 - **Extreme Ownership**: Fostering a culture of accountability and proactive problem-solving.
-- **DORA Metrics**: Measuring and optimizing the team's performance and delivery speed.
+- **[DORA Metrics](/posts/startup-engineering-metrics-simplified/)**: Measuring and optimizing the team's performance and delivery speed.
 - **RACI Matrix**: Defining roles and responsibilities clearly.
 - **Communication Strategies**: Ensuring effective and efficient communication within the team and with stakeholders.
 

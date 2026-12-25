@@ -13,7 +13,7 @@ If you use AI coding assistants, you know the cycle: paste a rough feature descr
 
 The model isn't necessarily bad at writing syntax. The problem is asking it to jump straight from a vague idea to implementation. Without clear boundaries, the model has to invent everything in between—state management, error handling, data flow, and all your unstated constraints.
 
-Better prompt engineering won't solve this. When context is fuzzy, models hallucinate plausible defaults. To get reliable software out of an AI, you need a product-engineering-qa harness: **Spec-Driven Development (SDD)** organized around a tight **Plan → Build → Learn** cycle.
+Better prompt engineering won't solve this. When context is fuzzy, models hallucinate plausible defaults. To get reliable software out of an AI, you need a [product-engineering-qa harness](/posts/ai-harness-vs-guardrails/): **Spec-Driven Development (SDD)** organized around a tight **Plan → Build → Learn** cycle.
 
 ---
 
@@ -92,10 +92,10 @@ The system SHALL let an authenticated user switch between light and dark themes 
 
 Alongside the behavior, use `design.md` to map out technical boundaries: component boundaries, state flow, database schemas, and security constraints.
 
-Match ceremony to the risk (**progressive rigor**):
+Match ceremony to the risk (**[progressive rigor](/posts/planned-vs-unplanned-work-in-agentic-development/)**):
 
 - **Micro Tier (`tier: micro`)**: For bug fixes or simple UI tweaks, collapse requirements and tasks into a single `spec.md`.
-- **Standard & Major Tiers (`tier: standard` / `tier: major`)**: For multi-system changes or architectural updates, keep artifacts separate (`proposal.md`, `spec.md`, `design.md`, `tasks.md`) and document key choices in Decision Records.
+- **Standard & Major Tiers (`tier: standard` / `tier: major`)**: For [multi-system changes](/posts/choosing-a-meta-repo-architecture/) or architectural updates, keep artifacts separate (`proposal.md`, `spec.md`, `design.md`, `tasks.md`) and document key choices in Decision Records.
 
 ### Slicing vertical tasks (`tasks.md`)
 
@@ -249,7 +249,7 @@ Writing down invariants gives both teammates and future AI runs immediate contex
 
 Finally, move completed change specs from `specs/changes/` into `specs/archive/`, marking tasks finished and capturing timestamps.
 
-What you learn from metrics, bugs, and user feedback feeds directly into your next **Plan** stage, closing the loop.
+What you learn from [metrics](/posts/startup-engineering-metrics-simplified/), bugs, and user feedback feeds directly into your next **Plan** stage, closing the loop.
 
 ---
 

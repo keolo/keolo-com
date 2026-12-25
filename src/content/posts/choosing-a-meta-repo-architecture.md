@@ -9,7 +9,7 @@ cover:
   image: 'images/covers/choosing-a-meta-repo-architecture.webp'
 ---
 
-Ask ten engineers how to structure source code, and you will get eleven different answers. The debate between monorepos and multi-repos has run for over a decade. But when you are coordinating AI agent workflows, strict data compliance, and multi-tenant IP boundaries, both models show real cracks. That is why we settled on a third option: the meta-repo.
+Ask ten engineers how to structure source code, and you will get eleven different answers. The debate between monorepos and multi-repos has run for over a decade. But when you are coordinating [AI agent workflows](/posts/ai-harness-vs-guardrails/), strict data compliance, and multi-tenant IP boundaries, both models show real cracks. That is why we settled on a third option: the meta-repo.
 
 At [Aliveness Ventures](https://www.aliveness.ventures/), we build software in regulated environments where systems have to move quickly under strict compliance rules (HIPAA, GDPR, SOC 2). On top of that, our clients own their source code, infrastructure, and documentation from day one.
 
@@ -44,7 +44,7 @@ Pull request fragmentation. Implementing a single feature often requires four sy
 - _Go backend:_ Adding the API endpoint
 - _React web app:_ Consuming the endpoint
 - _Pulumi IaC:_ Provisioning the new database table
-- _OpenSpec docs:_ Updating the behavioral specification
+- _OpenSpec docs:_ Updating the [behavioral specification](/posts/spec-driven-development/)
 
 Keeping those pull requests synchronized without dedicated tooling is painful. Repositories drift out of alignment, documentation gets orphaned, and developers waste time tracking down cross-repo dependencies.
 

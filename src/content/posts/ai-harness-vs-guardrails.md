@@ -73,14 +73,14 @@ If you build guardrails without a harness, you have bolted crash barriers around
 
 To understand where your engineering budget goes, compare their responsibilities directly:
 
-| Dimension           | AI Guardrails                                                              | The AI Harness                                                                                         |
-| :------------------ | :------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| **Primary job**     | Negative constraint: what the agent must never do                          | Operational capability: how the agent completes work reliably                                          |
-| **Scope**           | Narrow: input/output filters, policy evaluation, schema validation         | Broad: execution runtime, state machines, tool calling, error recovery                                 |
-| **Mental model**    | Fences, locks, and alarms                                                  | Chassis, engine controls, and nervous system                                                           |
-| **Common tools**    | NeMo Guardrails, Llama Guard, Guardrails AI, regex filters, PII sanitizers | Temporal, LangGraph, custom state machines, sandbox containers, Redis, OpenTelemetry                   |
-| **Problem solved**  | The model outputs patient health data or complies with a prompt injection  | An API times out on step 4 of 7, context drops, and the agent begins hallucinating                     |
-| **Day-to-day rule** | "Reject inputs containing SQL drop commands; block toxic text."            | "Retry Stripe API calls with backoff; compact memory at 80k tokens; pause for human review over $500." |
+| Dimension           | AI Guardrails                                                                                                           | The AI Harness                                                                                         |
+| :------------------ | :---------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| **Primary job**     | Negative constraint: what the agent must never do                                                                       | Operational capability: how the agent completes work reliably                                          |
+| **Scope**           | Narrow: input/output filters, policy evaluation, schema validation                                                      | Broad: execution runtime, state machines, tool calling, error recovery                                 |
+| **Mental model**    | Fences, locks, and alarms                                                                                               | Chassis, engine controls, and nervous system                                                           |
+| **Common tools**    | NeMo Guardrails, Llama Guard, Guardrails AI, regex filters, PII sanitizers                                              | Temporal, LangGraph, custom state machines, sandbox containers, Redis, OpenTelemetry                   |
+| **Problem solved**  | The model outputs [patient health data](/posts/vector-math-cant-practice-medicine/) or complies with a prompt injection | An API times out on step 4 of 7, context drops, and the agent begins hallucinating                     |
+| **Day-to-day rule** | "Reject inputs containing SQL drop commands; block toxic text."                                                         | "Retry Stripe API calls with backoff; compact memory at 80k tokens; pause for human review over $500." |
 
 ---
 
@@ -147,7 +147,7 @@ Unchecked autonomy is rarely appropriate for financial or operational workflows.
 
 When an agent fails, you cannot inspect a standard stack trace. The model did not crash; it simply made a flawed deduction.
 
-The harness records the full session: prompts, tool payloads, token consumption, latency, and reasoning traces. That record lets your team replay production failures locally against evaluation test suites whenever you modify system instructions or change models.
+The harness records the full session: prompts, tool payloads, token consumption, latency, and reasoning traces. That record lets your team replay production failures locally against [evaluation test suites](/posts/spec-driven-development/) whenever you modify system instructions or change models.
 
 ---
 
