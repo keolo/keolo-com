@@ -17,7 +17,7 @@ related:
 ## Task T1: Rewrite Alveron Case Study Content & Diagrams (`src/content/projects/alveron.md`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: []
 blocks: [T2, T3]
 ```
@@ -32,15 +32,15 @@ blocks: [T2, T3]
   - Explicitly address both **Non-Technical Founders** and **Technical Founders** alongside core pillars (**Security & Privacy**, **Apache 2.0 Open Source**, **Portable — run locally or remote**).
   - Remove the `## Tech Stack` section and all internal implementation stack terms (`Go`, `TypeScript`, `Restate`, `Google CEL`, `Bubbletea`, `MicroVM`, `MicroVMs`, `Git Worktrees`, `Protobuf`, `gRPC`), and ensure Mermaid labels use plain `\n` with zero `<`/`>` characters.
 ### Acceptance Criteria
-  - [ ] `src/content/projects/alveron.md` passes `astro check` with zero schema or TypeScript errors.
-  - [ ] Case study includes `https://www.alveron.ai`, progressive-disclosure framing for both non-technical and technical founders, the Control Plane vs. Agent Harness distinction, the 5-step lifecycle with shared learning, and the Security & Privacy, Apache 2.0 Open Source, and local/remote portability pillars.
-  - [ ] `## Tech Stack` and all internal stack terms (`/\bGo\b/`, `TypeScript`, `Restate`, `Google CEL`, `/\bCEL\b/`, `Bubbletea`, `microVM`, `worktree`, `Protobuf`, `gRPC`) are completely removed from frontmatter, prose, and diagrams.
-  - [ ] Zero legacy or confidential strings (`Aliveness Dev`, `aliveness-dev`, `~/repos/`, `/Users/`, `PES-`) appear in the file.
+  - [x] `src/content/projects/alveron.md` passes `astro check` with zero schema or TypeScript errors.
+  - [x] Case study includes `https://www.alveron.ai`, progressive-disclosure framing for both non-technical and technical founders, the Control Plane vs. Agent Harness distinction, the 5-step lifecycle with shared learning, and the Security & Privacy, Apache 2.0 Open Source, and local/remote portability pillars.
+  - [x] `## Tech Stack` and all internal stack terms (`/\bGo\b/`, `TypeScript`, `Restate`, `Google CEL`, `/\bCEL\b/`, `Bubbletea`, `microVM`, `worktree`, `Protobuf`, `gRPC`) are completely removed from frontmatter, prose, and diagrams.
+  - [x] Zero legacy or confidential strings (`Aliveness Dev`, `aliveness-dev`, `~/repos/`, `/Users/`, `PES-`) appear in the file.
 
 ## Task T2: Extend Automated Sanitization & Positioning Tests (`src/lib/__tests__/site-build.test.ts`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3]
 ```
@@ -53,13 +53,13 @@ blocks: [T3]
   - Exact 2-diagram inline Pele `<figure class="mermaid-diagram pele">` verification on `dist/projects/alveron/index.html`.
   - Continued enforcement of legacy-name and local-path sanitization (`Aliveness Dev`, `aliveness-dev`, `~/repos/`, `/Users/`, `PES-`).
 ### Acceptance Criteria
-  - [ ] New positive and negative assertions are added cleanly to `src/lib/__tests__/site-build.test.ts`.
-  - [ ] `pnpm run test` passes all unit and build-output assertions including Pele SVG rendering and executive metadata checks for `/projects/alveron/`.
+  - [x] New positive and negative assertions are added cleanly to `src/lib/__tests__/site-build.test.ts`.
+  - [x] `pnpm run test` passes all unit and build-output assertions including Pele SVG rendering and executive metadata checks for `/projects/alveron/`.
 
 ## Task T3: Run Full Build, Diagram, Syndication & Quality Verification
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2]
 blocks: []
 ```
@@ -68,6 +68,6 @@ blocks: []
 - **Description**:
   Run the full verification suite (`pnpm run check`, `pnpm run lint`, `pnpm run build`, `pnpm run test`) and inspect compiled outputs (`dist/projects/alveron/index.html`, `dist/llms.txt`, `dist/llms-full.txt`) to confirm Pele inline SVG compilation, zero escaped HTML artifacts, clean LLM syndication, and zero tech-stack or legacy-name leakage.
 ### Acceptance Criteria
-  - [ ] `pnpm run check`, `pnpm run lint`, `pnpm run build`, and `pnpm run test` all pass with zero errors.
-  - [ ] `dist/projects/alveron/index.html` contains inline Pele `<svg>` diagrams with zero client-side diagram scripts and zero tech-stack labels.
-  - [ ] `dist/llms.txt` and `dist/llms-full.txt` reflect the updated Alveron positioning with zero prohibited strings.
+  - [x] `pnpm run check`, `pnpm run lint`, `pnpm run build`, and `pnpm run test` all pass with zero errors.
+  - [x] `dist/projects/alveron/index.html` contains inline Pele `<svg>` diagrams with zero client-side diagram scripts and zero tech-stack labels.
+  - [x] `dist/llms.txt` and `dist/llms-full.txt` reflect the updated Alveron positioning with zero prohibited strings.
