@@ -17,7 +17,7 @@ related:
 ## Task T1: Link "multi-repo" to the Meta-Repo Blog Post (`src/content/projects/alveron.md`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: []
 blocks: [T2, T3]
 ```
@@ -26,8 +26,8 @@ blocks: [T2, T3]
 - **Description**:
   Update line 80 of `src/content/projects/alveron.md` inside `## A Control Plane Above Agent Harnesses` to convert `"multi-repo"` into `[multi-repo](/posts/choosing-a-meta-repo-architecture/)` while preserving the surrounding bold span (`**deterministic state, governance, sandboxing, and [multi-repo](/posts/choosing-a-meta-repo-architecture/) lifecycle coordination**`). Leave the Mermaid diagram label (line 94), the Technical Founders bullet (line 125), frontmatter, and all other sections unchanged.
 ### Acceptance Criteria
-  - [ ] Line 80 of `src/content/projects/alveron.md` contains `**deterministic state, governance, sandboxing, and [multi-repo](/posts/choosing-a-meta-repo-architecture/) lifecycle coordination**`.
-  - [ ] No other lines in `src/content/projects/alveron.md` are modified.
+  - [x] Line 80 of `src/content/projects/alveron.md` contains `**deterministic state, governance, sandboxing, and [multi-repo](/posts/choosing-a-meta-repo-architecture/) lifecycle coordination**`.
+  - [x] No other lines in `src/content/projects/alveron.md` are modified.
 
 ## Task T2: Add Source & Built-HTML Link Assertions (`src/lib/__tests__/site-build.test.ts`)
 
