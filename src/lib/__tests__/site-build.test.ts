@@ -906,3 +906,236 @@ describe('production dist output (when built)', () => {
     }
   );
 });
+
+describe('blog post cross-linking integrity', () => {
+  const postsDir = path.join(contentDir, 'posts');
+  const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
+
+  interface CuratedCrossLink {
+    source: string;
+    target: string;
+    anchor: string;
+  }
+
+  const curatedCrossLinks: CuratedCrossLink[] = [
+    // Agentic Engineering System (T1)
+    {
+      source: 'planned-vs-unplanned-work-in-agentic-development',
+      target: 'spec-driven-development',
+      anchor: 'behavioral contracts',
+    },
+    {
+      source: 'planned-vs-unplanned-work-in-agentic-development',
+      target: 'choosing-a-meta-repo-architecture',
+      anchor: 'Cross-repo contracts',
+    },
+    {
+      source: 'planned-vs-unplanned-work-in-agentic-development',
+      target: 'ai-harness-vs-guardrails',
+      anchor: 'guardrail',
+    },
+    {
+      source: 'spec-driven-development',
+      target: 'ai-harness-vs-guardrails',
+      anchor: 'product-engineering-qa harness',
+    },
+    {
+      source: 'spec-driven-development',
+      target: 'planned-vs-unplanned-work-in-agentic-development',
+      anchor: 'progressive rigor',
+    },
+    {
+      source: 'spec-driven-development',
+      target: 'choosing-a-meta-repo-architecture',
+      anchor: 'multi-system changes',
+    },
+    {
+      source: 'spec-driven-development',
+      target: 'startup-engineering-metrics-simplified',
+      anchor: 'metrics',
+    },
+    {
+      source: 'ai-harness-vs-guardrails',
+      target: 'vector-math-cant-practice-medicine',
+      anchor: 'patient health data',
+    },
+    {
+      source: 'ai-harness-vs-guardrails',
+      target: 'spec-driven-development',
+      anchor: 'evaluation test suites',
+    },
+    {
+      source: 'choosing-a-meta-repo-architecture',
+      target: 'ai-harness-vs-guardrails',
+      anchor: 'AI agent workflows',
+    },
+    {
+      source: 'choosing-a-meta-repo-architecture',
+      target: 'spec-driven-development',
+      anchor: 'behavioral specification',
+    },
+    // Healthcare, EHR Series, and Metrics (T2)
+    {
+      source: 'vector-math-cant-practice-medicine',
+      target: 'how-to-build-an-ehr',
+      anchor: 'syncs with an EHR',
+    },
+    {
+      source: 'vector-math-cant-practice-medicine',
+      target: 'ai-harness-vs-guardrails',
+      anchor: 'State-Machine Agents',
+    },
+    {
+      source: 'startup-engineering-metrics-simplified',
+      target: 'ai-harness-vs-guardrails',
+      anchor: 'AI agents',
+    },
+    {
+      source: 'startup-engineering-metrics-simplified',
+      target: 'spec-driven-development',
+      anchor: 'AI coding assistants',
+    },
+    {
+      source: 'how-to-build-an-ehr/introduction',
+      target: 'startup-engineering-metrics-simplified',
+      anchor: 'DORA Metrics',
+    },
+    {
+      source: 'how-to-build-an-ehr/discovery-and-planning',
+      target: 'spec-driven-development',
+      anchor: 'acceptance testing',
+    },
+  ];
+
+  function toPostSlug(filePath: string): string {
+    const rel = path.relative(postsDir, filePath).split(path.sep).join('/');
+    return rel.replace(/(?:\/index)?\.md$/, '');
+  }
+
+  function isDraftPost(markdown: string): boolean {
+    const fmMatch = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fmMatch) return false;
+    return /^\s*draft:\s*true\s*$/m.test(fmMatch[1]);
+  }
+
+  function stripFencedCodeBlocks(markdown: string): string {
+    return markdown.replace(/```[\s\S]*?```/g, '');
+  }
+
+  function escapeRegex(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function extractHighlightRootHtml(html: string): string | null {
+    const openMatch = html.match(/<div\b[^>]*\bdata-highlight-root\b[^>]*>/);
+    if (!openMatch || openMatch.index === undefined) return null;
+
+    const startIdx = openMatch.index + openMatch[0].length;
+    const tagRegex = /<\/?div\b[^>]*>/g;
+    tagRegex.lastIndex = startIdx;
+
+    let depth = 1;
+    let match: RegExpExecArray | null;
+    while ((match = tagRegex.exec(html)) !== null) {
+      if (match[0].startsWith('</')) {
+        depth -= 1;
+        if (depth === 0) {
+          return html.slice(startIdx, match.index);
+        }
+      } else {
+        depth += 1;
+      }
+    }
+    return null;
+  }
+
+  it('validates every /posts/... Markdown link in published posts uses trailing slashes, never self-links, and targets a published post', () => {
+    const postFiles = walkFiles(postsDir, '.md');
+    expect(postFiles.length).toBeGreaterThan(0);
+
+    const publishedPosts = new Map<string, { file: string; body: string }>();
+    for (const file of postFiles) {
+      const content = fs.readFileSync(file, 'utf8');
+      if (!isDraftPost(content)) {
+        publishedPosts.set(toPostSlug(file), { file, body: content });
+      }
+    }
+
+    expect(publishedPosts.size).toBeGreaterThanOrEqual(10);
+
+    const postLinkRegex = /\[[^\]]+\]\((\/posts\/[^)\s#?]+)(?:[#?][^)\s]*)?\)/g;
+
+    for (const [sourceSlug, { file, body }] of publishedPosts) {
+      const prose = stripFencedCodeBlocks(body);
+      for (const match of prose.matchAll(postLinkRegex)) {
+        const href = match[1];
+        expect(href, `Non-canonical /posts/ link "${href}" in ${file}`).toMatch(
+          /^\/posts\/[a-z0-9-/]+\/$/
+        );
+        const targetSlug = href.replace(/^\/posts\//, '').replace(/\/$/, '');
+        expect(targetSlug, `Self-link "${href}" in ${file}`).not.toBe(sourceSlug);
+        expect(
+          publishedPosts.has(targetSlug),
+          `Broken or draft post link "${href}" in ${file}`
+        ).toBe(true);
+      }
+    }
+  });
+
+  it('verifies all 17 curated cross-links exist in source Markdown with exact-once target URL counts', () => {
+    expect(curatedCrossLinks).toHaveLength(17);
+
+    for (const { source, target, anchor } of curatedCrossLinks) {
+      const directPath = path.join(postsDir, `${source}.md`);
+      const indexPath = path.join(postsDir, source, 'index.md');
+      const sourcePath = fs.existsSync(directPath) ? directPath : indexPath;
+      expect(fs.existsSync(sourcePath), `Missing source post for ${source}`).toBe(true);
+
+      const content = fs.readFileSync(sourcePath, 'utf8');
+      const targetUrl = `/posts/${target}/`;
+      const expectedMarkdownLink = `[${anchor}](${targetUrl})`;
+
+      expect(content, `Missing curated link ${expectedMarkdownLink} in ${sourcePath}`).toContain(
+        expectedMarkdownLink
+      );
+
+      const occurrences = content.match(new RegExp(escapeRegex(targetUrl), 'g')) ?? [];
+      expect(
+        occurrences.length,
+        `Expected exactly 1 occurrence of ${targetUrl} in ${sourcePath}, found ${occurrences.length}`
+      ).toBe(1);
+    }
+  });
+
+  it.skipIf(!hasDist)(
+    'verifies all 17 curated cross-links render inside data-highlight-root prose and target HTML files exist',
+    () => {
+      for (const { source, target, anchor } of curatedCrossLinks) {
+        const sourceHtmlPath = path.join(distDir, 'posts', source, 'index.html');
+        const targetHtmlPath = path.join(distDir, 'posts', target, 'index.html');
+
+        expect(fs.existsSync(sourceHtmlPath), `Missing built source HTML: ${sourceHtmlPath}`).toBe(
+          true
+        );
+        expect(fs.existsSync(targetHtmlPath), `Missing built target HTML: ${targetHtmlPath}`).toBe(
+          true
+        );
+
+        const html = fs.readFileSync(sourceHtmlPath, 'utf8');
+        const proseHtml = extractHighlightRootHtml(html);
+        expect(
+          proseHtml,
+          `Missing data-highlight-root prose container in ${sourceHtmlPath}`
+        ).not.toBeNull();
+
+        const anchorRegex = new RegExp(
+          `<a\\b[^>]*href="/posts/${escapeRegex(target)}/"[^>]*>${escapeRegex(anchor)}</a>`
+        );
+        expect(
+          proseHtml ?? '',
+          `Expected prose anchor for "${anchor}" -> /posts/${target}/ in ${sourceHtmlPath}`
+        ).toMatch(anchorRegex);
+      }
+    }
+  );
+});

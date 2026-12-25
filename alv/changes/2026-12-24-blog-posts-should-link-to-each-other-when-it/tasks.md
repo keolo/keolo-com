@@ -17,7 +17,7 @@ related:
 ## Task T1: Add Cross-Links Across the Agentic Engineering System Posts
 
 ```yaml
-status: IN PROGRESS
+status: COMPLETED
 blocked_by: []
 blocks: [T3, T4]
 ```
@@ -30,8 +30,8 @@ blocks: [T3, T4]
   - `src/content/posts/ai-harness-vs-guardrails.md`: link `patient health data` → `/posts/vector-math-cant-practice-medicine/` and `evaluation test suites` → `/posts/spec-driven-development/`.
   - `src/content/posts/choosing-a-meta-repo-architecture.md`: link `AI agent workflows` → `/posts/ai-harness-vs-guardrails/` and `behavioral specification` → `/posts/spec-driven-development/`.
 ### Acceptance Criteria
-  - [ ] All 11 curated inline links are added to the four Agentic Engineering posts with canonical `/posts/<slug>/` trailing-slash URLs.
-  - [ ] No Mermaid diagrams, headings, code blocks, or frontmatter fields are modified.
+  - [x] All 11 curated inline links are added to the four Agentic Engineering posts with canonical `/posts/<slug>/` trailing-slash URLs.
+  - [x] No Mermaid diagrams, headings, code blocks, or frontmatter fields are modified.
 
 ## Task T2: Add Cross-Links Across Healthcare, EHR Series, and Metrics Posts
 
@@ -55,7 +55,7 @@ blocks: [T3, T4]
 ## Task T3: Add Source & Built-HTML Blog Cross-Link Integrity Tests (`src/lib/__tests__/site-build.test.ts`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2]
 blocks: [T4]
 ```
@@ -67,14 +67,14 @@ blocks: [T4]
   - Asserts all 17 curated `{ source, target, anchor }` cross-links exist in source Markdown with exact-once occurrence of `/posts/<target>/` in each source file.
   - Adds a `hasDist` test verifying each built `dist/posts/<source>/index.html` renders an attribute-tolerant `<a ... href="/posts/<target>/">...</a>` inside `<div ... data-highlight-root>` (excluding `PostCarousel`) and that `dist/posts/<target>/index.html` exists.
 ### Acceptance Criteria
-  - [ ] Site-wide published post link integrity test verifies trailing slashes, no self-links, and no broken or draft targets.
-  - [ ] Source-Markdown test asserts all 17 curated cross-links with exact-once target URL counts.
-  - [ ] `hasDist` test verifies rendered anchors inside `data-highlight-root` prose and target HTML file existence for all 17 links.
+  - [x] Site-wide published post link integrity test verifies trailing slashes, no self-links, and no broken or draft targets.
+  - [x] Source-Markdown test asserts all 17 curated cross-links with exact-once target URL counts.
+  - [x] `hasDist` test verifies rendered anchors inside `data-highlight-root` prose and target HTML file existence for all 17 links.
 
 ## Task T4: Run Full Check, Lint, Format, Build, and Test Verification
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2, T3]
 blocks: []
 ```
@@ -83,7 +83,7 @@ blocks: []
 - **Description**:
   Run the full verification suite (`pnpm run check`, `pnpm run lint`, `pnpm run format:check`, `pnpm run build`, and `pnpm run test`) to verify Astro/TypeScript safety, Markdown table formatting, Pele inline SVG rendering, clean `dist/llms-full.txt` syndication, and passing link integrity and cross-link tests.
 ### Acceptance Criteria
-  - [ ] `pnpm run check` completes with zero errors.
-  - [ ] `pnpm run lint` and `pnpm run format:check` complete with zero errors.
-  - [ ] `pnpm run build` completes with zero errors.
-  - [ ] `pnpm run test` passes all unit and `dist/` build-output assertions.
+  - [x] `pnpm run check` completes with zero errors.
+  - [x] `pnpm run lint` and `pnpm run format:check` complete with zero errors.
+  - [x] `pnpm run build` completes with zero errors.
+  - [x] `pnpm run test` passes all unit and `dist/` build-output assertions.

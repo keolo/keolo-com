@@ -18,7 +18,7 @@ AI coding agents changed that almost overnight. What used to take three days of 
 When code is this cheap to produce, teams tend to fall into one of two traps:
 
 1. **The Bureaucracy Trap**: Forcing developers to write multi-page PRDs, technical designs, and tickets for every minor polish item. Developers quickly route around the process.
-2. **The Prompt-and-Pray Trap**: Abandoning planning entirely under the illusion that "the agent can just fix it in chat." Without behavioral contracts, agents hallucinate assumptions, mutate database schemas, and generate unmaintainable sprawl.
+2. **The Prompt-and-Pray Trap**: Abandoning planning entirely under the illusion that "the agent can just fix it in chat." Without [behavioral contracts](/posts/spec-driven-development/), agents hallucinate assumptions, mutate database schemas, and generate unmaintainable sprawl.
 
 As Eliyahu Goldratt demonstrated in _The Goal_:
 
@@ -58,13 +58,13 @@ The mistake most teams make is asking engineers to pick a process before they st
 
 From that single prompt, the system inspects the codebase, assesses the blast radius, and automatically scales the documentation and review rigor to match the risk:
 
-| Attribute                 | Lite Tier                                                                                             | Standard Tier                                       | Major Tier                                             |
-| :------------------------ | :---------------------------------------------------------------------------------------------------- | :-------------------------------------------------- | :----------------------------------------------------- |
-| **Typical Use**           | Fit & finish, edge cases, localized bug fixes                                                         | New endpoints, schema changes, state transitions    | Cross-repo contracts, billing or auth overhauls        |
-| **Trigger**               | Live testing or targeted issue                                                                        | Roadmap feature or circuit-breaker escalation       | Strategic initiative                                   |
-| **Artifacts**             | Consolidated `spec.md` (inline intent + 1–2 [OpenSpec](https://openspec.dev/) scenarios) & `tasks.md` | `proposal.md`, `spec.md`, `design.md`, `tasks.md`   | Full PRD, domain models, architecture decision records |
-| **Before Coding**         | Quick check that scenarios & tasks are unambiguous                                                    | Peer review of spec & design before code generation | Multi-stakeholder review + feature flag strategy       |
-| **Allowed as Unplanned?** | **Yes** (the only permitted unplanned tier)                                                           | **No**                                              | **No**                                                 |
+| Attribute                 | Lite Tier                                                                                             | Standard Tier                                       | Major Tier                                                                                   |
+| :------------------------ | :---------------------------------------------------------------------------------------------------- | :-------------------------------------------------- | :------------------------------------------------------------------------------------------- |
+| **Typical Use**           | Fit & finish, edge cases, localized bug fixes                                                         | New endpoints, schema changes, state transitions    | [Cross-repo contracts](/posts/choosing-a-meta-repo-architecture/), billing or auth overhauls |
+| **Trigger**               | Live testing or targeted issue                                                                        | Roadmap feature or circuit-breaker escalation       | Strategic initiative                                                                         |
+| **Artifacts**             | Consolidated `spec.md` (inline intent + 1–2 [OpenSpec](https://openspec.dev/) scenarios) & `tasks.md` | `proposal.md`, `spec.md`, `design.md`, `tasks.md`   | Full PRD, domain models, architecture decision records                                       |
+| **Before Coding**         | Quick check that scenarios & tasks are unambiguous                                                    | Peer review of spec & design before code generation | Multi-stakeholder review + feature flag strategy                                             |
+| **Allowed as Unplanned?** | **Yes** (the only permitted unplanned tier)                                                           | **No**                                              | **No**                                                                                       |
 
 For Standard and Major changes, separating spec review from code review is critical. Debating architecture inside an 800-line agent-generated diff is a recipe for review fatigue and regressions. For Lite changes, skipping heavy design docs keeps velocity high.
 
@@ -92,7 +92,7 @@ flowchart TD
     style LiteNode fill:#414559,stroke:#a6d189,stroke-width:2px,color:#c6d0f5
 ```
 
-A circuit breaker only works if it feels like a guardrail, not bureaucratic punishment. In practice, tripping it should be almost frictionless:
+A circuit breaker only works if it feels like a [guardrail](/posts/ai-harness-vs-guardrails/), not bureaucratic punishment. In practice, tripping it should be almost frictionless:
 
 1. **Passive Tripwires**: Tooling watches modified files. The moment a casual polish diff touches `prisma/schema.prisma`, `migrations/`, or route schemas, the system flags it immediately:
    ```text
