@@ -77,7 +77,7 @@ flowchart TD
 
 Claude Code (+ plugins, MCP, hooks, and apps) is an **AI agent harness**; Alveron is a **deterministic Product Engineering Control Plane** that sits above agent harnesses—including Claude Code itself.
 
-Alveron intentionally does **not** compete on LLM reasoning. It delegates non-deterministic reasoning and coding to Claude Code, Antigravity, Codex, or OpenCode, while owning **deterministic state, governance, sandboxing, and multi-repo lifecycle coordination**.
+Alveron intentionally does **not** compete on LLM reasoning. It delegates non-deterministic reasoning and coding to Claude Code, Antigravity, Codex, or OpenCode, while owning **deterministic state, governance, sandboxing, and [multi-repo](/posts/choosing-a-meta-repo-architecture/) lifecycle coordination**.
 
 ```mermaid
 flowchart TD
