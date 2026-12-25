@@ -34,36 +34,43 @@ AI coding assistants offer incredible speed, but ad-hoc AI coding breaks down on
 
 ## How It Works
 
-Alveron structures the development process into a continuous human-agentic loop:
+Alveron structures software delivery into a continuous **Plan → Build → Learn** loop:
 
-1. **Express your intent & hypothesis:** Start from the product problem, goal, and assumptions in plain language.
-2. **Review the plan:** Confirm scope, behavior, and acceptance criteria before autonomous coding begins.
-3. **Build autonomously and safely:** Specialized AI agents execute inside isolated sandboxes under clear governance boundaries.
-4. **Review the code changes:** Automated quality checks verify every change before a human reviews and approves it.
-5. **Deploy and learn:** Ship dependable software and capture **shared learning** that makes every subsequent iteration smarter.
+1. **Plan:** Express your intent and hypothesis in plain language, then review the plan to confirm scope, behavior, and acceptance criteria before autonomous coding begins.
+2. **Build:** Specialized AI agents build autonomously and safely inside isolated sandboxes under clear governance boundaries, followed by automated quality checks and human review of every code change.
+3. **Learn:** Deploy dependable software and capture **shared learning** that feeds back into the next plan, making every subsequent iteration smarter.
 
 ```mermaid
 flowchart TD
-    subgraph PROCESS["The Alveron Workflow"]
-        L1["1. Express Intent & Hypothesis\nProblem statement & goals"]
-        L2["2. Review the Plan\nConfirm scope & behavior"]
-        L3["3. Build Autonomously & Safely\nIsolated agent coding & governance"]
-        L4["4. Review Code Changes\nAutomated checks & human approval"]
-        L5["5. Deploy & Learn\nShip software & capture knowledge"]
+    subgraph PLAN["1. Plan"]
+        P1["Express Intent & Hypothesis\nProblem statement & goals"]
+        P2["Review the Plan\nConfirm scope & behavior"]
+        P1 --> P2
     end
 
-    L1 --> L2
-    L2 --> L3
-    L3 --> L4
-    L4 --> L5
-    L5 -.->|Shared Learning| L1
+    subgraph BUILD["2. Build"]
+        B1["Build Autonomously & Safely\nIsolated agent coding & governance"]
+        B2["Review Code Changes\nAutomated checks & human approval"]
+        B1 --> B2
+    end
 
-    style PROCESS fill:#303446,stroke:#8caaee,stroke-width:1.5px,color:#c6d0f5
-    style L1 fill:#425560,stroke:#81c8be,stroke-width:2px,color:#c6d0f5
-    style L2 fill:#444e6b,stroke:#8caaee,stroke-width:2px,color:#c6d0f5
-    style L3 fill:#435367,stroke:#85c1dc,stroke-width:2px,color:#c6d0f5
-    style L4 fill:#584554,stroke:#e78284,stroke-width:2px,color:#c6d0f5
-    style L5 fill:#524b69,stroke:#ca9ee6,stroke-width:2px,color:#c6d0f5
+    subgraph LEARN["3. Learn"]
+        L1["Deploy & Learn\nShip software & capture knowledge"]
+    end
+
+    P2 --> B1
+    B2 --> L1
+    L1 -.->|Shared Learning| P1
+
+    style PLAN fill:#303446,stroke:#8caaee,stroke-width:1.5px,color:#c6d0f5
+    style BUILD fill:#303446,stroke:#85c1dc,stroke-width:1.5px,color:#c6d0f5
+    style LEARN fill:#303446,stroke:#ca9ee6,stroke-width:1.5px,color:#c6d0f5
+
+    style P1 fill:#425560,stroke:#81c8be,stroke-width:2px,color:#c6d0f5
+    style P2 fill:#584554,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+    style B1 fill:#435367,stroke:#85c1dc,stroke-width:2px,color:#c6d0f5
+    style B2 fill:#584554,stroke:#e78284,stroke-width:2px,color:#c6d0f5
+    style L1 fill:#524b69,stroke:#ca9ee6,stroke-width:2px,color:#c6d0f5
 ```
 
 ## A Control Plane Above Agent Harnesses
@@ -93,10 +100,10 @@ flowchart TD
         A4["OpenCode"]
     end
 
-    H1 --> SYSTEM
-    SYSTEM --> HARNESS
-    HARNESS --> S2
-    S2 --> H2
+    HUMAN -->|Intent & Approvals| SYSTEM
+    SYSTEM -->|Plans & Verified Changes| HUMAN
+    SYSTEM -->|Delegated Tasks| HARNESS
+    HARNESS -->|Code & Results| SYSTEM
 
     style HUMAN fill:#303446,stroke:#a6d189,stroke-width:1.5px,color:#c6d0f5
     style SYSTEM fill:#303446,stroke:#8caaee,stroke-width:1.5px,color:#c6d0f5
