@@ -49,7 +49,7 @@ blocks: [T3]
 ## Task T3: Run Full Build, Check, Lint, and Test Verification
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1, T2]
 blocks: []
 ```
@@ -58,7 +58,7 @@ blocks: []
 - **Description**:
   Run the full verification suite (`pnpm run check`, `pnpm run lint`, `pnpm run build`, `pnpm run test`) to confirm Astro schema/type safety, clean linting, inline Pele SVG compilation, clean `dist/llms-full.txt` syndication, and passing link and sanitization assertions.
 ### Acceptance Criteria
-  - [ ] `pnpm run check` completes with zero errors.
-  - [ ] `pnpm run lint` completes with zero errors.
-  - [ ] `pnpm run build` completes with zero errors, renders the `multi-repo` anchor inside `<strong>` in `dist/projects/alveron/index.html`, and preserves the Markdown link in `dist/llms-full.txt`.
-  - [ ] `pnpm run test` passes all unit and build-output assertions.
+  - [x] `pnpm run check` completes with zero errors.
+  - [x] `pnpm run lint` completes with zero errors.
+  - [x] `pnpm run build` completes with zero errors, renders the `multi-repo` anchor inside `<strong>` in `dist/projects/alveron/index.html`, and preserves the Markdown link in `dist/llms-full.txt`.
+  - [x] `pnpm run test` passes all unit and build-output assertions.
