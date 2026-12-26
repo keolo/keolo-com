@@ -1,7 +1,7 @@
 ---
 id: "proposal:2026-12-09-archive-old-changes"
 title: "Archive Completed & Duplicate Changes in alv/changes"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-09"
 owner: "keolo"
@@ -10,6 +10,7 @@ related:
   - "spec:2026-12-09-archive-old-changes"
   - "design:2026-12-09-archive-old-changes"
   - "tasks:2026-12-09-archive-old-changes"
+archived_at: "2026-12-26"
 ---
 
 # Proposal: Archive Completed & Duplicate Changes in `alv/changes`

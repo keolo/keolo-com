@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-12-24-blog-posts-should-link-to-each-other-when-it"
 title: "Cross-Link Related Blog Posts to Build a Stronger Narrative"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-24"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-12-26"
 ---
 
 # Proposal: Cross-Link Related Blog Posts to Build a Stronger Narrative
