@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-12-24-code-antigravity-codex-or-opencode-while-owning"
 title: "Link 'multi-repo' in Alveron Case Study to Meta-Repo Blog Post"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-24"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-12-26"
 ---
 
 # Proposal: Link "multi-repo" in Alveron Case Study to Meta-Repo Blog Post

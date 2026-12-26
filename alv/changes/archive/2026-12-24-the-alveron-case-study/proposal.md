@@ -1,12 +1,13 @@
 ---
 id: "proposal:2026-12-24-the-alveron-case-study"
 title: "Update Alveron Case Study: Control Plane Positioning & Tech-Stack-Free Narrative"
-status: "draft"
+status: "completed"
 tier: "standard"
 created: "2026-12-24"
 owner: "keolo"
 parent: "none"
 related: []
+archived_at: "2026-12-26"
 ---
 
 # Proposal: Update Alveron Case Study: Control Plane Positioning & Tech-Stack-Free Narrative
