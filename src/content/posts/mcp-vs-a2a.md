@@ -14,9 +14,7 @@ Both protocols solve integration problems, but at fundamentally different layers
 
 ## The definitions
 
-To get reliable software out of an AI, you need a robust [product-engineering-qa harness](/posts/ai-harness-vs-guardrails/). The protocol you choose dictates how that harness integrates with the outside world.
-
-- **MCP (Model Context Protocol)** connects an agent to **tools, data sources, and context**. It standardizes structured, schema-driven access to APIs and databases directly inside an agent's execution harness.
+- **MCP (Model Context Protocol)** connects an agent to **tools, data sources, and context**. It standardizes structured, schema-driven access to APIs and databases directly inside an agent's [execution harness](/posts/ai-harness-vs-guardrails/).
 - **A2A (Agent2Agent Protocol)** connects **agents to other agents**. It standardizes capability discovery, negotiation, and asynchronous task delegation across separate agents, teams, or trust boundaries.
 
 ## Side-by-side comparison
@@ -85,6 +83,7 @@ Use MCP when you have a single agent that needs to interact with a known set of 
 
 - A customer support agent looking up order history in a database.
 - An internal dev-tooling agent reading local file systems or querying GitHub.
+- An AI agent harness like Claude interacting with an agentic system like [Alveron](/projects/alveron/) via APIs and MCP to inspect state, trigger workflows, or coordinate changes without requiring peer-to-peer agent negotiation.
 
 **Practical trade-offs:**
 Beware of tool sprawl. If you give one agent 50 tools, you will suffer from context bloat and degraded reasoning. Permission scoping is also a challenge; the agent assumes the permissions of its harness, so giving it full database write access is a security risk.
@@ -135,6 +134,6 @@ flowchart TD
 1.  **Use Plain APIs:** If you just need to call a static endpoint and don't need dynamic discovery.
 2.  **Use MCP:** If you need to give a single agent robust, schema-driven access to a wide variety of tools and data sources.
 3.  **Use A2A:** If you need distinct agents to negotiate and delegate tasks across organizational boundaries.
-4.  **Combine Both:** As your system matures, you will likely use MCP for individual agent capabilities, while using internal A2A-like patterns to orchestrate them. This is the foundation of [spec-driven development](/posts/spec-driven-development/): defining clear behavioral contracts, whether for a function call or a peer agent delegation.
+4.  **Combine Both:** As your system matures, you will likely use MCP for individual agent capabilities, while using internal A2A-like patterns to orchestrate them.
 
-Stop arguing about which protocol is "better." They solve different problems. Choose the one that matches your architecture's current constraint, and get back to building.
+Match the protocol to your current bottleneck so your team spends less time maintaining integration plumbing and more time shipping product value to customers.

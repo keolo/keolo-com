@@ -978,12 +978,7 @@ describe('blog post cross-linking integrity', () => {
     {
       source: 'mcp-vs-a2a',
       target: 'ai-harness-vs-guardrails',
-      anchor: 'product-engineering-qa harness',
-    },
-    {
-      source: 'mcp-vs-a2a',
-      target: 'spec-driven-development',
-      anchor: 'spec-driven development',
+      anchor: 'execution harness',
     },
     {
       source: 'mcp-vs-a2a',
@@ -1098,8 +1093,8 @@ describe('blog post cross-linking integrity', () => {
     }
   });
 
-  it('verifies all 20 curated cross-links exist in source Markdown with exact-once target URL counts', () => {
-    expect(curatedCrossLinks).toHaveLength(20);
+  it('verifies all 19 curated cross-links exist in source Markdown with exact-once target URL counts', () => {
+    expect(curatedCrossLinks).toHaveLength(19);
 
     for (const { source, target, anchor } of curatedCrossLinks) {
       const directPath = path.join(postsDir, `${source}.md`);
@@ -1124,7 +1119,7 @@ describe('blog post cross-linking integrity', () => {
   });
 
   it.skipIf(!hasDist)(
-    'verifies all 20 curated cross-links render inside data-highlight-root prose and target HTML files exist',
+    'verifies all 19 curated cross-links render inside data-highlight-root prose and target HTML files exist',
     () => {
       for (const { source, target, anchor } of curatedCrossLinks) {
         const sourceHtmlPath = path.join(distDir, 'posts', source, 'index.html');
@@ -1240,7 +1235,6 @@ describe('MCP vs. A2A Blog Post', () => {
       const highlightContent = highlightMatch![1];
 
       expect(highlightContent).toContain('href="/posts/ai-harness-vs-guardrails/"');
-      expect(highlightContent).toContain('href="/posts/spec-driven-development/"');
       expect(highlightContent).toContain('href="/posts/choosing-a-meta-repo-architecture/"');
     }
   );
