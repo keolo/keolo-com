@@ -58,7 +58,7 @@ blocks: [T3]
 ## Task T3: Add Automated Build Verification Tests & Run Full Quality Gates
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T2]
 blocks: []
 ```
@@ -70,5 +70,5 @@ blocks: []
 - **Description**:
   Add dedicated test coverage in `src/lib/__tests__/site-build.test.ts` verifying `dist/posts/mcp-vs-a2a/index.html` metadata (canonical, OG, Twitter, JSON-LD), homepage/posts top ordering, RSS/sitemap/`llms.txt`/`llms-full.txt` indexing, cover image emission (`dist/images/covers/mcp-vs-a2a.webp`), ≥2 inline Pele SVG figures with zero client scripts or escaped angle brackets, and prose-scoped contextual inline cross-links inside `<div ... data-highlight-root>`. Execute the complete verification suite and confirm zero errors or regressions.
 ### Acceptance Criteria
-  - [ ] `src/lib/__tests__/site-build.test.ts` includes passing assertions for `mcp-vs-a2a` route, feeds/indexes, cover asset, inline Pele SVGs, and prose-scoped inline cross-links.
-  - [ ] `pnpm run check`, `pnpm run lint`, `pnpm run build`, `pnpm run test`, and `alv docs check .` all pass with 0 errors.
+  - [x] `src/lib/__tests__/site-build.test.ts` includes passing assertions for `mcp-vs-a2a` route, feeds/indexes, cover asset, inline Pele SVGs, and prose-scoped inline cross-links.
+  - [x] `pnpm run check`, `pnpm run lint`, `pnpm run build`, `pnpm run test`, and `alv docs check .` all pass with 0 errors.
