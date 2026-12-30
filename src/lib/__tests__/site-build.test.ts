@@ -985,6 +985,11 @@ describe('blog post cross-linking integrity', () => {
       target: 'choosing-a-meta-repo-architecture',
       anchor: 'choosing a meta-repo architecture',
     },
+    {
+      source: 'mcp-vs-a2a',
+      target: 'spec-driven-development',
+      anchor: 'behavioral contracts',
+    },
     // Healthcare, EHR Series, and Metrics (T2)
     {
       source: 'vector-math-cant-practice-medicine',
@@ -1093,8 +1098,8 @@ describe('blog post cross-linking integrity', () => {
     }
   });
 
-  it('verifies all 19 curated cross-links exist in source Markdown with exact-once target URL counts', () => {
-    expect(curatedCrossLinks).toHaveLength(19);
+  it('verifies all 20 curated cross-links exist in source Markdown with exact-once target URL counts', () => {
+    expect(curatedCrossLinks).toHaveLength(20);
 
     for (const { source, target, anchor } of curatedCrossLinks) {
       const directPath = path.join(postsDir, `${source}.md`);
@@ -1119,7 +1124,7 @@ describe('blog post cross-linking integrity', () => {
   });
 
   it.skipIf(!hasDist)(
-    'verifies all 19 curated cross-links render inside data-highlight-root prose and target HTML files exist',
+    'verifies all 20 curated cross-links render inside data-highlight-root prose and target HTML files exist',
     () => {
       for (const { source, target, anchor } of curatedCrossLinks) {
         const sourceHtmlPath = path.join(distDir, 'posts', source, 'index.html');
@@ -1236,6 +1241,7 @@ describe('MCP vs. A2A Blog Post', () => {
 
       expect(highlightContent).toContain('href="/posts/ai-harness-vs-guardrails/"');
       expect(highlightContent).toContain('href="/posts/choosing-a-meta-repo-architecture/"');
+      expect(highlightContent).toContain('href="/posts/spec-driven-development/"');
     }
   );
 });
