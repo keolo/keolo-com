@@ -32,7 +32,7 @@ blocks: [T2]
 ## Task T2: Author `mcp-vs-a2a.md` Post with Pele Diagrams & Contextual Cross-Links
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: [T1]
 blocks: [T3]
 ```
@@ -50,10 +50,10 @@ blocks: [T3]
   6. A concise **decision guide** summarizing when to choose MCP, when to choose A2A, when combining both makes sense, and when plain APIs are enough,
   7. Contextual inline cross-links (root-relative with trailing slashes, at most once per target) to `/posts/ai-harness-vs-guardrails/` and `/posts/spec-driven-development/` (and `/posts/choosing-a-meta-repo-architecture/` where multi-boundary ownership fits naturally).
 ### Acceptance Criteria
-  - [ ] `src/content/posts/mcp-vs-a2a.md` validates cleanly against `src/content.config.ts` with `draft: false`, `weight: 1`, description ≥ 50 chars, and valid cover path.
-  - [ ] Post includes clear MCP vs. A2A definitions, a side-by-side comparison table, ≥2 Catppuccin-styled Mermaid/Pele diagrams, dedicated "When to use MCP" and "When to use A2A" sections with practical trade-offs, and a concise decision guide.
-  - [ ] All internal `/posts/...` links end with `/`, resolve to published (`draft: false`) posts, occur at most once per target, and preserve all existing cross-link invariants.
-  - [ ] `pnpm run build` succeeds and emits `dist/posts/mcp-vs-a2a/index.html` with inline `<figure class="mermaid-diagram pele">` SVGs (zero `&lt;`/`&gt;` entities, zero client-side Mermaid/Pele scripts) and `dist/images/covers/mcp-vs-a2a.webp`.
+  - [x] `src/content/posts/mcp-vs-a2a.md` validates cleanly against `src/content.config.ts` with `draft: false`, `weight: 1`, description ≥ 50 chars, and valid cover path.
+  - [x] Post includes clear MCP vs. A2A definitions, a side-by-side comparison table, ≥2 Catppuccin-styled Mermaid/Pele diagrams, dedicated "When to use MCP" and "When to use A2A" sections with practical trade-offs, and a concise decision guide.
+  - [x] All internal `/posts/...` links end with `/`, resolve to published (`draft: false`) posts, occur at most once per target, and preserve all existing cross-link invariants.
+  - [x] `pnpm run build` succeeds and emits `dist/posts/mcp-vs-a2a/index.html` with inline `<figure class="mermaid-diagram pele">` SVGs (zero `&lt;`/`&gt;` entities, zero client-side Mermaid/Pele scripts) and `dist/images/covers/mcp-vs-a2a.webp`.
 
 ## Task T3: Add Automated Build Verification Tests & Run Full Quality Gates
 
