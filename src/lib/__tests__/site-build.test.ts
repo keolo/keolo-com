@@ -795,6 +795,7 @@ describe('production dist output (when built)', () => {
 
   it.skipIf(!hasDist)('verifies post carousel rendering and accessibility semantics', () => {
     const postSlugs = [
+      'mcp-vs-a2a',
       'planned-vs-unplanned-work-in-agentic-development',
       'spec-driven-development',
       'vector-math-cant-practice-medicine',
@@ -974,6 +975,21 @@ describe('blog post cross-linking integrity', () => {
       target: 'spec-driven-development',
       anchor: 'behavioral specification',
     },
+    {
+      source: 'mcp-vs-a2a',
+      target: 'ai-harness-vs-guardrails',
+      anchor: 'product-engineering-qa harness',
+    },
+    {
+      source: 'mcp-vs-a2a',
+      target: 'spec-driven-development',
+      anchor: 'spec-driven development',
+    },
+    {
+      source: 'mcp-vs-a2a',
+      target: 'choosing-a-meta-repo-architecture',
+      anchor: 'choosing a meta-repo architecture',
+    },
     // Healthcare, EHR Series, and Metrics (T2)
     {
       source: 'vector-math-cant-practice-medicine',
@@ -1082,8 +1098,8 @@ describe('blog post cross-linking integrity', () => {
     }
   });
 
-  it('verifies all 17 curated cross-links exist in source Markdown with exact-once target URL counts', () => {
-    expect(curatedCrossLinks).toHaveLength(17);
+  it('verifies all 20 curated cross-links exist in source Markdown with exact-once target URL counts', () => {
+    expect(curatedCrossLinks).toHaveLength(20);
 
     for (const { source, target, anchor } of curatedCrossLinks) {
       const directPath = path.join(postsDir, `${source}.md`);
@@ -1108,7 +1124,7 @@ describe('blog post cross-linking integrity', () => {
   });
 
   it.skipIf(!hasDist)(
-    'verifies all 17 curated cross-links render inside data-highlight-root prose and target HTML files exist',
+    'verifies all 20 curated cross-links render inside data-highlight-root prose and target HTML files exist',
     () => {
       for (const { source, target, anchor } of curatedCrossLinks) {
         const sourceHtmlPath = path.join(distDir, 'posts', source, 'index.html');
@@ -1136,6 +1152,96 @@ describe('blog post cross-linking integrity', () => {
           `Expected prose anchor for "${anchor}" -> /posts/${target}/ in ${sourceHtmlPath}`
         ).toMatch(anchorRegex);
       }
+    }
+  );
+});
+
+describe('MCP vs. A2A Blog Post', () => {
+  const slug = 'mcp-vs-a2a';
+  const distDir = path.resolve(__dirname, '../../../dist');
+  const postDistDir = path.join(distDir, 'posts', slug);
+  const indexHtmlPath = path.join(postDistDir, 'index.html');
+
+  it.skipIf(!fs.existsSync(distDir))(
+    'verifies mcp-vs-a2a metadata, canonical, OG, Twitter, JSON-LD',
+    () => {
+      const html = fs.readFileSync(indexHtmlPath, 'utf8');
+      expect(html).toContain('<link rel="canonical" href="https://keolo.com/posts/mcp-vs-a2a/"');
+      expect(html).toContain('property="og:url" content="https://keolo.com/posts/mcp-vs-a2a/"');
+      expect(html).toContain('name="twitter:card"');
+      expect(html).toContain('application/ld+json');
+      expect(html).toContain('images/covers/mcp-vs-a2a.webp');
+    }
+  );
+
+  it.skipIf(!fs.existsSync(distDir))(
+    'verifies mcp-vs-a2a top ordering on homepage and posts page',
+    () => {
+      const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+      const postsHtml = fs.readFileSync(path.join(distDir, 'posts/index.html'), 'utf8');
+      const homeMcpIdx = homeHtml.indexOf('/posts/mcp-vs-a2a/');
+      const homeNextIdx = homeHtml.indexOf(
+        '/posts/planned-vs-unplanned-work-in-agentic-development/'
+      );
+      const postsMcpIdx = postsHtml.indexOf('/posts/mcp-vs-a2a/');
+      const postsNextIdx = postsHtml.indexOf(
+        '/posts/planned-vs-unplanned-work-in-agentic-development/'
+      );
+      expect(homeMcpIdx).toBeGreaterThan(-1);
+      expect(homeNextIdx).toBeGreaterThan(-1);
+      expect(homeMcpIdx).toBeLessThan(homeNextIdx);
+      expect(postsMcpIdx).toBeGreaterThan(-1);
+      expect(postsNextIdx).toBeGreaterThan(-1);
+      expect(postsMcpIdx).toBeLessThan(postsNextIdx);
+    }
+  );
+
+  it.skipIf(!fs.existsSync(distDir))('verifies mcp-vs-a2a is indexed in rss, sitemap, llms', () => {
+    const rss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+    const llms = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf8');
+    const llmsFull = fs.readFileSync(path.join(distDir, 'llms-full.txt'), 'utf8');
+
+    expect(rss).toContain('/posts/mcp-vs-a2a/');
+    expect(sitemap).toContain('/posts/mcp-vs-a2a/');
+    expect(llms).toContain('/posts/mcp-vs-a2a/');
+    expect(llmsFull).toContain('/posts/mcp-vs-a2a/');
+  });
+
+  it.skipIf(!fs.existsSync(distDir))('verifies mcp-vs-a2a cover image emission', () => {
+    expect(fs.existsSync(path.join(distDir, 'images/covers/mcp-vs-a2a.webp'))).toBe(true);
+  });
+
+  it.skipIf(!fs.existsSync(distDir))(
+    'verifies >=2 inline Pele SVG figures with zero client scripts or escaped angle brackets',
+    () => {
+      const html = fs.readFileSync(indexHtmlPath, 'utf8');
+      const peleFigures = html.match(/<figure class="mermaid-diagram pele"[^>]*>/g);
+      expect(peleFigures?.length).toBeGreaterThanOrEqual(2);
+      expect(html.toLowerCase()).not.toMatch(/<script[^>]*mermaid/);
+      expect(html.toLowerCase()).not.toMatch(/<script[^>]*pele/);
+      const figureContents =
+        html.match(/<figure class="mermaid-diagram pele"[^>]*>[\s\S]*?<\/figure>/g) || [];
+      expect(figureContents.length).toBeGreaterThanOrEqual(2);
+      for (const fig of figureContents) {
+        expect(fig).toContain('<svg');
+        expect(fig).not.toContain('&lt;');
+        expect(fig).not.toContain('&gt;');
+      }
+    }
+  );
+
+  it.skipIf(!fs.existsSync(distDir))(
+    'verifies prose-scoped contextual inline cross-links inside data-highlight-root',
+    () => {
+      const html = fs.readFileSync(indexHtmlPath, 'utf8');
+      const highlightMatch = html.match(/<div[^>]*data-highlight-root[^>]*>([\s\S]*?)<\/div>/);
+      expect(highlightMatch).not.toBeNull();
+      const highlightContent = highlightMatch![1];
+
+      expect(highlightContent).toContain('href="/posts/ai-harness-vs-guardrails/"');
+      expect(highlightContent).toContain('href="/posts/spec-driven-development/"');
+      expect(highlightContent).toContain('href="/posts/choosing-a-meta-repo-architecture/"');
     }
   );
 });

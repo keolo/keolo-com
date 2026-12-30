@@ -15,7 +15,7 @@ related:
 ## Task T1: Generate Cover Image Asset (`mcp-vs-a2a.webp`)
 
 ```yaml
-status: PENDING
+status: COMPLETED
 blocked_by: []
 blocks: [T2]
 ```
@@ -26,8 +26,8 @@ blocks: [T2]
 - **Description**:
   Generate a dark-mode, Catppuccin Frappé-compatible editorial cover illustration visually contrasting MCP (an agent connecting to tools and data sources) and A2A (peer agents collaborating across boundaries). Export/convert to `public/images/covers/mcp-vs-a2a.webp` matching the aspect ratio and visual quality of existing flagship covers in `public/images/covers/` (e.g., `ai-harness-vs-guardrails.webp`, `spec-driven-development.webp`).
 ### Acceptance Criteria
-  - [ ] `public/images/covers/mcp-vs-a2a.webp` exists and is a valid WebP image matching the site's dark-mode editorial aesthetic.
-  - [ ] Image contains no illegible or garbled text and renders cleanly as both post hero cover and OpenGraph preview.
+  - [x] `public/images/covers/mcp-vs-a2a.webp` exists and is a valid WebP image matching the site's dark-mode editorial aesthetic.
+  - [x] Image contains no illegible or garbled text and renders cleanly as both post hero cover and OpenGraph preview.
 
 ## Task T2: Author `mcp-vs-a2a.md` Post with Pele Diagrams & Contextual Cross-Links
 
