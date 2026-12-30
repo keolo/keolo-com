@@ -10,19 +10,22 @@ cover:
 
 Every team moving AI agents into production hits the same architecture question: should we wire this up with **MCP (Model Context Protocol)** or **A2A (Agent2Agent Protocol)**?
 
-The choice gets clear once you stop treating them as alternatives. They operate on two different axes:
+The choice gets clear once you stop treating them as competitors. They solve different problems on different axes:
 
 - **MCP is vertical:** one agent reaching down into tools, APIs, and data.
-- **A2A is horizontal:** one agent reaching across to delegate work to another autonomous agent.
+- **A2A is horizontal:** one agent reaching across a trust boundary to delegate work to another autonomous agent.
 
-Confusing the two is expensive. You either cram long-running agent work into brittle synchronous tool calls, or you build distributed multi-agent plumbing when one well-tooled agent would have shipped in a week.
+Confusing the two is expensive in both directions. You either cram cross-team agent delegation into brittle tool wrappers, or you stand up distributed multi-agent plumbing when a single well-tooled agent would have shipped in a week.
 
 ---
 
 ## Mental model: workshop vs. subcontractor
 
-- **MCP is your workshop pegboard.** One craftsperson (your agent) picks up standardized tools and reads blueprints while keeping full control of the plan. Over JSON-RPC inside an [execution harness](/posts/ai-harness-vs-guardrails/), MCP exposes **tools** (actions), **resources** (data), and **prompts** (templates).
-- **A2A is hiring a specialist subcontractor.** You check their credentials, hand over a work order, answer clarifying questions if they get blocked, and collect the finished deliverable without ever seeing inside their shop. A2A uses **Agent Cards** for discovery, stateful **Tasks** (sync, streaming, or async), multi-turn `input-required` pauses, and structured **Artifacts**.
+Think of **MCP as your workshop pegboard**. One craftsperson (your agent) picks up standardized tools and reads blueprints while keeping full control of the plan. Running inside an [execution harness](/posts/ai-harness-vs-guardrails/), MCP exposes **tools** (actions), **resources** (read-only context), and **prompts** (reusable templates) over JSON-RPC. Your agent owns the reasoning loop from start to finish.
+
+Think of **A2A as hiring a specialist subcontractor**. You check their credentials, hand over a work order, answer clarifying questions if they get blocked, and collect the finished deliverable without ever stepping inside their shop. A2A standardizes **Agent Cards** for discovery, stateful **Tasks** (synchronous, streaming, or asynchronous), multi-turn `input-required` pauses, and structured **Artifacts**.
+
+A quick nuance that trips up teams reading older posts: **async execution is no longer the dividing line.** Modern MCP supports streaming, long-running Tasks, and mid-flight Elicitation for structured input. The real boundary is **state ownership and opacity**. With MCP, your agent owns the plan and calls structured capabilities. With A2A, a remote agent owns its own loop, memory, model choices, and internal tools behind an opaque service boundary.
 
 ---
 
@@ -31,18 +34,18 @@ Confusing the two is expensive. You either cram long-running agent work into bri
 | Dimension | MCP (Model Context Protocol) | A2A (Agent2Agent Protocol) |
 | :--- | :--- | :--- |
 | **Axis & job** | Vertical: agent to tools, APIs, and data | Horizontal: peer agent to peer agent |
-| **Core primitives** | Tools, resources, prompts | Agent Cards, stateful tasks, artifacts |
-| **Discovery** | Runtime `tools/list` and `resources/list` schemas | Agent Card (`/.well-known/agent.json`) skills and auth |
-| **Interaction model** | Request/response calls (optional streaming) | Task lifecycle: sync, SSE, async push, `input-required` |
-| **State ownership** | Calling agent owns the loop and state | Remote agent owns its loop, memory, and tools |
-| **Auth & trust** | Shared boundary or delegated user OAuth | Cross-team or cross-org auth; opaque execution |
-| **Debugging & overhead** | Low overhead; trace tool inputs/outputs | High overhead; opaque state, distributed tracing |
+| **Core primitives** | Tools, resources, prompts (plus optional tasks/elicitation) | Agent Cards, stateful tasks, messages, artifacts |
+| **Discovery** | Runtime `tools/list` and `resources/list` schemas | Agent Card (`/.well-known/agent-card.json`) skills and auth |
+| **Interaction model** | Schema-driven tool calls (sync, streaming, or task handles) | Goal-oriented task lifecycle (sync, SSE, webhooks, `input-required`) |
+| **State ownership** | Calling agent owns the reasoning loop and plan | Remote agent owns its loop, memory, models, and tools |
+| **Auth & trust** | Shared trust boundary or delegated user OAuth | Cross-team or cross-org auth; opaque execution |
+| **Debugging & overhead** | Low overhead; inspect tool inputs and outputs directly | High overhead; opaque remote state, distributed tracing |
 
 ---
 
 ## How they work together
 
-In mature systems, MCP and A2A are complementary. Agents talk across boundaries with A2A, and each agent uses MCP internally to reach its own tools.
+In mature systems, MCP and A2A are complementary. Agents talk across organizational or vendor boundaries with A2A, and each agent uses MCP internally to reach its own tools and data.
 
 ```mermaid
 flowchart TD
@@ -71,57 +74,67 @@ flowchart TD
     class TeamA,TeamB boundary
 ```
 
-The Triage Agent never sees Team B's raw logs, prompts, or runbooks. It submits a task and receives status updates and a root-cause artifact.
+Notice what stays hidden. The Triage Agent never sees Team B's raw logs, system prompts, or internal runbooks. It submits an incident task over A2A, receives status updates, and collects a root-cause artifact. Team B can swap models, refactor prompts, or add new MCP log connectors without breaking Team A's harness.
 
 ---
 
 ## When to use MCP
 
-Use MCP to solve the **N x M integration problem**: multiple AI clients or harnesses sharing the same internal tools, or plugging into off-the-shelf connectors (GitHub, Postgres, Slack). If one agent calls three internal REST endpoints you own, plain API wrappers are simpler.
+Use MCP when you actually have the **N x M integration problem**: multiple AI clients or harnesses sharing the same internal tools, or an agent plugging into off-the-shelf ecosystem connectors (GitHub, Postgres, Slack). If one agent calls three internal REST endpoints that only your team owns, plain native tool functions are simpler and faster to ship.
 
-### Good fits
+### Where MCP shines
 
-- A support agent on Google's Agent Platform reading Postgres order history and triggering bounded billing refunds.
-- An internal engineering agent querying GitHub PRs, CI logs, and local repo files.
-- An AI assistant like Claude querying deterministic control-plane state in [Alveron](/projects/alveron/) over MCP to inspect specs, check gate status, or submit a bounded command like approving a plan.
+- A support agent on Google's Agent Platform reading Postgres order history and triggering bounded billing refunds through shared internal connectors.
+- An engineering assistant querying GitHub pull requests, CI logs, and repository state across multiple developer environments.
+- An AI client like Claude querying deterministic control-plane state in [Alveron](/projects/alveron/) over MCP to inspect specs, check gate status, or submit a bounded command like approving a plan.
 
-### Watch out for
+### Production trade-offs to watch
 
-- **Tool sprawl and context bloat:** Attaching 50 tools floods the context window with JSON schemas, inflating token cost and hurting tool selection. Keep toolsets small and task-scoped.
-- **Permission blast radius:** Over-scoped tokens turn a single prompt injection in an untrusted ticket into unauthorized writes. Enforce least privilege and deterministic approval gates in the harness.
-- **Long-running work:** Cramming a 10-minute or ambiguous job into a synchronous MCP call causes brittle timeouts.
+**Tool sprawl and context bloat.** Attaching 50 MCP tools dumps tens of thousands of tokens of JSON schemas into every prompt. Token bills climb while tool-selection accuracy drops. Keep toolsets small, task-scoped, and dynamically loaded per workflow.
+
+**Permission blast radius.** MCP standardizes transport, not authorization policy. Handing an agent an over-scoped OAuth token turns one prompt injection inside a customer ticket into unauthorized database writes. Enforce least privilege per tool and put deterministic approval gates in the harness.
+
+**Leaky long-running abstractions.** Even with MCP's Tasks extension, stuffing an open-ended, multi-step workflow behind a tool schema hides retry semantics and partial failures from the caller. If a tool starts acting like a miniature autonomous service with its own planning loop, you are stretching MCP past its sweet spot.
 
 ---
 
 ## When to use A2A
 
-Use A2A when separate teams, services, or companies own specialized agents that must collaborate without exposing internal prompts, memory, or tools. Like [choosing a meta-repo architecture](/posts/choosing-a-meta-repo-architecture/), it aligns technical boundaries with team ownership; pair it with explicit [behavioral contracts](/posts/spec-driven-development/) so delegated tasks do not silently drift.
+Use A2A when separate teams, services, or companies own specialized agents that must collaborate without sharing internal prompts, memory, or tools. Like [choosing a meta-repo architecture](/posts/choosing-a-meta-repo-architecture/), the decision is as much organizational as technical: A2A aligns protocol boundaries with team ownership. Pair it with explicit [behavioral contracts](/posts/spec-driven-development/) so delegated tasks return verifiable outputs instead of open-ended prose.
 
-### Good fits
+### Where A2A shines
 
-- A user's assistant delegating an autonomous Plan, Build, and Learn run to a software foundry like Alveron, which orchestrates coding harnesses in isolated sandboxes, pauses for approvals (`input-required`), and returns verified artifacts.
-- A triage agent delegating a production incident to a platform team's SRE agent for streaming updates and a root-cause report.
-- A buyer's procurement agent negotiating delivery windows with a supplier's fulfillment agent across company lines.
+- A user's assistant delegating an autonomous Plan, Build, and Learn run to a software foundry like Alveron, which orchestrates coding harnesses in isolated sandboxes, pauses for human approvals (`input-required`), and returns verified artifacts.
+- A customer-facing triage agent delegating a production outage to a platform team's SRE agent, receiving streaming progress updates and a structured root-cause report.
+- A buyer's procurement agent negotiating delivery windows with a supplier's fulfillment agent across company lines, where neither side can expose internal pricing logic or ERP tools.
 
-### Watch out for
+### Production trade-offs to watch
 
-- **Opaque debugging:** When Agent B returns a bad artifact, Agent A cannot inspect its reasoning trace. Shared correlation IDs and structured task logs are mandatory.
-- **Cascading delegation loops:** Agents bouncing work in circles burn budget silently. Enforce hop limits, idempotency keys, circuit breakers, and hard time/spend caps.
-- **Cross-boundary auth:** Every hop across a team or tenant boundary requires verifiable caller identity and a clear audit trail.
+**Opaque debugging.** When Agent B returns a flawed artifact, Agent A cannot read its chain of thought or tool traces. Without shared correlation IDs, structured task logs, and clear artifact schemas, root-cause analysis turns into finger-pointing across teams.
+
+**Cascading delegation loops.** Agent A delegates to Agent B, which delegates to Agent C, which loops back to Agent A. Without strict hop limits, idempotency keys, circuit breakers, and hard spend caps, multi-agent systems burn budget silently until someone checks the invoice.
+
+**Cross-boundary auth and governance.** Every hop across a team or tenant boundary requires verifiable caller identity, scoped delegation tokens, and an immutable audit trail. Never pass raw user credentials downstream blindly.
 
 ---
 
-## The trap: wrapping an agent as an MCP tool
+## The two traps teams fall into
 
-Teams often ask: *"We already have MCP. Can we just expose a second agent as an MCP tool?"*
+Most architecture mistakes here come from two opposite extremes.
 
-Yes, if it lives in the same team's trust boundary, runs in seconds, and never needs follow-up clarification. Do not add A2A overhead for a helper function.
+### Trap 1: Wrapping a peer agent as an MCP tool
 
-Switch to A2A once any of these become true:
+Teams often ask: *"We already have MCP running. Can we just expose a second agent as an MCP tool?"*
 
-1. **The work is long-running** and needs durable task state, progress updates, or cancellation.
-2. **The remote agent needs multi-turn clarification** (`input-required`) mid-flight.
-3. **Another team or vendor owns it** and ships model, prompt, or tool changes independently.
+Sometimes, yes. If the second agent lives inside your own team's trust boundary, runs a bounded job, and has a stable input/output schema, wrapping it as an internal tool (or keeping it as a subagent inside one harness) avoids unnecessary distributed-systems overhead.
+
+Switch to A2A once the boundary changes: another team or vendor owns the agent, it ships model and prompt updates on its own release cadence, or it needs open-ended multi-turn negotiation and cross-boundary auth.
+
+### Trap 2: Premature A2A (the distributed monolith of agents)
+
+The mirror-image mistake is more common in early-stage startups: a five-person team splits one workflow into four "specialist agents" talking over A2A across HTTP boundaries. You inherit distributed tracing, network retries, schema versioning, and opaque failure modes without having a single organizational boundary that justifies them.
+
+If one team owns all the prompts, tools, and deployments, keep the workflow inside one harness using a state machine or local subagents backed by MCP.
 
 ---
 
@@ -141,13 +154,15 @@ flowchart TD
     Q2 -->|No| APIs["Use Plain APIs<br>(native tool functions)"]:::outcome
     Q2 -->|Yes| MCP["Use MCP<br>(standardized tools and resources)"]:::outcome
 
-    Q3 -->|No| SingleHarness["Keep in One Harness<br>(state machine or subagents + MCP)"]:::outcome
+    Q3 -->|No| SingleHarness["Keep in One Harness<br>(subagents or internal MCP)"]:::outcome
     Q3 -->|Yes| A2A["Use A2A<br>(with MCP inside each agent)"]:::outcome
 ```
 
-1. **Plain APIs:** One agent calling a handful of internal endpoints you own.
-2. **MCP:** Multiple harnesses sharing standardized tools/data, or plugging into ecosystem connectors.
-3. **One harness (+ MCP):** Multiple agent roles owned by one team inside one trust boundary.
-4. **A2A (+ MCP underneath):** Independent teams or orgs needing opaque, stateful, async delegation.
+Before your team commits to a protocol, run four questions in your next architecture review:
+
+1. **Who owns the reasoning loop?** If your agent drives the plan and just needs deterministic actions or data, you are in Plain API or MCP territory.
+2. **Are these tools reused across clients?** If only one harness calls three internal endpoints, skip MCP and write plain typed functions. Add MCP when reuse or ecosystem connectors pay for the abstraction.
+3. **Who gets paged when the target changes its prompt or model?** If it is your own team, keep everything in one harness. Do not pay distributed-agent tax to talk to yourself.
+4. **Does the caller need to stay blind to the callee's internals?** If two teams, tenants, or companies must collaborate without exposing prompts, memory, or tools, use A2A on the outside and MCP on the inside.
 
 Start with plain APIs. Add MCP when tool reuse becomes real. Reach for A2A only when organizational and trust boundaries actually demand it.
