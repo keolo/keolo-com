@@ -14,14 +14,14 @@ related:
 
 ## Problem & Intent
 
-Founders and engineering leaders building production agentic systems frequently treat **MCP (Model Context Protocol)** and **A2A (Agent2Agent Protocol)** as competing standards—asking *"Should we bet on MCP or A2A?"* That framing leads to costly architectural mistakes: either forcing peer-agent delegation through brittle tool wrappers, or prematurely spinning up multi-agent meshes when a single harnessed agent with clean tool access would ship faster and fail less.
+Founders and engineering leaders building production agentic systems frequently encounter **MCP (Model Context Protocol)** and **A2A (Agent2Agent Protocol)** in the same conversations, but it is rarely clear how the two protocols actually differ or which one fits a given problem. Choosing the wrong one leads to avoidable complexity: either forcing agent delegation through brittle tool wrappers, or standing up multi-agent infrastructure when a single agent with structured tool access is all you need.
 
-This change publishes a flagship essay at `src/content/posts/mcp-vs-a2a.md` (`/posts/mcp-vs-a2a/`) in Keolo's direct, pragmatic CTO voice. The post reframes the debate from **"MCP vs. A2A"** to **"MCP + A2A"**:
+This change publishes a flagship essay at `src/content/posts/mcp-vs-a2a.md` (`/posts/mcp-vs-a2a/`) in Keolo's direct, pragmatic CTO voice. The post is a head-to-head **comparison between MCP and A2A, and when you would use each**:
 
-- **MCP** standardizes **vertical integration** (agent-to-tools, data sources, and context inside a single agent's execution harness).
-- **A2A** standardizes **horizontal coordination** (opaque agent-to-agent discovery, capability negotiation, and asynchronous task delegation across trust or organizational boundaries).
+- **MCP** connects an agent to **tools, data sources, and context**—standardizing structured, schema-driven access to APIs, databases, and resources inside an agent's execution harness.
+- **A2A** connects **agents to other agents**—standardizing capability discovery, negotiation, and asynchronous task delegation across separate agents, teams, or trust boundaries.
 
-The article equips founders and engineering leaders with a clear mental model, side-by-side comparison table, build-time rendered Mermaid/Pele architecture diagrams, production failure-mode analysis, and a concrete adoption decision framework, integrated into the site's existing Agentic AI narrative via contextual cross-links and a matching cover image.
+The article equips founders and engineering leaders with clear mental models, a structured side-by-side comparison table, build-time rendered Mermaid/Pele architecture and decision diagrams, concrete "When to use MCP" and "When to use A2A" guidance (along with practical trade-offs and when to use both or stick to plain APIs), integrated into the site's existing Agentic AI narrative via contextual cross-links and a matching cover image.
 
 ---
 
@@ -44,13 +44,14 @@ The article equips founders and engineering leaders with a clear mental model, s
 - **Then** `dist/posts/mcp-vs-a2a/index.html` is generated with valid canonical (`https://keolo.com/posts/mcp-vs-a2a/`), OpenGraph, Twitter Card, and JSON-LD metadata
 - **And** the post appears at the top of Latest Posts on `dist/index.html` and `dist/posts/index.html`, and is indexed in `dist/rss.xml`, `dist/sitemap-0.xml`, `dist/llms.txt`, and `dist/llms-full.txt`
 - **And** the prose body inside `<div ... data-highlight-root>` covers:
-  1. The core reframe (**MCP + A2A**, vertical tool/context integration vs. horizontal agent-to-agent delegation),
-  2. A structured side-by-side comparison table,
-  3. Concrete production failure modes (MCP tool sprawl/context bloat and permission creep; A2A cascading delegation loops, opaque state/debugging, and auth boundary leaks; premature multi-agent architecture),
-  4. A pragmatic adoption decision framework for founders and engineering leaders (when to use plain APIs, when to adopt MCP, and when A2A actually earns its operational overhead).
+  1. Clear definitions and mental models comparing **MCP** (agent-to-tool/context integration) and **A2A** (agent-to-agent task delegation),
+  2. A structured **side-by-side comparison table** (purpose, interaction model, discovery/schemas, state & lifecycle, auth/trust boundaries, observability/debugging, operational overhead),
+  3. **When to use MCP**—concrete criteria, real-world use cases, and practical trade-offs to watch for (tool sprawl, context bloat, permission scoping),
+  4. **When to use A2A**—concrete criteria, real-world use cases, and practical trade-offs to watch for (opaque state/debugging, cascading delegation loops, cross-boundary auth),
+  5. A concise **decision guide** summarizing when to choose MCP, when to choose A2A, when combining both makes sense, and when plain APIs are enough.
 
 ### Scenario 2: Render Build-Time Pele Diagrams and Cover Image Asset
-- **Given** `src/content/posts/mcp-vs-a2a.md` contains 2–3 Mermaid architecture diagrams (e.g., vertical MCP vs. horizontal A2A topology, and a production MCP + A2A combined workflow or adoption decision tree) and references `images/covers/mcp-vs-a2a.webp`
+- **Given** `src/content/posts/mcp-vs-a2a.md` contains 2–3 Mermaid architecture diagrams (e.g., side-by-side MCP vs. A2A interaction topology, and a decision tree for choosing MCP, A2A, both, or plain APIs) and references `images/covers/mcp-vs-a2a.webp`
 - **And** `public/images/covers/mcp-vs-a2a.webp` exists in the repository
 - **When** `pnpm run build` executes
 - **Then** `dist/posts/mcp-vs-a2a/index.html` contains at least two inline `<figure class="mermaid-diagram pele">` elements with embedded `<svg` markup, zero client-side Mermaid/Pele `<script>` tags, and zero escaped `&lt;`/`&gt;` text inside diagram figures
@@ -74,7 +75,7 @@ The article equips founders and engineering leaders with a clear mental model, s
 
 | Branch | Decision Area | Choice Selected | Rationale & Trade-offs |
 | :--- | :--- | :--- | :--- |
-| **Branch 1 (Happy Path)** | Planning Mode & Editorial Angle | **Lite Mode (`tier: micro`)**; complementary protocols framing (**MCP + A2A**) targeted at founders & engineering leaders | Single content addition + cover asset + test assertions fits `tier: micro` without multi-file planning ceremony. Framing MCP and A2A as complementary layers (vertical tool integration vs. horizontal agent delegation) directly serves Keolo's CTO/founder readership and aligns with `ai-harness-vs-guardrails.md`. |
+| **Branch 1 (Happy Path)** | Planning Mode & Editorial Angle | **Lite Mode (`tier: micro`)**; direct head-to-head comparison (**MCP vs. A2A**) and practical **"when to use each"** guide targeted at founders & engineering leaders | Single content addition + cover asset + test assertions fits `tier: micro` without multi-file planning ceremony. Centering the essay on how MCP and A2A compare and when to choose each gives readers an immediately actionable decision guide while still noting where they can be combined. |
 | **Branch 2 (Boundaries)** | Visuals, Cross-Linking & Naming | Full visual & narrative package: generate `public/images/covers/mcp-vs-a2a.webp`, include 2–3 Mermaid/Pele diagrams + comparison table, add contextual inline cross-links to existing Agentic AI posts, use "Agent Platform" instead of "Vertex AI" | Matches the visual polish and narrative cohesion of flagship posts on keolo.com while respecting repo tests (`site-build.test.ts`) and brand/terminology constraints. |
-| **Branch 3 (Failure Modes)** | Protocol & Build Failure Modes | Address both production protocol pitfalls (MCP tool sprawl/context bloat, A2A cascading loops/opaque state/auth leaks, premature multi-agent complexity) and build-time regressions (Pele SVG rendering, trailing-slash links, meta description length, missing cover asset) | Grounds the essay in operational reality rather than protocol hype, and ensures automated Vitest coverage catches any Astro/Pele/SEO regressions before merge. |
+| **Branch 3 (Failure Modes)** | Protocol Trade-offs & Build Checks | Pair each protocol's "when to use" guidance with its real production trade-offs (MCP tool sprawl/context bloat/permissions; A2A cascading loops/opaque state/auth boundaries; premature multi-agent complexity) and guard build-time regressions (Pele SVG rendering, trailing-slash links, meta description length, missing cover asset) | Grounds the comparison in operational reality rather than protocol hype, and ensures automated Vitest coverage catches any Astro/Pele/SEO regressions before merge. |
 | **Branch 4 (Rollout)** | Publication & Homepage Ordering | Publish immediately (`draft: false`, `weight: 1`, visible on homepage Latest Posts, RSS, sitemap, `llms.txt`, `llms-full.txt`) | Surfaces the new flagship post immediately at the top of the blog without requiring a follow-up publish PR; `weight: 1` with slug `mcp-vs-a2a` sorts first deterministically via `getPublishedPosts()`. |

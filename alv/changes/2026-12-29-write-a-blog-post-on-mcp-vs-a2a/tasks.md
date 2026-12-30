@@ -24,7 +24,7 @@ blocks: [T2]
 - **Scope & Technical Seams**:
   - `public/images/covers/mcp-vs-a2a.webp` (and optional source `public/images/covers/mcp-vs-a2a.png`)
 - **Description**:
-  Generate a dark-mode, Catppuccin Frappé-compatible editorial cover illustration visually representing the complementary vertical (MCP: agent-to-tools) and horizontal (A2A: agent-to-agent) protocol architecture. Export/convert to `public/images/covers/mcp-vs-a2a.webp` matching the aspect ratio and visual quality of existing flagship covers in `public/images/covers/` (e.g., `ai-harness-vs-guardrails.webp`, `spec-driven-development.webp`).
+  Generate a dark-mode, Catppuccin Frappé-compatible editorial cover illustration visually contrasting MCP (an agent connecting to tools and data sources) and A2A (peer agents collaborating across boundaries). Export/convert to `public/images/covers/mcp-vs-a2a.webp` matching the aspect ratio and visual quality of existing flagship covers in `public/images/covers/` (e.g., `ai-harness-vs-guardrails.webp`, `spec-driven-development.webp`).
 ### Acceptance Criteria
   - [ ] `public/images/covers/mcp-vs-a2a.webp` exists and is a valid WebP image matching the site's dark-mode editorial aesthetic.
   - [ ] Image contains no illegible or garbled text and renders cleanly as both post hero cover and OpenGraph preview.
@@ -42,15 +42,16 @@ blocks: [T3]
   - `src/content/posts/mcp-vs-a2a.md`
 - **Description**:
   Author `src/content/posts/mcp-vs-a2a.md` in Keolo's direct, opinionated CTO/founder voice (humanized, zero AI-writing clichés, zero Hugo shortcodes, and using "Agent Platform" if referencing Google's platform). Set frontmatter to `draft: false`, `weight: 1`, `description` (≥ 50 chars, non-boilerplate), Agentic AI `tags` (`['AI', 'Agentic AI', 'System Architecture', 'Engineering Leadership', 'Startups']`), and `cover.image: 'images/covers/mcp-vs-a2a.webp'`. Include:
-  1. The core reframe (**MCP + A2A**: vertical tool/context integration vs. horizontal agent-to-agent delegation),
-  2. A structured side-by-side comparison table,
-  3. 2–3 fenced ` ```mermaid ` diagrams styled with Catppuccin Frappé colors (`#292c3c`, `#414559`, `#8caaee`, `#ef9f76`, `#a6d189`, `#c6d0f5`) that render cleanly via Pele at build time,
-  4. Production failure modes (MCP tool sprawl/context bloat/permissions; A2A cascading delegation loops/opaque state/auth boundary leaks; premature multi-agent overhead),
-  5. A pragmatic adoption decision framework for founders and engineering leaders,
-  6. Contextual inline cross-links (root-relative with trailing slashes, at most once per target) to `/posts/ai-harness-vs-guardrails/` and `/posts/spec-driven-development/` (and `/posts/choosing-a-meta-repo-architecture/` where multi-boundary ownership fits naturally).
+  1. Clear definitions and mental models comparing **MCP** (agent-to-tool/context integration) and **A2A** (agent-to-agent task delegation),
+  2. A structured **side-by-side comparison table** (purpose, interaction model, discovery/schemas, state & lifecycle, auth/trust boundaries, observability/debugging, operational overhead),
+  3. 2–3 fenced ` ```mermaid ` diagrams styled with Catppuccin Frappé colors (`#292c3c`, `#414559`, `#8caaee`, `#ef9f76`, `#a6d189`, `#c6d0f5`) that render cleanly via Pele at build time (e.g., MCP vs. A2A interaction topology and a protocol selection decision tree),
+  4. **When to use MCP** (concrete criteria, real-world use cases, and trade-offs such as tool sprawl, context bloat, and permission scoping),
+  5. **When to use A2A** (concrete criteria, real-world use cases, and trade-offs such as opaque state/debugging, cascading delegation loops, and cross-boundary auth),
+  6. A concise **decision guide** summarizing when to choose MCP, when to choose A2A, when combining both makes sense, and when plain APIs are enough,
+  7. Contextual inline cross-links (root-relative with trailing slashes, at most once per target) to `/posts/ai-harness-vs-guardrails/` and `/posts/spec-driven-development/` (and `/posts/choosing-a-meta-repo-architecture/` where multi-boundary ownership fits naturally).
 ### Acceptance Criteria
   - [ ] `src/content/posts/mcp-vs-a2a.md` validates cleanly against `src/content.config.ts` with `draft: false`, `weight: 1`, description ≥ 50 chars, and valid cover path.
-  - [ ] Post includes the MCP + A2A reframe, side-by-side comparison table, ≥2 Catppuccin-styled Mermaid/Pele diagrams, production failure modes, and adoption decision framework.
+  - [ ] Post includes clear MCP vs. A2A definitions, a side-by-side comparison table, ≥2 Catppuccin-styled Mermaid/Pele diagrams, dedicated "When to use MCP" and "When to use A2A" sections with practical trade-offs, and a concise decision guide.
   - [ ] All internal `/posts/...` links end with `/`, resolve to published (`draft: false`) posts, occur at most once per target, and preserve all existing cross-link invariants.
   - [ ] `pnpm run build` succeeds and emits `dist/posts/mcp-vs-a2a/index.html` with inline `<figure class="mermaid-diagram pele">` SVGs (zero `&lt;`/`&gt;` entities, zero client-side Mermaid/Pele scripts) and `dist/images/covers/mcp-vs-a2a.webp`.
 
